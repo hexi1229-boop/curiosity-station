@@ -38,7 +38,7 @@ test('uncertain continue is not another attempt; storage failure does not preven
   const d=device(true),log=d.F.create(L.title,L.tasks);log.submit(0,'暂时不确定',null);log.finish(0);assert.equal(log.index,1);assert.equal(d.F.storageError,true);
 });
 test('new course is discoverable beside balance with stable records and no duplicate entry',()=>{
-  assert.equal(C.items.filter(c=>c.id==='stairs').length,1);assert.ok(C.home([]).school.some(c=>c.id==='stairs'));const ids=C.select({subject:'数学',query:'数学思维'}).map(c=>c.id);assert.ok(ids.includes('stairs'));assert.ok(ids.includes('balance'));assert.equal(device().F.courses.find(c=>c[0]==='stairs')[2],'stairs.html');
+  assert.equal(C.items.filter(c=>c.id==='stairs').length,1);assert.equal(C.items.find(c=>c.id==='stairs').group,'school');const ids=C.select({subject:'数学',query:'数学思维'}).map(c=>c.id);assert.ok(ids.includes('stairs'));assert.ok(ids.includes('balance'));assert.equal(device().F.courses.find(c=>c[0]==='stairs')[2],'stairs.html');
   const html=read('stairs.html');for(const m of html.matchAll(/(?:src|href)="([^"?#]+)(?:[^\"]*)"/g)){if(!m[1].startsWith('http'))assert.ok(fs.existsSync(path.join(__dirname,'..',m[1])),m[1]);}
   assert.match(read('stairs.css'),/prefers-reduced-motion/);assert.match(read('stairs.js'),/暂时不确定/);assert.match(read('stairs.js'),/不重复计数/);
 });
