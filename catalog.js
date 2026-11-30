@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'pigeonhole',name:'金币怎么分，总有一个宝箱躲不开？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','抽屉原理','鸽巢问题','反例','至少','保证','分类','马里奥','金币'],description:'先分金币，再用6枚的反例与7枚的证明找到必然分界；换成训练日安排，自己识别对象与类别。',icon:'必然',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'stairs',name:'登顶踩旗，有多少条不同路线？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数启蒙','分类计数','递推','不重不漏','一一对应','爬楼梯','超级玛丽','铺砖'],description:'跳上台阶、收集不同的踩旗路线；拆下最后一跳，证明为什么能相加，再换成给旗台修桥。',icon:'⚑',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'wordchoice',name:'都是“大”，为什么这里要换个词？',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['词语辨析','近义词','广阔','辽阔','宽阔','壮阔','语境','原文证据','作者用意','通知'],description:'完整读一段海边短文，换词、换后文比较侧重点，再从校园改造表中独立判断。合理的不同选词不机械判错。',icon:'词·境',time:'10–12 分钟 · 可分次',tasks:3,fresh:true},
     {id:'repair',name:'错题修复站',subject:'数学 · 语文 · 英语',subjects:['数学','语文','英语'],group:'school',stages:['六年级','初中衔接'],tags:['位置与方向','方向角','互余角','返程路线','比例尺','错题修复','近期强化考试','换情境迁移测评','分数运算','单位1','单位1变化','倒数','工程问题','工作量','效率','消元','数量关系','多音字','词块','课文顺序','字形','悬','悬停','名句','比喻','排比','分条表达','句式','标点','语境','阅读','动作描写'],description:'按知识点选择讲解、变式与换情境迁移测评；首答、理由、提示和订正分别保留，不把当次完成等同掌握。',icon:'修复',time:'按需复习 · 可分次',format:'repair',sessionIds:['repair','repair-words','repair-math-01','repair-math-transfer-01','repair-direction-01']},
@@ -85,7 +86,7 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','stairs','wordchoice',
+    'repair','pigeonhole','stairs','wordchoice',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
