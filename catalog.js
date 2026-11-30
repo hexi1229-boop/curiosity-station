@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'rewind',name:'耀西的倒带营救：从终点找回起点',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','逆向推理','倒推','逆运算','顺序','正向验算','耀西','应用题'],description:'和耀西撤销机关，发现逆运算也要倒转顺序；换成出行时间表独立推理，再检查丢失信息后能否唯一找回起点。',icon:'逆·推',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'cycle',name:'冬奇刚的木桶机关：第2026桶里是什么？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','有余数除法','周期','循环','余数0','起点','位置','冬奇刚','Donkey Kong','木桶','环岛'],description:'请冬奇刚投桶，把大编号折成完整循环与余数；再跳环岛，分清实际周期、第0次起点和余数0的位置。',icon:'余·轮',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'parity',name:'酷霸的五盏灯，为什么总差一步？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','奇偶','不变量','分类讨论','证明','可达性','酷霸','害羞幽灵王','翻灯','传送轨道'],description:'和酷霸翻转两盏灯，跟害羞幽灵王找出不变的奇偶性；改变起点、换成轨道，再检查一条证明何时有效。',icon:'奇·偶',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'pigeonhole',name:'金币怎么分，总有一个宝箱躲不开？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','抽屉原理','鸽巢问题','反例','至少','保证','分类','马里奥','金币'],description:'先分金币，再用6枚的反例与7枚的证明找到必然分界；换成训练日安排，自己识别对象与类别。',icon:'必然',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
@@ -88,7 +89,7 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','cycle','parity','pigeonhole','stairs','wordchoice',
+    'repair','rewind','cycle','parity','pigeonhole','stairs','wordchoice',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'

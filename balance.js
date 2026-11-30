@@ -76,7 +76,7 @@ function createBalance(root, {prefix, limit=Infinity, onSolved=()=>{}, onEvidenc
     const caption=`第 ${records.length} 次：${resultNames[result]}${result==='level'?'。':'，更重的一盘向下。'}`;
     $('[data-caption]').textContent=caption;$(`#${prefix}-desc`).textContent=caption;
     if(candidates.length===1) message('已有证据能唯一确定了！选出编号，用证据确认。');
-    else if(records.length>=limit) message(`已经称了 2 次，仍有 ${candidates.length} 个候选。重新开一局，试试先把 9 个均分成三组。`,true);
+    else if(records.length>=limit) message(`已经称了 2 次，仍有 ${candidates.length} 个候选，证据还不够。${candidates.length===3?'第一称已缩到3个时，第二称要从这3个中拿1个对1个，另1个留桌上；重复原来的一称不能继续区分。':'回看三组方案，检查每种结果是否都能在剩余次数内区分。'}可以看方法后继续，也可以重新开局。`,true);
     else message(`这次结果之后，还有 ${candidates.length} 个候选。想一想下一称怎样继续排除；需要时可打开记录。`);
     onEvidence('weigh',{left,right,result,count:records.length,remaining:candidates.length});
     paint();saveState();
@@ -133,7 +133,7 @@ document.querySelectorAll('[data-second]').forEach(button=>button.onclick=()=>{
 const questions=[
   {skill:'设计分组',title:'想保证两次找到，第一称选哪种？',context:'9 个中已知恰有 1 个更重。要让最不利的结果也方便处理。',kind:'choice',options:['4 对 4，另 1 个留桌上。','3 对 3，另 3 个留桌上。','1 对 1，另 7 个留桌上。'],answer:1,hint:'第一称之后只剩一次机会；每一种结果都要留下不超过 3 个候选。',explanation:'3 对 3：左重、右重、平衡都只留下 3 个候选。剩下的 1 次足够从这 3 个里找到更重的那个。'},
   {skill:'读懂结果',title:'第一称平衡了，是不是白称了？',context:'1、2、3 号放左边，4、5、6 号放右边；结果平衡。下一步应调查谁？',kind:'choice',options:['7、8、9 号，因为前 6 个都被排除了。','1、2、3 号，因为它们在左盘。','仍要检查全部 9 个，平衡没有信息。'],answer:0,hint:'恰好只有一个更重；它若在任一盘，两盘就不会平衡。',explanation:'平衡也是线索！两盘数量相等且重量相同，偏重的果子没有上秤，所以只剩 7、8、9 号。'},
-  {skill:'亲手操作',title:'换一局，你来亲手锁定它。',context:'偏重的编号随机。最多称 2 次，确认时要有唯一答案；猜中不算完成推理。',kind:'hands'},
+  {skill:'亲手操作',explanation:'第一称把9个分成3、3、3，取两组上秤：左重只查左边3个，右重只查右边3个，平衡只查桌上3个。第二称从这3个中拿1个对1个，剩下1个留桌上：左重、右重、平衡分别锁定左、右、桌上的那1个。每一种结果都唯一确定，才叫保证找到。',title:'换一局，你来亲手锁定它。',context:'偏重的编号随机。最多称 2 次，确认时要有唯一答案；猜中不算完成推理。',kind:'hands'},
   {skill:'解释“最少”',title:'“我称一次就找到了，所以最少一次。”对吗？',context:'小舟称 4 对 4，碰巧平衡，确定桌上那一个更重。他把这次的好运当成了保证。',kind:'choice',options:['对，一次成功就证明每次都能一次找到。','不对，因为天秤不能称 4 对 4。','不对，要看所有情况。一次最多 3 种结果，不能唯一分清 9 种可能。'],answer:2,hint:'“最少需要几次”问的是：最不利的情况下，也保证找到。',explanation:'一次碰巧成功，不等于能保证。1 次最多区分 3 种可能，分不清全部 9 种；而 3、3、3 的方案能保证两次找到。因此最少是 2 次。'},
   {skill:'迁移与表达',title:'改成 12 个果子，最少几次能保证找到？',context:'条件仍是“恰有 1 个更重，其余一样重”。想一想两次最多区分多少种情况。',kind:'transfer',answer:3,hint:'两次最多区分 3 × 3＝9 种，够不够？可以先分 4、4、4；锁定 4 个后，再称 2 对 2。',explanation:'最少 3 次。两次最多区分 9 种，不能覆盖 12 种。三次的办法：先称 4 对 4，锁定可疑的 4 个；再称 2 对 2，锁定 2 个；最后称 1 对 1，找到更重的那个。'}
 ];
@@ -149,7 +149,7 @@ function renderQuestion(focus=true) {
   let selected=feedbackLog.records[questionIndex].draft?.$choice ?? null;
   let body=q.kind==='hands'?'<div id="practice-balance"></div>':number?`<div class="number-entry"><label for="${inputId}">填入计算结果</label><div><input id="${inputId}" inputmode="decimal" autocomplete="off"><span>${q.unit||('balance'==='balance'?'次':'任务币')}</span><button class="secondary" id="check-number">核对一下</button></div></div>`:q.kind==='speak'?'':(q.kind==='chart'?chartTable():'')+`<div class="rocket-answers">${q.options.map((option,i)=>`<button class="rocket-answer" data-answer="${i}" aria-pressed="false">${LearningFeedback.esc(option)}</button>`).join('')}</div>`;
   if(final) body+=LearningFeedback.reasonField('balance'==='balance'?'用一句话或一个算式，说明为什么更少不够、你的办法怎样做到':'balance'==='scale'?'用一句话说明：为什么选它，另外两种呢？':'留一句你的建议：选什么、为什么、还要确认什么？')+(q.kind==='speak'||q.kind==='design'?'<button class="primary" id="submit-reason">记下答案和理由，再核对</button>':'');
-  questionBox.innerHTML=`<div class="rocket-question"><div class="quiz-meta"><span>第 ${questionIndex+1} / 5 题 · ${q.skill}</span><span class="quiz-dots" aria-hidden="true">${questions.map((_,i)=>`<i class="${i<=questionIndex?'active':''}"></i>`).join('')}</span></div><h3 tabindex="-1">${q.title}</h3><p class="question-context">${q.context}</p>${body}<div class="rocket-feedback" role="status" id="question-feedback"></div>${q.hint?`<details class="quiz-help" data-help="题目提示"><summary>给我一点提示</summary><p>${q.hint}</p></details>`:''}<div id="reason-review" hidden></div><div class="quiz-next"><span>首次作答会保留；不计时、不排名。</span><button class="primary" id="next-question" disabled>${final?'查看学习反馈':'下一题'} →</button></div></div>`;
+  questionBox.innerHTML=`<div class="rocket-question"><div class="quiz-meta"><span>第 ${questionIndex+1} / 5 题 · ${q.skill}</span><span class="quiz-dots" aria-hidden="true">${questions.map((_,i)=>`<i class="${i<=questionIndex?'active':''}"></i>`).join('')}</span></div><h3 tabindex="-1">${q.title}</h3><p class="question-context">${q.context}</p>${body}<div class="rocket-feedback" role="status" id="question-feedback"></div>${q.hint?`<details class="quiz-help" data-help="题目提示"><summary>给我一点提示</summary><p>${q.hint}</p></details>`:''}<div id="reason-review" hidden></div><div class="guided-exit"><button class="text-button" id="show-method">暂时卡住，先看方法</button><div id="guided-method" hidden></div></div><div class="quiz-next"><span>首次作答会保留；不计时、不排名。</span><button class="primary" id="next-question" disabled>${final?'查看学习反馈':'下一题'} →</button></div></div>`;
   const next=questionBox.querySelector('#next-question'),feedback=questionBox.querySelector('#question-feedback');
   LearningFeedback.watchHelp(questionBox,feedbackLog,questionIndex);
   function check(answer,correct,restoring=false) {
@@ -196,13 +196,27 @@ function renderQuestion(focus=true) {
       if(type==='reset') {feedbackLog.note(questionIndex,`第 ${round} 局重新开始；之前记录保留。`);round++;}
     }});
   }
+  function showMethod(restoring=false) {
+    const r=feedbackLog.records[questionIndex];
+    if(!restoring){
+      if(!r.first) feedbackLog.submit(questionIndex,'暂时不确定，先学习方法',null,final?LearningFeedback.readReason(questionBox)||'':'');
+      feedbackLog.help(questionIndex,'主动查看完整方法');
+      feedbackLog.draft(questionIndex,{$guided:true});
+    }
+    const panel=questionBox.querySelector('#guided-method');
+    panel.hidden=false;
+    panel.innerHTML=`<div class="evidence-review"><strong>先看方法，仍可回来亲手试</strong><p>${LearningFeedback.esc(q.explanation)}</p><p class="small-note">看过方法会记为有帮助；继续不代表已经独立完成。</p><button class="secondary" id="continue-with-help">方法已看，继续学习</button></div>`;
+    panel.querySelector('#continue-with-help').onclick=()=>{if(!r.done)feedbackLog.finish(questionIndex,'看过方法，尚未独立完成');questionIndex++;renderQuestion();};
+  }
+  questionBox.querySelector('#show-method').onclick=()=>showMethod();
   const previous=feedbackLog.records[questionIndex].attempts.at(-1);
-  if(previous&&q.kind!=='hands')check(previous.answer,previous.correct,true);
+  if(feedbackLog.records[questionIndex].draft?.$guided)showMethod(true);
+  else if(previous&&q.kind!=='hands')check(previous.answer,previous.correct,true);
   next.onclick=()=>{questionIndex++;renderQuestion();};
   if(focus) {questionBox.querySelector('h3').focus({preventScroll:true});document.querySelector('.rocket-tabs').scrollIntoView({block:'start'});}
 }
 function showFinish() {
-  questionBox.innerHTML='<div class="finish-star" aria-hidden="true">✳</div><h3 class="finish-title" tabindex="-1">5 题完成，看看这次的思路。</h3><p class="question-context">选择与次数已核对，动手称量已完成；最后的解释由你自检。今天可以到这里。</p><div class="takeaway"><strong>带走一个思考习惯</strong><p>先数清可能，再看一次操作能排除多少；说“最少”时，既要证明更少不行，也要给出做得到的办法。</p></div><div class="finish-actions"><a href="./">回到小站</a><button class="text-button" id="retry-balance">重做这 5 题</button></div>';
+  questionBox.innerHTML='<div class="finish-star" aria-hidden="true">✳</div><h3 class="finish-title" tabindex="-1">五个任务已收好，看看这次的思路。</h3><p class="question-context">独立尝试、求助和看方法后继续分别留在记录里；看过方法不等于已经独立完成。今天可以到这里。</p><div class="takeaway"><strong>带走一个思考习惯</strong><p>先数清可能，再看一次操作能排除多少；说“最少”时，既要证明更少不行，也要给出做得到的办法。</p></div><div class="finish-actions"><a href="./">回到小站</a><button class="text-button" id="retry-balance">重做这 5 题</button></div>';
   questionBox.insertAdjacentHTML('beforeend',feedbackLog.html());
   questionBox.querySelector('#retry-balance').onclick=()=>{feedbackLog=LearningFeedback.create('9 个果子，只称 2 次？',questions,true);feedbackLog.save();questionIndex=0;renderQuestion();};questionBox.querySelector('h3').focus({preventScroll:true});document.querySelector('.rocket-tabs').scrollIntoView({block:'start'});
 }
