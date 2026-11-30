@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'stairs',name:'登顶踩旗，有多少条不同路线？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数启蒙','分类计数','递推','不重不漏','一一对应','爬楼梯','超级玛丽','铺砖'],description:'跳上台阶、收集不同的踩旗路线；拆下最后一跳，证明为什么能相加，再换成给旗台修桥。',icon:'⚑',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'wordchoice',name:'都是“大”，为什么这里要换个词？',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['词语辨析','近义词','广阔','辽阔','宽阔','壮阔','语境','原文证据','作者用意','通知'],description:'完整读一段海边短文，换词、换后文比较侧重点，再从校园改造表中独立判断。合理的不同选词不机械判错。',icon:'词·境',time:'10–12 分钟 · 可分次',tasks:3,fresh:true},
     {id:'repair',name:'错题修复站',subject:'数学 · 语文 · 英语',subjects:['数学','语文','英语'],group:'school',stages:['六年级','初中衔接'],tags:['位置与方向','方向角','互余角','返程路线','比例尺','错题修复','近期强化考试','换情境迁移测评','分数运算','单位1','单位1变化','倒数','工程问题','工作量','效率','消元','数量关系','多音字','词块','课文顺序','字形','悬','悬停','名句','比喻','排比','分条表达','句式','标点','语境','阅读','动作描写'],description:'按知识点选择讲解、变式与换情境迁移测评；首答、理由、提示和订正分别保留，不把当次完成等同掌握。',icon:'修复',time:'按需复习 · 可分次',format:'repair',sessionIds:['repair','repair-words','repair-math-01','repair-math-transfer-01','repair-direction-01']},
     {id:'readenglish',name:'单词没全懂，也能抓住一篇英文在说什么吗？',subject:'英语',group:'school',stages:['六年级','初中衔接','七年级'],tags:['英语阅读','主旨','原文证据','语境猜词','读写结合','真实回复','信息整合'],description:'先在没有词表时冷读整篇，再用转折、对比和结果检查证据；最后换成群聊，独立拼出关键信息并写3—4句真实回复。',icon:'Read',time:'12—16 分钟 · 可分两次',tasks:3,fresh:true},
@@ -79,12 +80,12 @@
     {id:'math',name:'圆，遇上正方形',subject:'数学',group:'school',stages:['六年级'],tags:['圆','周长','面积','组合图形','内切','外接'],description:'分清周长与面积，看懂圆与正方形套在一起怎么算。',icon:'◎',time:'8–12 分钟'},
     {id:'scale',name:'造一枚迷你火箭',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['比例尺','单位换算','缩放'],description:'把 20 米的原型，变成放得进盒子的模型。',icon:'1∶n',time:'8–10 分钟'},
     {id:'chinese',name:'换个角度，说清楚',subject:'语文',group:'school',stages:['六年级'],tags:['句式转换','转述句','人称'],description:'转述别人的话，改对人称，也把原意保留下来。',icon:'“ ”',time:'8–10 分钟'},
-    {id:'balance',name:'9 个果子，只称 2 次？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['天秤','排除','推理','信息'],description:'亲手称出更重的那个，说清为什么两次一定够。',icon:'⚖',time:'8–10 分钟'},
+    {id:'balance',name:'9 个果子，只称 2 次？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['天秤','数学思维','奥数启蒙','排除','推理','信息'],description:'亲手称出更重的那个，说清为什么两次一定够。',icon:'⚖',time:'8–10 分钟'},
     {id:'charts',name:'两张图都没造假，为什么结论相反？',subject:'数学',group:'explore',stages:['六年级','初中衔接'],tags:['统计图','坐标轴','数据','百分比'],description:'先判断，再拖动坐标轴，看看数字怎样影响印象。',icon:'▥',time:'8–10 分钟'},
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','wordchoice',
+    'repair','stairs','wordchoice',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'

@@ -64,7 +64,7 @@ test('storage failure remains visible as failure and does not crash the lesson m
   log.finish(0);assert.equal(log.index,1);assert.equal(d.F.storageError,true);
 });
 test('one new school entry preserves course links and supports searchable synonyms',()=>{
-  assert.equal(C.items.filter(c=>c.id===L.id).length,1);assert.equal(C.home([]).featured.id,L.id);
+  assert.equal(C.items.filter(c=>c.id===L.id).length,1);assert.ok(C.home([]).school.some(c=>c.id===L.id));
   assert.equal(C.select({subject:'语文',query:'辽阔'})[0].id,L.id);
   const d=device();assert.equal(d.F.courses.filter(c=>c[0]===L.id).length,1);
   assert.equal(d.F.courses.find(c=>c[0]===L.id)[2],'wordchoice.html');
