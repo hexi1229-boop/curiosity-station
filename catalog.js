@@ -2,6 +2,10 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'fieldwork',name:'路易吉的独立行动：这回先想哪一步？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','混合迁移','独立判断','限制条件','路易吉'],description:'仓库调拨、联络时刻、出发名单：先自己找突破口，再动手核对；三人组队多一个限制，看看旧方法是否要调整。建议与前课间隔使用。',icon:'独·立',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
+    {id:'pairing',name:'路易吉的组队名册：换个顺序，算不算新队？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','计数','乘法原理','排列组合启蒙','配对','一一对应','不重不漏','有序与无序','路线','路易吉','马里奥','碧姬公主','奇诺比奥'],description:'亲手组队，把换序名册合成同一队；再分配领航与通讯，发现为何不能除以2，最后独立数基地线路与定向任务。',icon:'配·对',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
+    {id:'overlap',name:'路易吉的双光探照：为什么越数反而越多？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','容斥原理','分类计数','不重不漏','重合','集合','社团统计','路易吉','Luigi','幽灵'],description:'和路易吉开灯查名册，改变重合数量，逐只证明为什么要减一次；换成社团统计，反过来找两项都报名的人。',icon:'查·重',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
+    {id:'primes',name:'深入浅出质数：质数是乘法里的原子吗？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','质数','合数','因数','质因数分解','唯一分解','平方数','配对','黎曼猜想','质数分布'],description:'排方格、拆两棵因数树，再用整包积木拼正方形；课尾选看质数楼梯与真实叠波近似，分清观察和证明。',icon:'质·数',time:'主课12–16分钟 · 选看5–8分钟',tasks:3,fresh:true},
     {id:'rewind',name:'耀西的倒带营救：从终点找回起点',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','逆向推理','倒推','逆运算','顺序','正向验算','耀西','应用题'],description:'和耀西撤销机关，发现逆运算也要倒转顺序；换成出行时间表独立推理，再检查丢失信息后能否唯一找回起点。',icon:'逆·推',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'cycle',name:'冬奇刚的木桶机关：第2026桶里是什么？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','有余数除法','周期','循环','余数0','起点','位置','冬奇刚','Donkey Kong','木桶','环岛'],description:'请冬奇刚投桶，把大编号折成完整循环与余数；再跳环岛，分清实际周期、第0次起点和余数0的位置。',icon:'余·轮',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
     {id:'parity',name:'酷霸的五盏灯，为什么总差一步？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','奥数启蒙','奇偶','不变量','分类讨论','证明','可达性','酷霸','害羞幽灵王','翻灯','传送轨道'],description:'和酷霸翻转两盏灯，跟害羞幽灵王找出不变的奇偶性；改变起点、换成轨道，再检查一条证明何时有效。',icon:'奇·偶',time:'12–16 分钟 · 可分次',tasks:3,fresh:true},
@@ -89,7 +93,7 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','rewind','cycle','parity','pigeonhole','stairs','wordchoice',
+    'repair','pairing','fieldwork','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
