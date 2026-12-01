@@ -1,6 +1,6 @@
 # 《咏雪》共读课审阅与验收
 
-日期：2026-12-01。状态：本地验收通过，待发布回读。
+日期：2026-12-01。状态：本地验收通过，公开发布已回读。
 
 ## 选题与边界
 
@@ -35,4 +35,9 @@
 
 ## 发布回读
 
-待发布后补充提交与公开资源核验结果。
+- 课程提交：`6a975d0f39792689809584605182231b9324a189`，已推送原仓库main分支。
+- 正式课页：<https://hexi1229-boop.github.io/curiosity-station/yongxue.html>。
+- 公开回读时间（UTC）：`2026-12-01T06:56:10.804839+00:00`。新课四文件、catalog.js、courses.js、learning-feedback.js、sw.js、index.html、courses.html、records.html、app.webmanifest、app.js、style.css、learning-feedback.css共15项，全部HTTP 200且SHA-256与本地验收文件一致。
+- 正式课程库刷新后搜索“咏雪”仅一个入口，点入新课，全文和16处点注均存在，控制台错误为空；未在正式站点填写测试答案。
+- Manifest SHA-256仍为`02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859`，原网址、id、start_url、scope与iPad桌面入口不变。
+- 本次预览服务器已关闭，浏览器尺寸覆盖已复原；保留正式页面供用户查看。
