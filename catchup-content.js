@@ -16,9 +16,10 @@
   function straight(t){time(t,90);const a=6*t,b=120+4*t;return {t,a,b,gap:b-a};}
   function ring(t){time(t,400);const a=5*t,b=3*t,gain=a-b;return {t,a,b,aPosition:a%400,bPosition:b%400,gain,same:gain%400===0,first:t===200};}
   function stop(t){time(t,90);const a=5*Math.min(t,20)+5*Math.max(0,t-38),b=60+3*t;return {t,a,b,gap:b-a,phase:t<20?0:t<38?1:2};}
+  function gapStatus(i,t){if(i!==0&&i!==2)throw new RangeError('linear stage');const d=(i===0?straight:stop)(t);if(d.gap<0)return 'A已追上并领先'+(-d.gap)+'米；此后领先距离每秒增加2米。';return (i===2?['A、B都在走，差距每秒缩小2米。','A停着，B继续走，差距每秒增加3米。','A重新出发，差距每秒缩小2米。'][d.phase]:'每秒A前进6米，B前进4米，差距每秒缩小2米。')+' '+(d.gap>0?'此刻A仍落后'+d.gap+'米。':d.gap===0?'两人第一次同位；差距恰好为0。':'A已追上并领先'+(-d.gap)+'米。');}
   function number(v){const s=String(v??'').trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/．/g,'.');return /^\d{1,3}(?:\.\d{1,2})?$/.test(s)?Number(s):null;}
   function judge(i,v){if(![0,1,2].includes(i))return null;const n=number(v);return n===null?null:n===goals[i];}
   function sanitize(raw){const v=raw&&typeof raw==='object'?raw:{},txt=x=>typeof x==='string'?x.slice(0,600):'',list=(a,fn)=>Array.from({length:3},(_,i)=>fn(Array.isArray(a)?a[i]:undefined,i)),bound=(x,min,max,d)=>Number.isInteger(x)&&x>=min&&x<=max?x:d;return {page:bound(v.page,0,3,0),answers:list(v.answers,txt),reasons:list(v.reasons,txt),hints:list(v.hints,x=>bound(x,0,2,0)),seconds:list(v.seconds,(x,i)=>bound(x,0,limits[i],0))};}
   function revised(last,answer,reason){return !last||last.answer.replace(/^暂时不确定；/,'')!==answer.trim()||last.explanation!==reason.trim();}
-  const L={id:'catchup',title,tasks,hints,limits,goals,straight,ring,stop,number,judge,sanitize,revised};root.CatchupLesson=L;if(typeof module!=='undefined'&&module.exports)module.exports=L;
+  const L={id:'catchup',title,tasks,hints,limits,goals,straight,ring,stop,gapStatus,number,judge,sanitize,revised};root.CatchupLesson=L;if(typeof module!=='undefined'&&module.exports)module.exports=L;
 })(typeof window!=='undefined'?window:globalThis);
