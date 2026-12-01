@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'arearatio',name:'斜线没给长度，面积怎么求？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何','面积','等高','面积比','辅助线','连续分割'],description:'让顶点沿平行线滑动，拼接说明面积为什么不变；连续换两次底找小块，再从侧放玻璃图的局部反求整体。',icon:'底·高',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
     {id:'remainders',name:'分装侦探：余数怎样帮你锁定总数？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','余数','整除','公倍数','同余与同缺'],description:'把同一批零件换盒试装，看见减去相同余数与补齐相同缺口；再用范围锁定总数，迁移到两条接驳线的发车时刻。',icon:'余·数',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
     {id:'routecount',name:'封住一个路口，少了多少条路线？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','分类计数','递推','乘法原理','排除法','路线','组合方法'],description:'沿路口累积路线数，再把经过封闭路口的路线拆成前后两段；换成研学活动表，独立找出该排除的搭配。',icon:'路·线',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
     {id:'fieldwork',name:'路易吉的独立行动：这回先想哪一步？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','混合迁移','独立判断','限制条件','路易吉'],description:'仓库调拨、联络时刻、出发名单：先自己找突破口，再动手核对；三人组队多一个限制，看看旧方法是否要调整。建议与前课间隔使用。',icon:'独·立',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
@@ -95,7 +96,7 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','pairing','fieldwork','routecount','remainders','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice',
+    'repair','pairing','fieldwork','routecount','remainders','arearatio','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
