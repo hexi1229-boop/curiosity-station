@@ -102,9 +102,9 @@ test('interactive shell restores only whitelisted state and records feedback aft
 test('course is registered once across catalog, records, sequence and offline release',()=>{
   const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),previous=read('chentaiqiu.html'),sw=read('sw.js');
   assert.match(catalog,/id:'massconservation'.*subject:'化学'.*tasks:4/s);
-  assert.match(catalog,/recommendedOrder=[\s\S]*'chentaiqiu','massconservation','activewords'/);
+  assert.match(catalog,/recommendedOrder=[\s\S]*'massconservation'/);
   assert.equal((feedback.match(/\['massconservation'/g)||[]).length,1);
   assert.match(previous,/href="massconservation\.html"/);
-  assert.match(sw,/curiosity-station-`?v191|CACHE_PREFIX\}v191/);
+  assert.match(sw,/curiosity-station-`?v192|CACHE_PREFIX\}v192/);
 });
 

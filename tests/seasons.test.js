@@ -72,8 +72,9 @@ test('interaction requires both months, both tilt settings and a full day',()=>{
 test('catalog, records and cache register the geography lesson once after day and night',()=>{
   const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),sw=read('sw.js');
   assert.equal((catalog.match(/id:'seasons'/g)||[]).length,1);
-  assert.match(catalog,/'daynight','seasons','elements'/);
+  const order=require('../catalog.js').items.map(c=>c.id);
+  assert.ok(order.indexOf('daynight')<order.indexOf('seasons'));
   assert.equal((feedback.match(/\['seasons'/g)||[]).length,1);
   assert.match(feedback,/findIndex\(course=>course\[0\]==='daynight'\)\+1/);
-  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v191`/);
+  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v192`/);
 });

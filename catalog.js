@@ -100,10 +100,18 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','pairing','fieldwork','routecount','remainders','arearatio','catchup','meetagain','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice','yongxue','clarify',
-    'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
-    'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
-    'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
+    'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
+    'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
+    'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain',
+    'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
+    'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
+    'math','scale','reading','weighted','balance','qualifier','causal','character',
+    'baicao','beiying','fairtest','negative','now','tomato','map','change',
+    'addition','supplies','cell','grid','particle','density','subtract','hangar',
+    'division','contour','purity','forces','multiply','past','photosynthesis','daynight',
+    'seasons','elements','inertia','quotient','pressure','power','focus','yungong',
+    'music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
   ];
   const orderIndex=new Map(recommendedOrder.map((id,index)=>[id,index]));
   items.sort((a,b)=>(orderIndex.get(a.id)??Number.MAX_SAFE_INTEGER)-(orderIndex.get(b.id)??Number.MAX_SAFE_INTEGER));

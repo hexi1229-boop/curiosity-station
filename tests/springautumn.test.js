@@ -96,8 +96,9 @@ test('a new learning session binds to springautumn and keeps open readings unsco
 test('catalog, records and cache register H08 once in the intended history sequence',()=>{
   const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),sw=read('sw.js');
   assert.equal((catalog.match(/id:'springautumn'/g)||[]).length,1);
-  assert.match(catalog,/'zhou-network','springautumn','chentaiqiu'/);
+  const order=require('../catalog.js').items.map(c=>c.id);
+  assert.ok(order.indexOf('zhou-network')<order.indexOf('springautumn'));
   assert.equal((feedback.match(/\['springautumn'/g)||[]).length,1);
   assert.match(feedback,/findIndex\(course=>course\[0\]==='zhou-network'\)\+1/);
-  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v191`/);
+  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v192`/);
 });
