@@ -1,5 +1,7 @@
 # M-T11 封住一个路口，少了多少条路线？｜本地验收
 
+> 最新状态（2026-12-01）：本课已复审并发布，课程提交 `e575689`。以下保留本地验收过程，实际发布核验见文末。
+
 日期：2026-12-01。入口：`routecount.html`。**本地制作与验收完成，未提交、未推送、未发布。** 原网站及 iPad 桌面入口未改变。
 
 ## 选题与教学审查
@@ -61,3 +63,31 @@
 - 收紧三处文字：迁移提示先声明“暂不考虑限制”；内部路口递推公式不笼统写成每个路口；乘法总结以“相同数量的后段＋唯一对应”表达条件，不要求各前段对应的后段集合必须相同。
 - 再次运行全套209项测试，0失败；本次仅改表述，不改答案、交互或存储协议。
 - 用户已授权复审通过后发布；当前复审通过，等待推送及线上独立核验，不能据此提前声称已上线。
+
+
+## 已发布核验 · 2026-12-01
+
+- 用户授权：自检严谨性，没问题即发布。三处措辞收紧后再次通过209项测试，0失败；差异格式检查通过。
+- 课程提交：`e57568958790dbe520c10baa38facaac2df64cb6`，已推送至原仓库 `main`。
+- 线上入口：https://hexi1229-boop.github.io/curiosity-station/routecount.html 。
+- 14个正式页面/资源均HTTP 200，逐项内容与本地验收文件完全一致，包含四个新课文件、课程目录、学习记录脚本、离线缓存脚本及公共页面/样式。
+- 原PWA清单未改变，`id`、`start_url`、`scope`均保持 `./`；原网址与iPad桌面入口不用更换。缓存版本为v185。
+- 浏览器课程库先命中旧缓存，正常联网刷新一次后可搜索到新课并通过卡片进入正式课页。首页标题、示例和控件显示正常，无横向溢出、无控制台错误；未在正式站提交测评答案。初始示例曝光由课程按既定逻辑自动留存，不解释为孩子已经学习。
+- 发布成功依据为线上实际内容核对及浏览器读回，不把Git推送成功直接等同于上线。
+
+| 线上文件 | 与本地一致的SHA-256 |
+|---|---|
+| `routecount.html` | `f04dff21b5b12d14fcb2f84e4b0d645e967ee1b57d961447ad3c42dab75f361d` |
+| `routecount.css` | `a9d47f70bf0eb3b6022f33384eca797b17732a08d688a5d02ad58887c7082c40` |
+| `routecount.js` | `7af81c247e458ab28910eb638a2ee2a1d5d42a2cc211786aafbe98a99e23d731` |
+| `routecount-content.js` | `b76bb1e6e9d3fde0294ca6bd7f815c4ea42cae89aa7cb751ffa29d6673300eb2` |
+| `catalog.js` | `7b3c1ae1ad0e0ac3ea70e12cb1c0770219a492a5ac13b2e8e8563abf5b6b5a29` |
+| `learning-feedback.js` | `7838e834f7b11591a64486131bd18ecc9ac3efd3cb92fa633507b9bff4c43749` |
+| `sw.js` | `f2b934f4da9324446c5d9f21326b202c41136b00f3a977d333d0ceaa56e7de4a` |
+| `index.html` | `e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8` |
+| `courses.html` | `1a41f4b050848d870169a47fccf22cf3dc3b0451c6ada28b60c61d07b82bb3e6` |
+| `records.html` | `23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c` |
+| `app.webmanifest` | `02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859` |
+| `app.js` | `5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859` |
+| `style.css` | `892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc` |
+| `learning-feedback.css` | `55d12eb6e5121060957dc12a54f73b14ca3f3189b6859b07c1b2996ccb7326f5` |
