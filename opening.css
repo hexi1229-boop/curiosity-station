@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opening-main *{animation:none!important;transition:none!important}}
 
 #hypothesis input[type=range]{display:block;width:100%;min-height:44px;accent-color:#1d726b}#hypothesis label{display:block;margin:16px 0}
+
+.opening-hero .eyebrow{color:#c6d8e5}
