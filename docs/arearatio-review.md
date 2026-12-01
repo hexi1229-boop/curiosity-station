@@ -1,6 +1,6 @@
 # M-T13 斜线没给长度，面积怎么求？｜验收记录
 
-日期：2026-12-01。入口：`arearatio.html`。当前状态：**本地制作及验收通过，等待发布与线上独立核验**。用户已授权自检通过后发布至原小站。
+日期：2026-12-01。入口：`arearatio.html`。当前状态：**已验收并发布，线上独立核验通过**。用户已授权自检通过后发布至原小站。
 
 ## 教学设计与覆盖边界
 
@@ -50,3 +50,31 @@
 新增静态课件、本机互动，无账号、上传、服务端接口或外部依赖。用户文字用value和既有反馈转义显示；图形模板仅接收固定名称、受限步骤及校验后的数字。没有动态执行用户输入。只改新课、目录注册、记录注册、缓存版本、对应测试和计划/验收文档。原PWA清单、学习记录与备份协议不改。
 
 发布前核对原仓库HEAD和原文件哈希，避免覆盖并行修改；提交推送后还需独立读取线上内容。
+
+
+## 已发布核验 · 2026-12-01
+
+- 课程提交 `2731bc7d20a6e892f1ef233441c5f16c9a035721`，已推送原仓库main。
+- 正式入口：https://hexi1229-boop.github.io/curiosity-station/arearatio.html 。
+- 初次检查时新文件尚未部署，没有把推送当作上线；更新后14个正式页面/资源均HTTP 200，SHA-256逐项与验收文件完全一致，详见下表。
+- 浏览器在原课程库正常联网刷新后搜索“斜线没给长度”，找到唯一新课卡片，并通过卡片打开正式课程。首屏、题干和静态图正常，无横向溢出，无控制台错误或警告。
+- 没有在正式站提交测试答案；初始公式提示曝光按课程逻辑自动记录，不推定孩子已学习。
+- 原PWA清单没有改变，id、start_url、scope仍为`./`，首页与iPad桌面入口无需更换。缓存v187，原学习记录、导出与离线机制保留。
+- 发布截图已保存，正式课程页保留供查看；浏览器尺寸已恢复，本次预览进程已关闭。此处的iPad验证为尺寸模拟，未声称实体Safari测试。
+
+| 线上文件 | 与本地一致的SHA-256 |
+|---|---|
+| `arearatio.html` | `f8daf086533e9eb62d0c83bed94eb678cbb929e8f3f3ca147c072eee195ca83f` |
+| `arearatio.css` | `1f3d6310ba05332ae856d540a906fa1cc14c45ed55cf4bb7e7bbaf2762fd750b` |
+| `arearatio.js` | `710a7fc2d3c8f313f7e20f1551efb7790cb9546fe0246ce3791a9c5eb41fdd59` |
+| `arearatio-content.js` | `bfa8bfb6147e5435af9e1c7cf7d780ba333f876a368cc92f6834c477d7dfbf72` |
+| `catalog.js` | `9f17b5152b0559b6f52413cfaea03c23b5291d40dce18bf2c2468407c73f8d47` |
+| `learning-feedback.js` | `4a73701c0430c1f6be6cff0e30957b4c5d94ae99f92ab3d381b45ed321fcaa3b` |
+| `sw.js` | `43263d92af95f331c9470d04b1fa7664e73e0c563ebe2a6ff8e3ecf92898b72f` |
+| `index.html` | `e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8` |
+| `courses.html` | `1a41f4b050848d870169a47fccf22cf3dc3b0451c6ada28b60c61d07b82bb3e6` |
+| `records.html` | `23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c` |
+| `app.webmanifest` | `02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859` |
+| `app.js` | `5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859` |
+| `style.css` | `892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc` |
+| `learning-feedback.css` | `55d12eb6e5121060957dc12a54f73b14ca3f3189b6859b07c1b2996ccb7326f5` |
