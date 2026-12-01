@@ -5,3 +5,10 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.peach-main *{animation:none!important;transition:none!important}}
 
 .candidate-grid button.current{background:#fff4dc;color:#6b4b22}
+
+/* The companion reacts once to an action; it never obscures the quantities. */
+.companion{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;align-items:center;padding:18px;margin:0 0 24px;background:#fff9e9;border:1px solid #d9c399;border-radius:16px}.companion-actor{display:block;width:86px;height:auto;transform-origin:50% 90%}.companion b{font-size:17px;color:#795420}.companion p{margin:8px 0;font-size:17px;line-height:1.7;min-height:3.4em;overflow-wrap:anywhere}.companion-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.peach-main .companion-controls button{font-size:15px;min-height:44px;padding:7px 12px}.companion small{display:block;font-size:13px;color:#6b6047;margin-top:8px}.companion.is-responding .companion-actor{animation:wukong-nod .45s ease-out}.workbench.is-responding .candidate-grid .kept,.workbench.is-responding .metric{animation:condition-focus .45s ease-out}
+@keyframes wukong-nod{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg) translateY(-3px)}70%{transform:rotate(2deg)}}
+@keyframes condition-focus{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 3px #a27c36}}
+.peach-still .peach-main *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.peach-main *{animation:none!important;transition:none!important}}

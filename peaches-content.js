@@ -21,6 +21,13 @@
   function judge(i,s){const value=parsed(i,s.answers[i][0]);if(value===null)return null;return i===0?value.length===3&&value.every((n,j)=>n===[25,37,49][j]):i===1?value===37:value===32;}
   function answer(i,s){return tasks[i].fields[0][0]+'：'+(s.answers[i][0].trim()?s.answers[i][0].trim()+(i===2?'':' 个'):'尚未判断');}
   function sanitize(raw){const s=raw&&typeof raw==='object'?raw:{},int=(v,a,b,d)=>Number.isInteger(v)&&v>=a&&v<=b?v:d,txt=(v,n)=>typeof v==='string'?v.slice(0,n):'';return {page:int(s.page,0,3,0),answers:tasks.map((_,i)=>[txt(s.answers?.[i]?.[0],60)]),reasons:tasks.map((_,i)=>txt(s.reasons?.[i],600)),hints:tasks.map((_,i)=>int(s.hints?.[i],0,2,0)),example:s.example===true,n:[int(s.n?.[0],21,49,25),int(s.n?.[1],21,49,25)],totalOdd:s.totalOdd!==false,packageParity:['any','odd','even'].includes(s.packageParity)?s.packageParity:'odd',minute:int(s.minute,0,59,20)};}
+  // Only shown after a first judgement: every line describes the current workbench.
+  function observation(i,s,event='inspect'){
+    if(i===0&&event==='total')return (s.totalOdd?'加上':'拿掉')+'“总数是奇数”，仍留下25、37、49。它没有排除新的候选。想想哪条旧线索已经保证了奇数。';
+    if(i===1&&event==='parity'){const kept=candidates(false,s.packageParity);return '这次试的是'+({odd:'完整包数为奇数',even:'完整包数为偶数',any:'不限制完整包数的奇偶'}[s.packageParity])+'，留下'+kept.join('、')+'，共'+kept.length+'种。留意：“奇数”说的是包数，不是桃子总数。';}
+    if(i<2){const n=s.n[i],a=pack(n,4),b=pack(n,6),kept=candidates(i===0&&s.totalOdd,i===1?s.packageParity:'any');return (i===1&&s.packageParity!=='odd'?'当前试验'+(s.packageParity==='even'?'改为偶数包':'不限包数奇偶')+'（原题仍要求奇数包）。':'')+n+'个桃子：按4个分，'+a.q+'包余'+a.r+'；按6个分，'+b.q+'包余'+b.r+'。'+(i===1?'4个一包的完整包数'+a.q+'是'+(a.q%2?'奇数':'偶数')+'。':'')+(kept.includes(n)?(i===0?'这个数是可行候选；题目还要求找全所有可能。':'通过当前全部条件。'):'还没有通过当前全部条件。');}
+    const d=checkMinute(s.minute),miss=[];if(!d.together)miss.push('两线没有同时发车');if(!d.inRange)miss.push('不在08:20之后、08:55之前');if(d.a!==null&&!d.even)miss.push('甲线不是偶数班');return clock(s.minute)+'：甲线'+(d.a===null?'此刻不发车':'第'+d.a+'班')+'，乙线'+(d.b===null?'此刻不发车':'第'+d.b+'班')+'。'+(d.valid?'三项条件同时通过。时刻与班次，要从各自首班验起。':miss.join('；')+'。再逐项对照。');
+  }
   function revised(last,a,r){return !last||last.answer.replace(/^暂时不确定；/,'')!==a||last.explanation!==r.trim();}
-  const api={id:'peaches',title,tasks,hints,pack,candidates,departure,checkMinute,clock,parsed,judge,answer,sanitize,revised};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PeachesLesson=api;
+  const api={id:'peaches',title,tasks,hints,pack,candidates,departure,checkMinute,clock,parsed,judge,answer,sanitize,revised,observation};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PeachesLesson=api;
 })(typeof window!=='undefined'?window:globalThis);

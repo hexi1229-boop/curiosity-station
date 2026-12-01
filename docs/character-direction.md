@@ -21,6 +21,17 @@
 
 素材：`assets/characters/wukong-peach-v1.png`。使用内置 image_gen 生成，透明背景原样保存到项目；无文字、商标或水印，数学图示另由可验证的 HTML/SVG 绘制。
 
+## 角色互动约定（2026-12-01 增补）
+
+- 可以增加短动作、轻音效与对话，但必须服务于具体学习动作。优先表现条件变化、对象区别与当前观察，不能用表演遮住材料、替代推理或强迫孩子等待。
+- 对话按可核验的当前状态生成；不提前泄露独立任务答案，不把一个可行候选说成全部解，不把试验条件当成原题条件，不把一次答对夸成已经掌握。角色说错的猜测必须明确交给孩子检验。
+- 文字与图形承担完整教学信息。声音默认关闭、用户主动开启后才播放，说明其含义；不自动读旁白、不循环背景音乐、不用奖惩声代替判断。动作可关闭，并尊重系统减弱动态设置。
+- 互动不增加题量、操作配额或通关门槛。错误或不确定仍可继续；保留真实首答、提示和修订，角色观察随操作记录，不伪造新的独立答题。
+- 适配MacBook与iPad，检查恢复、静音、无声音能力和离线；音效不能启动时说明，核心学习照常。可选效果脚本加载失败时，核心教学仍能运行。
+- 本次先落地于 `peaches`，后续角色按任务适配；不宣称所有旧课已完成互动升级。
+
+分桃课中，悟空在首答后随工作台操作作出一次短点头，候选/时刻信息短暂描边；观察句由分装数量、所选奇偶和班次实时计算。音效为约90毫秒的低增益合成提示，含义只是“操作发生”，不区分正确错误；无新增远程资源或外部对话服务。
+
 ## 本轮实际生成提示词
 
 Use case: illustration-story. Create one original Q-version chibi Sun Wukong character illustration as a transparent PNG asset for a Chinese child's mathematics lesson website about sorting peaches. Single full body monkey hero, clearly identifiable: expressive golden-brown monkey face and ears, golden circlet on forehead, red scarf, ochre tunic, tiger-striped waist wrap, long red-and-gold staff held safely upright in one hand, one pink peach in the other hand. Smart curious playful expression as if considering a puzzle, not aggressive. Two-and-a-half heads tall chibi proportions, clean strong silhouette, elegant hand-painted cel-shaded illustration with warm colors and restrained details readable at 240 pixels. All parts including staff and shoes completely inside frame, generous 8 percent transparent padding. No background, no platform, no cast shadow outside character, genuine transparent alpha. No text, no numbers, no logo, no watermark, no other characters. Original interpretation of the public-domain Monkey King, do not copy a particular film or game costume.

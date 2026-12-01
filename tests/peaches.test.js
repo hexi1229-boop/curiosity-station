@@ -12,3 +12,52 @@ test('restore sanitization bounds every mutable field without fabricating answer
 test('first judgement, example and hints timing, revision and checkpoints survive backup without changing older lessons',async()=>{const d=device(),old=d.F.create('开馆前的三张任务单：这次先找什么关系？',[{title:'旧题'}]);old.submit(0,'6',true,'旧理由');old.finish(0);const prior=plain(d.F.history()[0]),a=d.F.create(L.title,L.tasks);a.help(0,'查看13个桃子的短示例');a.submit(0,'25',false,'只找到一个');const first=plain(a.records[0].first);a.help(0,'打开工作台（含观察数据）');a.submit(0,'25、37、49',true,'减1后找12的倍数');a.finish(0);a.submit(1,'37',true,'商9为奇数');a.finish(1);a.help(2,'第一条线索');a.submit(2,'08:32',true,'第6班');a.finish(2);const s=L.sanitize({page:3,n:[37,49],totalOdd:false,packageParity:'even',minute:50,example:true});a.point({peaches:s,proofPanels:{0:true}});const other=device();assert.equal((await other.B.importText(d.B.exportText().content)).added,2);const restored=other.F.create(L.title,L.tasks);assert.deepEqual(plain(restored.records[0].first),first);assert.equal(restored.records[0].helps[1].phase,'首答后');assert.equal(restored.records[1].first.helped,false);assert.equal(restored.records[2].first.helped,true);assert.deepEqual(plain(restored.checkpoint.peaches),s);assert.deepEqual(plain(d.F.history().find(x=>x.id===prior.id)),prior);});
 test('uncertain learner can finish without quota, duplicate submissions or functioning storage, while fresh rounds preserve history',()=>{const d=device(),a=d.F.create(L.title,L.tasks),s=L.sanitize();for(let i=0;i<3;i++){a.submit(i,'暂时不确定；'+L.answer(i,s),null);assert.equal(L.revised(a.records[i].attempts.at(-1),L.answer(i,s),''),false);a.finish(i);}const b=d.F.create(L.title,L.tasks,true);b.point({peaches:L.sanitize()});assert.equal(a.index,3);assert.equal(b.index,0);assert.equal(d.F.history().length,2);const fail=device(true).F.create(L.title,L.tasks);fail.submit(0,'暂时不确定');assert.match(fail.html(),/本机保存未成功/);});
 test('character asset, course entry, prerequisite order, subject break, safe output and stable desktop entry are integrated',()=>{const order=C.items.map(c=>c.id);assert.equal(C.items.filter(c=>c.id===L.id).length,1);for(const id of ['remainders','parity','primes','opening'])assert.ok(order.indexOf(id)<order.indexOf(L.id));assert.equal(order[order.indexOf(L.id)-1],'beiying');assert.equal(C.home([]).featured.id,'stairs');assert.equal(device().F.courses.find(c=>c[0]===L.id)[2],'peaches.html');for(const m of read('peaches.html').matchAll(/(?:src|href)="([^"?#]+)(?:[^\"]*)"/g))assert.ok(fs.existsSync(path.join(__dirname,'..',m[1])),m[1]);for(const file of ['peaches.js','peaches-content.js'])new vm.Script(read(file));const png=fs.readFileSync(path.join(__dirname,'../assets/characters/wukong-peach-v1.png'));assert.equal(png.readUInt32BE(16),1199);assert.equal(png.readUInt32BE(20),1312);assert.equal(png[25],6);for(const k of ['id','start_url','scope'])assert.equal(JSON.parse(read('app.webmanifest'))[k],'./');const a=device().F.create(L.title,L.tasks);a.submit(0,'<img onerror=alert(1)>',null,'<script>bad</script>');assert.doesNotMatch(a.html(),/<img|<script>/);assert.match(a.html(),/&lt;script/);assert.match(read('peaches.html'),/非原著情节/);assert.match(read('peaches.css'),/prefers-reduced-motion/);});
+
+test('companion observations agree with all packing candidates and bus events, without treating quantity and quotient as the same',()=>{
+  for(let n=21;n<50;n++)for(const parity of ['any','odd','even']){
+    const s=L.sanitize({n:[n,n],packageParity:parity}),q=Math.floor(n/4),valid=n%4===1&&n%6===1&&(parity==='any'||q%2===(parity==='odd'?1:0));
+    const line=L.observation(1,s);if(parity!=='odd')assert.match(line,/原题仍要求奇数包/);assert.ok(line.includes(q+'是'+(q%2?'奇数':'偶数')));assert.equal(line.endsWith('还没有通过当前全部条件。'),!valid);
+  }
+  assert.match(L.observation(0,L.sanitize()),/可行候选；题目还要求找全所有可能/);
+  for(const totalOdd of [true,false])assert.match(L.observation(0,L.sanitize({totalOdd}),'total'),/仍留下25、37、49。它没有排除新的候选/);
+  const eventsA=new Set(),eventsB=new Set();for(let t=2;t<60;t+=6)eventsA.add(t);for(let t=5;t<60;t+=9)eventsB.add(t);
+  for(let minute=0;minute<60;minute++){
+    const line=L.observation(2,L.sanitize({minute}));assert.equal(line.includes('三项条件同时通过'),minute===32);
+    if(!eventsA.has(minute))assert.match(line,/甲线此刻不发车/);if(!eventsB.has(minute))assert.match(line,/乙线此刻不发车/);
+    if(eventsA.has(minute)&&eventsB.has(minute))assert.doesNotMatch(line,/两线没有同时发车/);
+  }
+  assert.match(L.observation(2,L.sanitize({minute:50})),/甲线第9班.*甲线不是偶数班/);
+  assert.doesNotMatch(L.observation(2,L.sanitize({minute:32})),/已经掌握|满分|天才/);
+});
+function effectsDevice({stored=null,reduced=false,resume='normal',storageFails=false,audio=true}={}){
+  const classList=()=>{const set=new Set();return {add:v=>set.add(v),remove:v=>set.delete(v),toggle:(v,on)=>on?set.add(v):set.delete(v),contains:v=>set.has(v)};};
+  const elements=Object.fromEntries(['[data-dialogue]','[data-sound]','[data-motion]','[data-effects-status]','.companion','.workbench'].map(k=>[k,{textContent:'',classList:classList(),attrs:{},setAttribute(k,v){this.attrs[k]=v;}}]));
+  const callbacks={},rootCallbacks={},timers=new Map(),saved=new Map(stored?[['curiosity-peaches-effects-v1',JSON.stringify(stored)]]:[]),calls={contexts:0,starts:0,stops:0,peaks:[],nodes:[]};let timerId=0,resolveResume;
+  const media={matches:reduced,addEventListener:(_,cb)=>media.onchange=cb},document={hidden:false,body:{classList:classList()},addEventListener:(type,cb)=>callbacks[type]=cb};
+  class Audio{
+    constructor(){calls.contexts++;this.state='suspended';this.currentTime=1;this.destination={};}
+    resume(){if(resume==='reject')return Promise.reject(Error('blocked'));if(resume==='deferred')return new Promise(resolve=>{resolveResume=()=>{this.state='running';resolve();};});this.state='running';return Promise.resolve();}
+    createOscillator(){const node={frequency:{value:0},connect(){},disconnect(){},start(){calls.starts++;},stop(){calls.stops++;}};calls.nodes.push(node);return node;}
+    createGain(){return {connect(){},disconnect(){},gain:{setValueAtTime(){},linearRampToValueAtTime(v){calls.peaks.push(v);}}};}
+  }
+  const window={document,AudioContext:audio?Audio:undefined,matchMedia:()=>media,localStorage:{getItem:k=>{if(storageFails)throw Error('blocked');return saved.get(k)||null;},setItem:(k,v)=>{if(storageFails)throw Error('blocked');saved.set(k,v);}},addEventListener:(type,cb)=>rootCallbacks[type]=cb,setTimeout:cb=>{timers.set(++timerId,cb);return timerId;},clearTimeout:id=>timers.delete(id)};
+  vm.runInNewContext(read('peaches-effects.js'),{window});const effects=window.PeachesEffects.create({querySelector:k=>elements[k]||null});effects.bind();
+  return {effects,elements,calls,saved,document,callbacks,rootCallbacks,media,timers,resume:()=>resolveResume?.()};
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+test('companion defaults silent, never autoplays on restore, limits volume, and muted text remains identical',async()=>{
+  const d=effectsDevice();assert.equal(d.calls.contexts,0);d.effects.observe('25个桃子');d.effects.react('仍留下三种候选');assert.equal(d.calls.contexts,0);assert.equal(d.elements['[data-dialogue]'].textContent,'仍留下三种候选');
+  d.elements['[data-sound]'].onclick();await flush();assert.equal(d.calls.starts,1);assert.ok(Math.max(...d.calls.peaks)<=.035);
+  d.effects.react('条件没有变化');await flush();assert.equal(d.calls.starts,1,'rapid repeated interactions are throttled');
+  d.elements['[data-sound]'].onclick();const starts=d.calls.starts;d.effects.react('保持同一条数学解释');assert.equal(d.calls.starts,starts);assert.equal(d.elements['[data-dialogue]'].textContent,'保持同一条数学解释');
+  const restored=effectsDevice({stored:{sound:true,motion:false}});assert.equal(restored.calls.contexts,0);assert.equal(restored.elements['[data-sound]'].textContent,'轻音效：开');assert.equal(restored.document.body.classList.contains('peach-still'),true);
+});
+test('mute and hiding the page cancel pending sound so resume cannot play later',async()=>{
+  for(const action of ['mute','hidden','leave']){const d=effectsDevice({resume:'deferred'});d.elements['[data-sound]'].onclick();if(action==='mute')d.elements['[data-sound]'].onclick();if(action==='hidden'){d.document.hidden=true;d.callbacks.visibilitychange();}if(action==='leave')d.rootCallbacks.pagehide();d.resume();await flush();assert.equal(d.calls.starts,0,action);}
+});
+test('system and manual reduced motion stop the actor; audio or storage failures leave the lesson usable',async()=>{
+  const d=effectsDevice({reduced:true});d.effects.react('文字照常');assert.equal(d.elements['.companion'].classList.contains('is-responding'),false);assert.equal(d.elements['[data-motion]'].disabled,true);
+  d.media.matches=false;d.media.onchange();d.effects.react('小幅动作');assert.equal(d.elements['.companion'].classList.contains('is-responding'),true);d.elements['[data-motion]'].onclick();assert.equal(d.elements['.companion'].classList.contains('is-responding'),false);
+  for(const options of [{audio:false},{resume:'reject'}]){const f=effectsDevice(options);f.elements['[data-sound]'].onclick();await flush();assert.match(f.elements['[data-effects-status]'].textContent,/暂不可用/);assert.equal(f.elements['[data-sound]'].textContent,'轻音效：关');f.effects.observe('仍能核对数量');assert.equal(f.elements['[data-dialogue]'].textContent,'仍能核对数量');}
+  const f=effectsDevice({storageFails:true});f.elements['[data-motion]'].onclick();f.effects.observe('<img onerror=bad()>');assert.equal(f.elements['[data-dialogue]'].textContent,'<img onerror=bad()>');
+});
