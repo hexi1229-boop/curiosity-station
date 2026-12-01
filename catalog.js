@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'opening',name:'开馆前的三张任务单：这次先找什么关系？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','混合迁移','方案计数','面积关系','同向追及','相邻间隔'],description:'联票怎样安排、颜料要备多少、巡逻日志能告诉你什么？先选自己的思路，再用验证台与证明核对。',icon:'任务单',time:'18–25分钟 · 可分次',tasks:3,fresh:true},
     {id:'meetagain',name:'再次相遇，为什么不一定在起点？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','行程','反向相遇','环形','相遇周期','初始距离','逆向建模'],description:'跟着两人反向绕圈，区分位置与合走路程；错开起点求两次相遇，再凭日志反推环道和初始路段。',icon:'再·遇',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'clarify',name:'队友说“太响了”，你听懂他想改什么了吗？',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['听说','口语','语境','澄清','词汇','短语动词','turn it down','grip'],description:'听出问题，动手调小背景音乐；再换到机器人讲解，先问清哪里没懂，用自己的话解释并确认。',icon:'听·问',time:'12–16分钟 · 可分次',tasks:4,fresh:true},
     {id:'yongxue',readingTitle:'咏雪',name:'共读《咏雪》：同一场雪，两个比喻为什么都像，又不一样？',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','世说新语','文言文','咏雪','比喻','词义','作者意图','证据边界'],description:'全文点读，从颜色、形态与动作比较两个比喻；再区分原文明说与有据推断，换读一篇雨后短文。',icon:'咏雪',time:'15–18分钟 · 可分次',format:'readalong',tasks:3,fresh:true},
@@ -103,7 +104,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',

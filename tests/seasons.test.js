@@ -76,5 +76,5 @@ test('catalog, records and cache register the geography lesson once after day an
   assert.ok(order.indexOf('daynight')<order.indexOf('seasons'));
   assert.equal((feedback.match(/\['seasons'/g)||[]).length,1);
   assert.match(feedback,/findIndex\(course=>course\[0\]==='daynight'\)\+1/);
-  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v192`/);
+  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v193`/);
 });
