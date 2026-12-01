@@ -1,0 +1,27 @@
+# 课程角色与 Q 版形象
+
+2026-12-01 用户确认：角色范围扩展到秦始皇、刘备、关羽、张飞、项羽、孙悟空、哪吒等，按课程需要自行选角；要求 Q 版且有辨识度。
+
+- 先定知识目标与任务，再决定角色是否有作用。角色可以提出猜测、暴露误解、提供可验证的条件；不能靠换皮充当新课，也不默认连续使用同一个人物。
+- 原创 Q 版，轮廓清楚、缩到约240像素仍能认出关键特征。用姿态、神情与任务相关物件传达性格，角色名同时可读；颜色不是唯一识别线索。
+- 历史人物、文学形象、神话角色分别标清。借角色设计的数学故事注明虚构，不把台词或任务当作史实、原著情节；历史课涉及真实事迹、年代、服饰时另行核对来源。
+- 刘备、关羽、张飞按“刘、关、张”的常用组合理解。下表是艺术设计方向，不是人物真实容貌或历史服制的考证结论；不复刻某一影视或游戏版本。
+
+| 角色 | 识别方向 | 可适配的任务（按需） |
+| --- | --- | --- |
+| 秦始皇 | 玄色衣、冠、简牍，明确姓名 | 度量与规则统一、多条件决策 |
+| 刘备 | 长耳、温和表情、双剑的传统文学造型 | 协作、资源与方案比较 |
+| 关羽 | 红脸、长髯、绿袍、长柄刀的传统文学造型 | 规则执行、边界与约束 |
+| 张飞 | 浓眉、圆眼、浓须、蛇矛的传统文学造型 | 直觉猜测与反例检验 |
+| 项羽 | 披甲、披风、长戟，配姓名标识 | 力量直觉、策略与取舍 |
+| 孙悟空 | 猴脸、金箍、红巾、虎纹腰围、金箍棒 | 变化、分配、真假线索 |
+| 哪吒 | 双髻、红绫、风火轮 | 运动、路径、对称与变化 |
+
+本轮只制作并使用孙悟空；其他角色作为后续选择范围，未生成素材，不标作已完成。分桃课是原创虚构数学情境，孙悟空的作用是提出“线索越多越能确定吗”的猜测，交给孩子检验。
+
+素材：`assets/characters/wukong-peach-v1.png`。使用内置 image_gen 生成，透明背景原样保存到项目；无文字、商标或水印，数学图示另由可验证的 HTML/SVG 绘制。
+
+## 本轮实际生成提示词
+
+Use case: illustration-story. Create one original Q-version chibi Sun Wukong character illustration as a transparent PNG asset for a Chinese child's mathematics lesson website about sorting peaches. Single full body monkey hero, clearly identifiable: expressive golden-brown monkey face and ears, golden circlet on forehead, red scarf, ochre tunic, tiger-striped waist wrap, long red-and-gold staff held safely upright in one hand, one pink peach in the other hand. Smart curious playful expression as if considering a puzzle, not aggressive. Two-and-a-half heads tall chibi proportions, clean strong silhouette, elegant hand-painted cel-shaded illustration with warm colors and restrained details readable at 240 pixels. All parts including staff and shoes completely inside frame, generous 8 percent transparent padding. No background, no platform, no cast shadow outside character, genuine transparent alpha. No text, no numbers, no logo, no watermark, no other characters. Original interpretation of the public-domain Monkey King, do not copy a particular film or game costume.
+
