@@ -1,6 +1,6 @@
 # M-T14 明明跑得更快，为什么还没追上？｜验收记录
 
-日期：2026-12-01。入口：`catchup.html`。当前状态：**本地验收通过，待发布及线上独立核验**。用户已授权自检通过后发布至原小站。
+日期：2026-12-01。入口：`catchup.html`。当前状态：**已验收并发布，线上独立核验通过**。用户已授权自检通过后发布至原小站。
 
 ## 教学设计与覆盖边界
 
@@ -50,3 +50,31 @@
 仅新增静态课件和本机互动，无外部依赖、账号、上传或后端接口。用户输入通过value和反馈转义显示；图形模板仅接收固定标签与校验后的数字。没有动态执行用户输入。只改新课、目录、记录注册、缓存版本、直接受影响测试及计划/验收文档。原记录/备份格式和PWA清单不变。
 
 发布前核对原仓库HEAD和全部原文件哈希；推送不能代替上线确认，须再核对正式资源内容与课程库入口。
+
+
+## 已发布核验 · 2026-12-01
+
+- 课程提交 `66514b83781bc6826967af5a88084bcb2345aa46`；最终文案边界修正提交 `7101a47f0c6f746c5af0f5a911cfca9c49f08315`，均已推送原仓库main。
+- 正式入口：https://hexi1229-boop.github.io/curiosity-station/catchup.html 。
+- 最终版本14个正式页面/资源均HTTP 200，SHA-256逐项与验收文件完全一致。部署期间的新文件404和旧资源未被当作上线成功；等最终核验通过才交付。
+- 浏览器在原课程库正常刷新后搜索“明明跑得更快”，找到唯一入口；从卡片进入正式课程，首屏与短示例正确，无横向溢出或控制台警告/错误。
+- 未在正式站提交测试答案；初始短示例曝光会按既有逻辑自动留存，不能当作孩子学习证据。
+- 原PWA清单完全不变，id、start_url、scope仍为`./`，首页网址与iPad桌面入口无需更换；缓存v188，记录、导出与离线机制保留。
+- 本次预览进程已全部停止，浏览器尺寸覆盖已重置，正式课程页已保留并保存截图。
+
+| 线上文件 | 与本地一致的SHA-256 |
+|---|---|
+| `catchup.html` | `4a7778a83998632e9a3d7303aa4b255f627e4adbb1e063ee304b22dc184ec2b5` |
+| `catchup.css` | `29a43568f918e76986a29a5ba1a0437bd99c8df06d0228ea69be7f511342500e` |
+| `catchup.js` | `3fb7df4801bef28a677ab7b948c2af08ff2b4ec2cf71f106265187d85a6568d0` |
+| `catchup-content.js` | `b512f4ec52066165a250a5c6f908a3cb72fad6912038cb5dfe54428a3db2816b` |
+| `catalog.js` | `52054fb9196afc23864c091b5ff9c73014b1e518b0ccfeec75762eef7dc9df43` |
+| `learning-feedback.js` | `d795487207af35535ff3c68abdb3292ec98b70e48cb24a5a6c1a34cd0da53919` |
+| `sw.js` | `90fa180443ebe77bb7736332a51af1d0c80257a0b12cc1faad42a212fedc6e02` |
+| `index.html` | `e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8` |
+| `courses.html` | `1a41f4b050848d870169a47fccf22cf3dc3b0451c6ada28b60c61d07b82bb3e6` |
+| `records.html` | `23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c` |
+| `app.webmanifest` | `02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859` |
+| `app.js` | `5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859` |
+| `style.css` | `892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc` |
+| `learning-feedback.css` | `55d12eb6e5121060957dc12a54f73b14ca3f3189b6859b07c1b2996ccb7326f5` |
