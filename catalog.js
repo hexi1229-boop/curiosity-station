@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'clarify',name:'队友说“太响了”，你听懂他想改什么了吗？',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['听说','口语','语境','澄清','词汇','短语动词','turn it down','grip'],description:'听出问题，动手调小背景音乐；再换到机器人讲解，先问清哪里没懂，用自己的话解释并确认。',icon:'听·问',time:'12–16分钟 · 可分次',tasks:4,fresh:true},
     {id:'yongxue',readingTitle:'咏雪',name:'共读《咏雪》：同一场雪，两个比喻为什么都像，又不一样？',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','世说新语','文言文','咏雪','比喻','词义','作者意图','证据边界'],description:'全文点读，从颜色、形态与动作比较两个比喻；再区分原文明说与有据推断，换读一篇雨后短文。',icon:'咏雪',time:'15–18分钟 · 可分次',format:'readalong',tasks:3,fresh:true},
     {id:'catchup',name:'明明跑得更快，为什么还没追上？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','行程','追及','相对速度','速度差','环形跑道','分段'],description:'拨动时间，看差距怎样缩小；在环形跑道上分清当前位置与累计路程，再从停留记录独立推理首次追上时刻。',icon:'追·及',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
     {id:'arearatio',name:'斜线没给长度，面积怎么求？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何','面积','等高','面积比','辅助线','连续分割'],description:'让顶点沿平行线滑动，拼接说明面积为什么不变；连续换两次底找小块，再从侧放玻璃图的局部反求整体。',icon:'底·高',time:'15–20 分钟 · 可分次',tasks:3,fresh:true},
@@ -98,7 +99,7 @@
     {id:'rocket',name:'火箭为什么要回收？',subject:'科学',group:'explore',stages:['六年级','初中衔接'],tags:['火箭','回收','成本','决策','太空'],description:'看一级助推器回来，再算算什么时候更划算。',icon:'↗',time:'8–10 分钟'}
   ];
   const recommendedOrder=[
-    'repair','pairing','fieldwork','routecount','remainders','arearatio','catchup','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice','yongxue',
+    'repair','pairing','fieldwork','routecount','remainders','arearatio','catchup','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice','yongxue','clarify',
     'readenglish','poememotion','liketerms','brackets','equation','discount','angle180','persuade','parallel','chun','triangle180','polygon360','rigidmotion','history','prexia','erlitou','oracle','guandimiao','ligui','zhou-network','springautumn','chentaiqiu','massconservation','activewords','chinese','gist','english','briefing','math','scale','reading','journey','weighted','balance','qualifier','causal','character','baicao','beiying','fairtest',
     'negative','now','tomato','map','change','speed','addition','supplies','cell','grid','particle','density','subtract','hangar','division','contour','purity','forces','multiply','past','photosynthesis','daynight','seasons','elements','inertia','quotient','pressure','power','focus',
     'yungong','music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
