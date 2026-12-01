@@ -34,6 +34,8 @@
 
 哪吒素材为 `assets/characters/nezha-note-v1.png`；用于观察上下文与追问，动作不自动肯定孩子已掌握。具体生成提示词、词义来源和验收见 [wordtrail-review](wordtrail-review.md)。
 
+整除课 `digitsum` 复用悟空分桃形象与可选效果：同一类分装对象衔接到十进制，而非靠新增人物制造新意。角色在首答后依当前数据区分有效反例、符合的一例、不满足前提的例子，以及单项筛选和原题全部条件。内容与论证先定，角色最后接入；验收包含泄题、分心和状态更新准确性。详见 [digitsum-review](digitsum-review.md)。
+
 ## 孙悟空实际生成提示词
 
 Use case: illustration-story. Create one original Q-version chibi Sun Wukong character illustration as a transparent PNG asset for a Chinese child's mathematics lesson website about sorting peaches. Single full body monkey hero, clearly identifiable: expressive golden-brown monkey face and ears, golden circlet on forehead, red scarf, ochre tunic, tiger-striped waist wrap, long red-and-gold staff held safely upright in one hand, one pink peach in the other hand. Smart curious playful expression as if considering a puzzle, not aggressive. Two-and-a-half heads tall chibi proportions, clean strong silhouette, elegant hand-painted cel-shaded illustration with warm colors and restrained details readable at 240 pixels. All parts including staff and shoes completely inside frame, generous 8 percent transparent padding. No background, no platform, no cast shadow outside character, genuine transparent alpha. No text, no numbers, no logo, no watermark, no other characters. Original interpretation of the public-domain Monkey King, do not copy a particular film or game costume.
