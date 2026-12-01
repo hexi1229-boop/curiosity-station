@@ -1,0 +1,38 @@
+{
+  "note": {
+    "file": "wordtrail-note.m4a",
+    "script": "Hi Nezha. Bring something light. We have to carry the sign upstairs. The large metal sign is too heavy, so please bring the small plastic sign instead. Bring a light, too. The hall will be dark. A battery-powered lamp is fine. See you at six! Mia.",
+    "voice": "macOS Samantha",
+    "requestedWordsPerMinute": 150,
+    "durationSeconds": 17.199773,
+    "bytes": 221636,
+    "sha256": "b6bdb4e58b4738f9e13f94d7193d371bde004eceb0c72d19771fe0b650eb0611"
+  },
+  "weight": {
+    "file": "wordtrail-weight.m4a",
+    "script": "I mean the weight. We have to carry it upstairs.",
+    "voice": "macOS Samantha",
+    "requestedWordsPerMinute": 150,
+    "durationSeconds": 2.978141,
+    "bytes": 39358,
+    "sha256": "532531721544e39b5682fa8cb47fdfa6a4c00991584f03d62328de6ebd9beb98"
+  },
+  "colour": {
+    "file": "wordtrail-colour.m4a",
+    "script": "I mean the colour. The dark case will be hard to see against the black wall.",
+    "voice": "macOS Samantha",
+    "requestedWordsPerMinute": 150,
+    "durationSeconds": 4.313288,
+    "bytes": 57092,
+    "sha256": "583f52e2e4cc86f1b7ebc0cb2ea045f0c2cac0bb6ab972886d5392bfa08a6c11"
+  },
+  "notice": {
+    "file": "wordtrail-notice.m4a",
+    "script": "Game Night: Controller Check. Checking your controller is free of charge. If it needs a new part, you pay only for that part. Please charge the battery before you come. Bring your own charging cable.",
+    "voice": "macOS Samantha",
+    "requestedWordsPerMinute": 150,
+    "durationSeconds": 12.716417,
+    "bytes": 162186,
+    "sha256": "8e7074f58fe932d1dde5e7d7a1b108edb414df7413879b62c0602c1a4aa07db2"
+  }
+}
