@@ -54,7 +54,7 @@ test('state sanitizer keeps bounded whitelisted work and rejects forged mastery'
 test('course is uniquely registered, recommended after English reading and released offline',()=>{
   const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),html=read('poememotion.html'),js=read('poememotion.js'),sw=read('sw.js');
   assert.match(catalog,/id:'poememotion'.*subject:'语文'.*tasks:3.*fresh:true/s);
-  assert.match(catalog,/recommendedOrder=\[\s*'repair','pairing','fieldwork','routecount','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice',\s*'readenglish','poememotion','liketerms'/s);
+  assert.match(catalog,/recommendedOrder=\[\s*'repair','pairing','fieldwork','routecount','remainders','overlap','primes','rewind','cycle','parity','pigeonhole','stairs','wordchoice',\s*'readenglish','poememotion','liketerms'/s);
   assert.equal((catalog.match(/id:'poememotion'/g)||[]).length,1);
   assert.equal((feedback.match(/\['poememotion'/g)||[]).length,1);
   assert.match(feedback,/\['poememotion','景物都看懂了，诗人的心情从哪里来？','poememotion\.html'\]/);
@@ -66,7 +66,7 @@ test('course is uniquely registered, recommended after English reading and relea
   assert.match(js,/class="poem-tail" hidden aria-hidden="true"/);
   assert.match(js,/class="scene-bridge"'\+\(hidden\?' hidden aria-hidden="true"/);
   assert.match(js,/requestAnimationFrame\(\(\)=>host\.querySelector\('\[data-lens=/);
-  assert.match(sw,/CACHE_PREFIX\}v185/);
+  assert.match(sw,/CACHE_PREFIX\}v186/);
 });
 
 test('a new learning session binds to poememotion and keeps open readings unscored',()=>{
