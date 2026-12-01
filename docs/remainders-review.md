@@ -1,6 +1,6 @@
 # M-T12 分装侦探：余数怎样帮你锁定总数？｜验收记录
 
-日期：2026-12-01。入口：`remainders.html`。当前状态：**本地制作及验收通过，等待发布与线上独立核验**。用户已授权自检通过后发布至原小站。
+日期：2026-12-01。入口：`remainders.html`。当前状态：**已验收并发布，线上独立核验通过**。用户已授权自检通过后发布至原小站。
 
 ## 选题与教学审查
 
@@ -49,3 +49,31 @@
 新增静态课件、本机互动，无账号、上传、服务端接口或外部依赖。输入文字通过value与既有反馈转义显示；SVG和分装模板只接收固定枚举与校验后的有界数字。用户输入不进入可执行表达式。只调整新课、目录、记录注册、缓存版本、直接相关测试及课程/验收文档；保留原学习记录协议、备份与PWA清单。
 
 发布前对源目录原文件哈希与HEAD做冲突检查；提交推送不能替代线上读回。
+
+
+## 已发布核验 · 2026-12-01
+
+- 课程提交 `fd27eec6291e310d9bddc14e1b07416ad4e87bfd`，已推送原仓库main。
+- 正式入口：https://hexi1229-boop.github.io/curiosity-station/remainders.html 。
+- 首次检查时Pages尚未更新，未提前宣称上线；更新后14个页面/资源均HTTP 200，逐项SHA-256与验收文件完全一致，详见下表。
+- 浏览器从原课程库搜索“分装侦探”，找到唯一新课卡片并进入正式课页；正常联网刷新后新目录生效。正式页面内容正确，无横向溢出、无控制台错误或警告。未在正式站提交测评答案；初始短示例曝光会按既有逻辑自动留存，不解读为孩子已学习。
+- PWA清单没有改动，id、start_url、scope保持`./`；首页和iPad桌面入口无需更换。缓存版本v186，既有记录格式与导出功能保留。
+- 发布验收截图已保留；浏览器恢复默认尺寸，并把正式课程页留在侧边供查看。本地预览进程已关闭。
+- 线上核验依据为实际HTTP内容及浏览器读回，不把Git推送成功等同上线，也不声称已验证实体iPad Safari。
+
+| 线上文件 | 与本地一致的SHA-256 |
+|---|---|
+| `remainders.html` | `44e6cdc12a4271523825e25259b1ffe947f382b3a58d222203326abc4938e943` |
+| `remainders.css` | `7676cb44fd266d68dbab6b3296fc11726d56434c905a7c3c53048c896fadc7cd` |
+| `remainders.js` | `d4c365653d557c0291b5c01239b4a9ae4b46e6e4a09d51621ecf57d0796992f5` |
+| `remainders-content.js` | `27db174591bc6aaa7520e24f189e56dc2f9023f03c197df112dd9c292edacf91` |
+| `catalog.js` | `f2c1480ed47c4ca450c6f0aeed57ce1478be7a3bb6b01863444484eb8ee8675f` |
+| `learning-feedback.js` | `33813155abc6fd658f34a5920fafbbb0a53b61c540f245697a3bd317f175ce01` |
+| `sw.js` | `ea9217f5fb53bfa974c8c7425c832bee7909f2bc6b96c10bdae1fcb9df798466` |
+| `index.html` | `e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8` |
+| `courses.html` | `1a41f4b050848d870169a47fccf22cf3dc3b0451c6ada28b60c61d07b82bb3e6` |
+| `records.html` | `23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c` |
+| `app.webmanifest` | `02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859` |
+| `app.js` | `5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859` |
+| `style.css` | `892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc` |
+| `learning-feedback.css` | `55d12eb6e5121060957dc12a54f73b14ca3f3189b6859b07c1b2996ccb7326f5` |
