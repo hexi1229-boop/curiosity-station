@@ -1,0 +1,225 @@
+{
+  "courseId": "shore",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/shore.html",
+  "releaseCommit": "22fdf162f6054c685c9207923d78a73f67bcfa6e",
+  "verifiedAt": "2026-12-02T13:21:56.950622+00:00",
+  "resources": [
+    {
+      "path": "assets/characters/nezha-note-v1.png",
+      "status": 200,
+      "bytes": 1575693,
+      "sha256": "0fd8a766ffd21b96879c6ab0a32b9de8c3f260db4acaff9d61ff20756d250686",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "shore.html",
+      "status": 200,
+      "bytes": 3864,
+      "sha256": "f6c3e8d070e49ae1a51263abcf9353987da4ee6a5e88fc0d2453348e03247f0e",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "shore.css",
+      "status": 200,
+      "bytes": 8470,
+      "sha256": "27248586289a8f5557ce45b456e4911e220b814712e42e3d115ba7d739281615",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "shore.js",
+      "status": 200,
+      "bytes": 20525,
+      "sha256": "a8d3ba7658940c4eac4973b12acf1b59ce62649635b42f6396cf6079c1651c01",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "shore-content.js",
+      "status": 200,
+      "bytes": 3147,
+      "sha256": "988eb69ddecc934940dc8f2d59dd5239694706116d97f689fc152ba23eb44814",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 51928,
+      "sha256": "2fb1cb81c4dbe0c606c13ef135a0534c28feb749baa2e245efc21f9782cd929e",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29345,
+      "sha256": "362fae508b402a298b5356d2ac597dea066b2a0b9ffcfbd391b7d1e0696438fe",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "d75b8e5ff1b1c2a4fe665e3a2199ab59f241660a4bb89a5490b410c7bba90589",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v208",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browser": {
+    "checks": [
+      "initial page and default transfer give conditions without revealing constructions or answers",
+      "real pointer drag and keyboard move P within the legal bank; observations never create answers",
+      "first reasoning remains separate from subsequent proof exposure and unscored revision",
+      "four proof steps disclose their corresponding construction and reach exact equality through the construction action",
+      "constrained transfer distinguishes an illegal free optimum from the legal endpoint and exposes the full arbitrary-Q proof",
+      "refresh restores state and drafts, safe output and backup/import retain first versions",
+      "completion without answers never claims mastery, and first note after readback records actual reference exposure",
+      "storage failure leaves geometry and explanations usable and never reports a successful save",
+      "touch drag follows the SVG coordinate transform and clamps to the legal wall segment",
+      "MacBook and iPad viewports fit working diagrams, controls and complete reference",
+      "reduced-motion and script-free paths retain teaching, course library contains one entry",
+      "offline reload restores character, geometry, proof, saved notes and record export"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Chrome on Mac; MacBook and iPad viewport/touch emulation, not physical iPad Safari",
+    "ok": true,
+    "verifiedAt": "2026-12-02T13:25:37.548Z"
+  },
+  "initialOfflineCheck": {
+    "result": "Timed out waiting for ready status after 35 seconds; 11 other workflow groups passed.",
+    "cause": "Not confirmed; original run lacked cache-state diagnostics.",
+    "followup": "Independent cold context ready by 5.46 seconds, 24 cached resources, offline reload preserved geometry and character. Entire 12-workflow public suite then passed with unchanged runtime files and unchanged 35-second threshold.",
+    "firstFailure": {
+      "checks": [
+        "initial page and default transfer give conditions without revealing constructions or answers",
+        "real pointer drag and keyboard move P within the legal bank; observations never create answers",
+        "first reasoning remains separate from subsequent proof exposure and unscored revision",
+        "four proof steps disclose their corresponding construction and reach exact equality through the construction action",
+        "constrained transfer distinguishes an illegal free optimum from the legal endpoint and exposes the full arbitrary-Q proof",
+        "refresh restores state and drafts, safe output and backup/import retain first versions",
+        "completion without answers never claims mastery, and first note after readback records actual reference exposure",
+        "storage failure leaves geometry and explanations usable and never reports a successful save",
+        "touch drag follows the SVG coordinate transform and clamps to the legal wall segment",
+        "MacBook and iPad viewports fit working diagrams, controls and complete reference",
+        "reduced-motion and script-free paths retain teaching, course library contains one entry"
+      ],
+      "errors": [],
+      "badHTTP": [],
+      "externalRequests": [],
+      "scope": "Chrome on Mac; MacBook and iPad viewport/touch emulation, not physical iPad Safari",
+      "ok": false,
+      "failure": "page.waitForFunction: Timeout 35000ms exceeded.\n    at /Users/hexi/Documents/aigc/sites/curiosity-station-github/tools/shore/browser-check.cjs:21:169\n    at async check (/Users/hexi/Documents/aigc/sites/curiosity-station-github/tools/shore/browser-check.cjs:4:31)\n    at async /Users/hexi/Documents/aigc/sites/curiosity-station-github/tools/shore/browser-check.cjs:21:1",
+      "verifiedAt": "2026-12-02T13:23:14.697Z"
+    }
+  }
+}
