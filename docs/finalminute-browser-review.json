@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "whole original story, sixteen inline notes and unlocked sections are available without submissions",
+    "word notes open without replacing the story and Escape returns focus",
+    "new-context message starts without model reply; draft is not a submitted answer",
+    "first expression stays intact across reference, revision, refresh and finish-then-edit",
+    "training logs keep chronology, exact endpoints and displayed sentence aligned when conditions change",
+    "playback stops at boundary, resets visibly and pauses when navigating; checkpoints restore without playback",
+    "audio only plays on request, one clip at a time and stops on navigation or panel closure",
+    "backup to a fresh device preserves original expression and navigation state",
+    "MacBook and iPad sizes fit full text, annotations, open panels, timelines and native audio",
+    "reduced motion and keyboard keep the same content without autoplay",
+    "storage failure and missing audio still allow reading without invented answers",
+    "all five clips, lesson, records and backup remain usable offline after explicit audio save"
+  ],
+  "errors": [],
+  "ok": true
+}
