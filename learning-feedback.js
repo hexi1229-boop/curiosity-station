@@ -127,6 +127,7 @@
       event.source.postMessage({type:'learning-saved-v1',ok:!storageError},'*');
     });
   }
+  courses.unshift(['shore','河岸边的停靠点','shore.html']);
   courses.unshift(['maiyou','共读《卖油翁》：园圃中的相逢','maiyou.html']);
   courses.unshift(['terminal','酷霸的运算终端','terminal.html']);
   courses.unshift(['courtyard','庭院里的第四块花圃','courtyard.html']);

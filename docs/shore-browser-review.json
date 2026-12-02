@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "initial page and default transfer give conditions without revealing constructions or answers",
+    "real pointer drag and keyboard move P within the legal bank; observations never create answers",
+    "first reasoning remains separate from subsequent proof exposure and unscored revision",
+    "four proof steps disclose their corresponding construction and reach exact equality through the construction action",
+    "constrained transfer distinguishes an illegal free optimum from the legal endpoint and exposes the full arbitrary-Q proof",
+    "refresh restores state and drafts, safe output and backup/import retain first versions",
+    "completion without answers never claims mastery, and first note after readback records actual reference exposure",
+    "storage failure leaves geometry and explanations usable and never reports a successful save",
+    "touch drag follows the SVG coordinate transform and clamps to the legal wall segment",
+    "MacBook and iPad viewports fit working diagrams, controls and complete reference",
+    "reduced-motion and script-free paths retain teaching, course library contains one entry",
+    "offline reload restores character, geometry, proof, saved notes and record export"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Chrome on Mac; MacBook and iPad viewport/touch emulation, not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-02T13:14:12.162Z"
+}
