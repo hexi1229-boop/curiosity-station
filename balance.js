@@ -134,7 +134,7 @@ const questions=[
   {skill:'设计分组',title:'想保证两次找到，第一称选哪种？',context:'9 个中已知恰有 1 个更重。要让最不利的结果也方便处理。',kind:'choice',options:['4 对 4，另 1 个留桌上。','3 对 3，另 3 个留桌上。','1 对 1，另 7 个留桌上。'],answer:1,hint:'第一称之后只剩一次机会；每一种结果都要留下不超过 3 个候选。',explanation:'3 对 3：左重、右重、平衡都只留下 3 个候选。剩下的 1 次足够从这 3 个里找到更重的那个。'},
   {skill:'读懂结果',title:'第一称平衡了，是不是白称了？',context:'1、2、3 号放左边，4、5、6 号放右边；结果平衡。下一步应调查谁？',kind:'choice',options:['7、8、9 号，因为前 6 个都被排除了。','1、2、3 号，因为它们在左盘。','仍要检查全部 9 个，平衡没有信息。'],answer:0,hint:'恰好只有一个更重；它若在任一盘，两盘就不会平衡。',explanation:'平衡也是线索！两盘数量相等且重量相同，偏重的果子没有上秤，所以只剩 7、8、9 号。'},
   {skill:'亲手操作',explanation:'第一称把9个分成3、3、3，取两组上秤：左重只查左边3个，右重只查右边3个，平衡只查桌上3个。第二称从这3个中拿1个对1个，剩下1个留桌上：左重、右重、平衡分别锁定左、右、桌上的那1个。每一种结果都唯一确定，才叫保证找到。',title:'换一局，你来亲手锁定它。',context:'偏重的编号随机。最多称 2 次，确认时要有唯一答案；猜中不算完成推理。',kind:'hands'},
-  {skill:'解释“最少”',title:'“我称一次就找到了，所以最少一次。”对吗？',context:'小舟称 4 对 4，碰巧平衡，确定桌上那一个更重。他把这次的好运当成了保证。',kind:'choice',options:['对，一次成功就证明每次都能一次找到。','不对，因为天秤不能称 4 对 4。','不对，要看所有情况。一次最多 3 种结果，不能唯一分清 9 种可能。'],answer:2,hint:'“最少需要几次”问的是：最不利的情况下，也保证找到。',explanation:'一次碰巧成功，不等于能保证。1 次最多区分 3 种可能，分不清全部 9 种；而 3、3、3 的方案能保证两次找到。因此最少是 2 次。'},
+  {skill:'解释“最少”',title:'判断小舟的称法',context:'小舟称 4 对 4，结果平衡，确定桌上那一个更重。他说：“照这样称，每次都能只称一次找出更重的那个。”你同意吗？',kind:'choice',options:['同意他的说法。','不同意他的说法。'],answer:1,reasonPrompt:'用一种可能的称量结果支持你的判断。可以口头说，也可以记一句。',hint:'“最少需要几次”问的是：最不利的情况下，也保证找到。',explanation:'如果左盘较重，左边 4 个都可能是重果子，一次仍不能确定是哪一个；这就足以反驳“每次都能”。进一步看，1 次最多区分 3 种可能，不能分清全部 9 种；而 3、3、3 的方案能保证两次找到。因此最少是 2 次。'},
   {skill:'迁移与表达',title:'改成 12 个果子，最少几次能保证找到？',context:'条件仍是“恰有 1 个更重，其余一样重”。想一想两次最多区分多少种情况。',kind:'transfer',answer:3,hint:'两次最多区分 3 × 3＝9 种，够不够？可以先分 4、4、4；锁定 4 个后，再称 2 对 2。',explanation:'最少 3 次。两次最多区分 9 种，不能覆盖 12 种。三次的办法：先称 4 对 4，锁定可疑的 4 个；再称 2 对 2，锁定 2 个；最后称 1 对 1，找到更重的那个。'}
 ];
 const questionBox=document.querySelector('#balance-question');
@@ -148,18 +148,19 @@ function renderQuestion(focus=true) {
   const inputId='balance'==='scale'?'length-answer':'balance'==='balance'?'weigh-answer':'cost-answer';
   let selected=feedbackLog.records[questionIndex].draft?.$choice ?? null;
   let body=q.kind==='hands'?'<div id="practice-balance"></div>':number?`<div class="number-entry"><label for="${inputId}">填入计算结果</label><div><input id="${inputId}" inputmode="decimal" autocomplete="off"><span>${q.unit||('balance'==='balance'?'次':'任务币')}</span><button class="secondary" id="check-number">核对一下</button></div></div>`:q.kind==='speak'?'':(q.kind==='chart'?chartTable():'')+`<div class="rocket-answers">${q.options.map((option,i)=>`<button class="rocket-answer" data-answer="${i}" aria-pressed="false">${LearningFeedback.esc(option)}</button>`).join('')}</div>`;
+  if(q.reasonPrompt) body+=`<div class="evidence-reason"><label for="minimum-reason">${LearningFeedback.esc(q.reasonPrompt)}</label><textarea id="minimum-reason" rows="2" maxlength="500" placeholder="可留空；先保留你的判断。"></textarea></div><button class="primary" id="check-judgment">留住判断，再核对</button>`;
   if(final) body+=LearningFeedback.reasonField('balance'==='balance'?'用一句话或一个算式，说明为什么更少不够、你的办法怎样做到':'balance'==='scale'?'用一句话说明：为什么选它，另外两种呢？':'留一句你的建议：选什么、为什么、还要确认什么？')+(q.kind==='speak'||q.kind==='design'?'<button class="primary" id="submit-reason">记下答案和理由，再核对</button>':'');
   questionBox.innerHTML=`<div class="rocket-question"><div class="quiz-meta"><span>第 ${questionIndex+1} / 5 题 · ${q.skill}</span><span class="quiz-dots" aria-hidden="true">${questions.map((_,i)=>`<i class="${i<=questionIndex?'active':''}"></i>`).join('')}</span></div><h3 tabindex="-1">${q.title}</h3><p class="question-context">${q.context}</p>${body}<div class="rocket-feedback" role="status" id="question-feedback"></div>${q.hint?`<details class="quiz-help" data-help="题目提示"><summary>给我一点提示</summary><p>${q.hint}</p></details>`:''}<div id="reason-review" hidden></div><div class="guided-exit"><button class="text-button" id="show-method">暂时卡住，先看方法</button><div id="guided-method" hidden></div></div><div class="quiz-next"><span>首次作答会保留；不计时、不排名。</span><button class="primary" id="next-question" disabled>${final?'查看学习反馈':'下一题'} →</button></div></div>`;
   const next=questionBox.querySelector('#next-question'),feedback=questionBox.querySelector('#question-feedback');
   LearningFeedback.watchHelp(questionBox,feedbackLog,questionIndex);
   function check(answer,correct,restoring=false) {
-    const reason=final?LearningFeedback.readReason(questionBox):'';
+    const reason=final?LearningFeedback.readReason(questionBox):q.reasonPrompt?questionBox.querySelector('#minimum-reason').value.trim():'';
     if(final&&!reason) {feedback.textContent='留一句自己的理由；暂时说不清也可以勾选如实记录。';return;}
     if(!restoring) feedbackLog.submit(questionIndex,answer,correct,reason||'');
     feedback.textContent=correct===false?'再检查一下条件和关系。首次答案已保留，可以修改或看提示。':q.explanation||'你的原话已保留。对照参考，自检一下。';
     feedback.classList.toggle('error',correct===false);
     if(correct===false) return;
-    questionBox.querySelectorAll('[data-answer],input,textarea,#check-number,#submit-reason').forEach(el=>el.disabled=true);
+    questionBox.querySelectorAll('[data-answer],input,textarea,#check-number,#submit-reason,#check-judgment').forEach(el=>el.disabled=true);
     if(!final) {feedbackLog.finish(questionIndex);next.disabled=false;return;}
     const review=questionBox.querySelector('#reason-review');
     review.hidden=false;
@@ -170,8 +171,12 @@ function renderQuestion(focus=true) {
   questionBox.querySelectorAll('[data-answer]').forEach(button=>button.onclick=()=>{
     selected=Number(button.dataset.answer);
     questionBox.querySelectorAll('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    if(!final) check(q.options[selected],selected===q.answer);
+    if(!final&&!q.reasonPrompt) check(q.options[selected],selected===q.answer);
   });
+  if(q.reasonPrompt) questionBox.querySelector('#check-judgment').onclick=()=>{
+    if(!Number.isInteger(selected)||!q.options[selected]) {feedback.textContent='先作一个判断；暂时不确定，也可以点“先看方法”。';return;}
+    check(q.options[selected],selected===q.answer);
+  };
   if(number) {
     const input=questionBox.querySelector('#'+inputId);
     const checkNumber=()=>{
@@ -199,7 +204,7 @@ function renderQuestion(focus=true) {
   function showMethod(restoring=false) {
     const r=feedbackLog.records[questionIndex];
     if(!restoring){
-      if(!r.first) feedbackLog.submit(questionIndex,'暂时不确定，先学习方法',null,final?LearningFeedback.readReason(questionBox)||'':'');
+      if(!r.first) feedbackLog.submit(questionIndex,'暂时不确定，先学习方法',null,final?LearningFeedback.readReason(questionBox)||'':q.reasonPrompt?questionBox.querySelector('#minimum-reason').value.trim():'');
       feedbackLog.help(questionIndex,'主动查看完整方法');
       feedbackLog.draft(questionIndex,{$guided:true});
     }

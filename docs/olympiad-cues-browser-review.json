@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "parity: neutral cold start, actual flipping, proof and transfer remain usable",
+    "stairs: correct without a supplied classification",
+    "stairs: wrong-then-revise without a supplied classification",
+    "stairs: hint without a supplied classification",
+    "stairs: unsure without a supplied classification",
+    "pigeonhole: correct without a supplied classification",
+    "pigeonhole: wrong-then-revise without a supplied classification",
+    "pigeonhole: hint without a supplied classification",
+    "pigeonhole: unsure without a supplied classification",
+    "balance: correct preserves original judgment and reason",
+    "balance: wrong-then-revise preserves original judgment and reason",
+    "balance: help preserves original judgment and reason",
+    "balance: unsure preserves original judgment and reason",
+    "legacy parity labels resume without creating a second session or fake revision",
+    "stairs: old classification attempts survive the new free response",
+    "pigeonhole: old classification attempts survive the new free response",
+    "sharedfactors: renamed title and old position; product is a common multiple",
+    "MacBook and iPad portrait/landscape: five changed screens fit, controls remain visible",
+    "five visited lessons reload offline; saved work and backup import/export remain available"
+  ],
+  "errors": [],
+  "ok": true
+}

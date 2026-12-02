@@ -39,7 +39,7 @@
     const unique=[];for(const p of Array.isArray(v.paths)?v.paths.slice(0,20):[])if(validPath(p,4,true)&&!unique.some(q=>q.join(',')===p.join(',')))unique.push([...p]);
     return {path:path(v.path,4),paths:unique,guess:text(v.guess),coldReason:text(v.coldReason),n:[4,5,6].includes(v.n)?v.n:5,last:v.last===2?2:1,attached:v.attached!==false,proofChoice:proofChoices.some(c=>c.id===v.proofChoice)?v.proofChoice:'',proofReason:text(v.proofReason),tiles:path(v.tiles,5),tileAnswer:text(v.tileAnswer),tileChoice:tileChoices.some(c=>c.id===v.tileChoice)?v.tileChoice:'',tileReason:text(v.tileReason),blockedAnswer:text(v.blockedAnswer),blockedFirst:v.blockedFirst&&typeof v.blockedFirst.answer==='string'?{answer:text(v.blockedFirst.answer)}:null};
   }
-  function revised(last,answer,reason){return !last||last.answer.replace(/^暂时不确定；/,'')!==answer.trim()||last.explanation!==reason.trim();}
+  function revised(last,answer,reason){return !last||last.answer.replace(/^暂时不确定；/,'').replace(/^(5 格长桥共有 .*? 种铺法)；思路：.*$/,'$1')!==answer.trim()||last.explanation!==reason.trim();}
   const L={id:'stairs',title,tasks,proofChoices,tileChoices,ways,routes,validPath,integer,append,addRoute,sanitize,revised};
   root.StairsLesson=L;if(typeof module!=='undefined'&&module.exports)module.exports=L;
 })(typeof window!=='undefined'?window:globalThis);

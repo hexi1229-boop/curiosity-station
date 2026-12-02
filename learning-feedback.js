@@ -4,7 +4,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const prefix='curiosity-station:learning:v1:';
   const courses=[['buoyancy','钢会沉，钢造的轮船为什么能浮？','buoyancy.html'],['baicao','共读《从百草园到三味书屋》：小园子里，藏着多少趣味？','baicao.html'],['beiying','共读《背影》：那个背影，为什么留在记忆里？','beiying.html'],['weighted','两组平均数都有了，为什么不能再除以2？','weighted.html'],['focus','写了一堆好事，为什么还是没扣住题？','focus.html'],['fairtest','只改一个条件，结论就一定可信吗？','fairtest.html'],['briefing','任务单收起来，你能给队友讲清楚吗？','briefing.html'],['causal','这句话是在讲原因，还是只说现象？','causal.html'],['discount','打折再加运费，为什么不能一起乘？','discount.html'],['angle180','180°从哪里来？角到底在量什么？','angle180.html'],['glacier','冰河时代调查局：这片没有冰的山谷，曾经有冰川吗？','glacier.html'],['parachute','降落伞越大，就一定越好吗？','parachute.html'],['addition','加上一个数，结果一定变大吗？','addition.html'],['elements','只有一种元素，就一定是纯净物吗？','elements.html'],['pressure','大脚板，为什么不容易陷下去？','pressure.html'],['character','手在发抖，就一定胆小吗？','character.html'],['hangar','机库里有，就代表我有吗？','hangar.html'],['photosynthesis','植物的糖，是从土里吸来的吗？','photosynthesis.html'],['quotient','分装小站：除法到底在找什么？','quotient.html'],['daynight','太阳没关灯，为什么天黑了？','daynight.html'],['inertia','车停了，人为什么还往前？','inertia.html'],['purity','看起来一样，就是纯净物吗？','purity.html'],['math','圆，遇上正方形','lesson.html?topic=math'],['chinese','六年级语文 · 句式转换','lesson.html?topic=chinese'],['english','英语 · 机器狗，还是一只真狗？','english.html'],['scale','造一枚迷你火箭：比例尺到底怎么用？','scale.html'],['balance','9 个果子，只称 2 次？','balance.html'],['rocket','火箭为什么要回收？','rocket.html'],['charts','两张图都没造假，为什么结论相反？','charts.html'],['reading','这句话能证明你的答案吗？','reading.html'],['equation','等式变了，原来的答案还在吗？','equation.html'],['speed','跑得远，就一定更快吗？','speed.html'],['map','地图转了，北方也会跟着转吗？','map.html'],['change','冒泡了，就一定发生化学变化吗？','change.html'],['tomato','一颗番茄，是组织还是器官？','tomato.html'],['now','平时常做，还是此刻正在做？','now.html'],['negative','零下8℃和零下3℃，哪里更暖？','negative.html'],['density','更重的积木，材料就更“密”吗？','density.html'],['contour','两条上山路，哪条更陡？','contour.html'],['cell','没有叶绿体，就不是植物细胞吗？','cell.html'],['subtract','减去负数，为什么反而变大？','subtract.html'],['past','昨天的试飞，怎么用英语讲清楚？','past.html'],['gist','一句话说清整件事','gist.html'],['particle','水蒸发了，分子也变大了吗？','particle.html'],['supplies','两瓶水，英语里究竟在数什么？','supplies.html'],['qualifier','一个“约”字，为什么不能随便删？','qualifier.html'],['power','3⁴是12吗？把乘方拆开看','power.html'],['division','细胞变多了，分工就会自动出现吗？','division.html'],['grid','只差一个字母，地点能跑到哪儿？','grid.html'],['forces','两个力一样大，就会互相抵消吗？','forces.html'],['multiply','负数乘负数，为什么是正数？','multiply.html']];
-  courses.unshift(['sharedfactors','两道整除检查，为什么不能直接相乘？','sharedfactors.html']);
+  courses.unshift(['sharedfactors','同一批积木，两种装法：最少要多少？','sharedfactors.html']);
   courses.unshift(['digitsum','悟空的整除暗号：各位相加，凭什么管用？','digitsum.html']);
   courses.unshift(['wordtrail','哪吒的英语任务卡：同一个词，怎么换了意思？','wordtrail.html']);
   courses.unshift(['peaches','花果山分桃：再加一条线索，就能确定吗？','peaches.html']);
@@ -22,7 +22,7 @@
   courses.unshift(['primes','深入浅出质数：质数是乘法里的原子吗？','primes.html']);
   courses.unshift(['rewind','耀西的倒带营救：从终点找回起点','rewind.html'],
     ['cycle','冬奇刚的木桶机关：第2026桶里是什么？','cycle.html']);
-  courses.unshift(['parity','酷霸的五盏灯，为什么总差一步？','parity.html']);
+  courses.unshift(['parity','酷霸的五盏灯：这次能全部点亮吗？','parity.html']);
   courses.unshift(['pigeonhole','金币怎么分，总有一个宝箱躲不开？','pigeonhole.html']);
   courses.unshift(['stairs','登顶踩旗，有多少条不同路线？','stairs.html']);
   courses.unshift(['wordchoice','都是“大”，为什么这里要换个词？','wordchoice.html']);
@@ -57,6 +57,12 @@
   courses.splice(courses.findIndex(course=>course[0]==='readenglish')+1,0,['poememotion','景物都看懂了，诗人的心情从哪里来？','poememotion.html']);
   courses.splice(courses.findIndex(course=>course[0]==='power')+1,0,['liketerms','字母式长得很像，哪些真的能合并？','liketerms.html']);
   courses.splice(courses.findIndex(course=>course[0]==='liketerms')+1,0,['brackets','括号里的式子，拆开后还一样吗？','brackets.html']);
+  const titleAliases=new Map([
+    ['酷霸的五盏灯，为什么总差一步？','酷霸的五盏灯：这次能全部点亮吗？'],
+    ['两道整除检查，为什么不能直接相乘？','同一批积木，两种装法：最少要多少？']
+  ]);
+  const canonicalTitle=title=>titleAliases.get(title)||title;
+  const courseForTitle=title=>courses.find(c=>c[1]===canonicalTitle(title));
   const clone=value=>JSON.parse(JSON.stringify(value));
   const newId=()=>Date.now().toString(36)+'-'+(root.crypto?.randomUUID?.() || Math.random().toString(36).slice(2));
   let storageError=false;
@@ -64,9 +70,9 @@
   const validTaskCount=s=>Array.isArray(s?.records) && (s.taskCount===undefined ? s.records.length===5 : Number.isInteger(s.taskCount)&&s.taskCount>=1&&s.taskCount<=20&&s.records.length===s.taskCount);
   function valid(s) {return s?.version===1 && typeof s.id==='string' && /^[a-zA-Z0-9-]+$/.test(s.id) && typeof s.title==='string' && validTaskCount(s) && s.records.every(r=>Array.isArray(r.attempts)&&Array.isArray(r.helps)&&Array.isArray(r.notes));}
   // Older cached registries recorded newly published lessons as 'other'.
-  // Resolve only an exact known title; keep all learning evidence untouched.
+  // Resolve only known titles and their explicit aliases; keep learning evidence untouched.
   function resolveCourse(session) {
-    const course=session?.courseId==='other' && courses.find(c=>c[1]===session.title);
+    const course=session?.courseId==='other' && courseForTitle(session.title);
     return course ? {...session,courseId:course[0]} : session;
   }
   function history() {
@@ -126,8 +132,8 @@
   function create(title, questions, fresh=false) {
     if (!Array.isArray(questions) || questions.length<1 || questions.length>20 || Array.from(questions).some(q=>!q || !['string','object'].includes(typeof q))) throw new Error('A lesson needs a complete task list');
     const existing=history();
-    const saved=!fresh && existing.find(s=>s.title===title && s.records.length===questions.length);
-    const session=saved || {version:1,id:newId(),courseId:courses.find(c=>c[1]===title)?.[0]||'other',title,startedAt:Date.now(),updatedAt:Math.max(Date.now(),(existing[0]?.updatedAt||0)+1),revision:0,taskCount:questions.length,checkpoint:{},records:questions.map(q=>({title:q.title||q,context:[q.context,q.source,q.task].filter(Boolean).join(' '),first:null,attempts:[],helps:[],notes:[],done:false,self:'',draft:{}}))};
+    const saved=!fresh && existing.find(s=>canonicalTitle(s.title)===canonicalTitle(title) && s.records.length===questions.length);
+    const session=saved || {version:1,id:newId(),courseId:courseForTitle(title)?.[0]||'other',title,startedAt:Date.now(),updatedAt:Math.max(Date.now(),(existing[0]?.updatedAt||0)+1),revision:0,taskCount:questions.length,checkpoint:{},records:questions.map(q=>({title:q.title||q,context:[q.context,q.source,q.task].filter(Boolean).join(' '),first:null,attempts:[],helps:[],notes:[],done:false,self:'',draft:{}}))};
     const records=session.records;
     let active=!!saved;
     function save() {active=true;session.updatedAt=Math.max(Date.now(),session.updatedAt+1);if(records.every(r=>r.done)&&!session.completedAt)session.completedAt=Date.now();write(session);}
@@ -222,6 +228,6 @@
     watchDraft(container,log,index);
     container.querySelectorAll('details[data-help]').forEach(details=>details.addEventListener('toggle',()=>{if(details.open) log.help(index,details.dataset.help);}));
   }
-  root.LearningFeedback = {flexibleTasks:true, validTaskCount, create, esc, reasonField, readReason, watchHelp, watchDraft, history, courses, readalongs, resolveCourse, installMathBridge, get storageError(){return storageError;}};
+  root.LearningFeedback = {flexibleTasks:true, validTaskCount, create, esc, reasonField, readReason, watchHelp, watchDraft, history, courses, readalongs, courseForTitle, resolveCourse, installMathBridge, get storageError(){return storageError;}};
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LearningFeedback;
 })(typeof window !== 'undefined' ? window : globalThis);

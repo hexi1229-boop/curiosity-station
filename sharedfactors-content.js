@@ -1,6 +1,6 @@
 (function(root){
   'use strict';
-  const title='两道整除检查，为什么不能直接相乘？';
+  const title='同一批积木，两种装法：最少要多少？';
   const tasks=['同一批积木，换两种装法','共同需要的因数，怎样共用','两盏灯，下一次何时同时闪'];
   const pairs=[{id:'4-6',a:4,b:6},{id:'4-9',a:4,b:9},{id:'8-12',a:8,b:12}];
   function factors(n){const out={};for(let p=2;p*p<=n;p++){while(n%p===0){out[p]=(out[p]||0)+1;n/=p;}}if(n>1)out[n]=(out[n]||0)+1;return out;}
