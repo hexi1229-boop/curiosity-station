@@ -1,0 +1,157 @@
+{
+  "commit": "38f7edf7c65df6e14183d853901dda933bc0f49d",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/wolf.html",
+  "verifiedAt": "2026-12-02T05:13:07.225935+00:00",
+  "cacheVersion": "v201",
+  "resources": [
+    {
+      "path": "wolf.html",
+      "status": 200,
+      "bytes": 13381,
+      "sha256": "087806df77e100ea0e7375739fad2588603250dcc1687a9267426c5384e081ab",
+      "matchesLocal": true
+    },
+    {
+      "path": "wolf-content.js",
+      "status": 200,
+      "bytes": 10473,
+      "sha256": "3d74080327b1802b692d8a483ded381f6b4069994e8825c07de077773218b528",
+      "matchesLocal": true
+    },
+    {
+      "path": "wolf.js",
+      "status": 200,
+      "bytes": 11707,
+      "sha256": "9e06118a6a6754634b9914692abe9890e52bf301c040487cfadc0c6ec331e50d",
+      "matchesLocal": true
+    },
+    {
+      "path": "wolf.css",
+      "status": 200,
+      "bytes": 9242,
+      "sha256": "04e90a9799f97972596e25bcb9da5211aa089558f134a83cedbf2d17675d00ef",
+      "matchesLocal": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 49031,
+      "sha256": "79c4c25903809f2500a78843aab2a284648a6325c3c101eef433803afae55655",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 28410,
+      "sha256": "03986306d0bf9c1e2b70a94ee1050d98e90530de74ef6f2a8537d1f6e7628d45",
+      "matchesLocal": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "5fbbb3b98c6ac05a7eb1237311997237bc6c586c28083f7c0af73bc154af28f6",
+      "matchesLocal": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesLocal": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesLocal": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesLocal": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8441,
+      "sha256": "5a7f260b2918b3eead75eaf32da878a6dd20048575b940102f895408fd21848b",
+      "matchesLocal": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesLocal": true
+    },
+    {
+      "path": "catalog.css",
+      "status": 200,
+      "bytes": 6554,
+      "sha256": "a28b58a797ece41d2fcea4230f0c6eb2dad0a583bfd73d2585345524c49e3be3",
+      "matchesLocal": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesLocal": true
+    }
+  ],
+  "pwaIdentityUnchanged": true,
+  "browserReadback": "Codex内置浏览器正式URL读回：标题、完整五段、38处点读、三个教学入口、离线就绪提示正常；未提交答案。"
+}
