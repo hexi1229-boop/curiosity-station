@@ -1,5 +1,7 @@
 # 好奇心小站
 
+2026-12-02 新增《两道整除检查，为什么不能直接相乘？》（`sharedfactors.html`）：同批换盒、质因数共用、两灯重合三段讲解直接开放；以具体证明说明最小公倍数，再区分重复间隔和初始时刻。延续本机保存，不新增测评门槛。验收见 [sharedfactors-review](docs/sharedfactors-review.md)。
+
 2026-12-01 新增奥数整除课《悟空的整除暗号：各位相加，凭什么管用？》（`digitsum.html`）：从十进制拆包证明3与9的规则，找有效反例检查6，再组合9与4补全编号。三段可分次；复用悟空，角色反馈按当前数据计算。审课与验收见 [digitsum-review](docs/digitsum-review.md)。
 
 **Truth · Beauty · Curiosity** 是全局课程教学灵魂：求真、求美、保持好奇。所有学科的备课与审课遵循[全局教学原则](docs/teaching-principles.md)，以具体课程内容落实，不以口号代替验收。

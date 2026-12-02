@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'sharedfactors',name:'两道整除检查，为什么不能直接相乘？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','公倍数','最小公倍数','质因数','整除','周期','起点'],description:'同一批积木换两种盒子，拆开因数看重复需求怎样共用；再推导两灯首次同闪，分清重复间隔与起点。讲解直接开放。',icon:'共·用',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'digitsum',name:'悟空的整除暗号：各位相加，凭什么管用？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','整除','位值','数字和','反例','分类','孙悟空'],description:'拆开百十个位，证明3与9的整除规则；检验换成6的猜测，再组合9与4的条件补全编号。',icon:'数·位',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'wordtrail',name:'哪吒的英语任务卡：同一个词，怎么换了意思？',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['语境阅读','词汇','多义词','证据','澄清','口语','light','charge','哪吒'],description:'从两处light找依据，再看双属性箱子为何要追问；换成手柄检查通知，独立理解charge与免费范围。',icon:'词·境',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
     {id:'peaches',name:'花果山分桃：再加一条线索，就能确定吗？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','孙悟空','余数','奇偶','公倍数','冗余条件','商与余数','班次'],description:'跟悟空核对分桃纸条：总数为奇数与包数为奇数，能排除同样的候选吗？再独立核对发车日志。',icon:'分·桃',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
@@ -107,7 +108,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',
