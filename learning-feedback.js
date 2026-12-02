@@ -121,6 +121,7 @@
       event.source.postMessage({type:'learning-saved-v1',ok:!storageError},'*');
     });
   }
+  courses.unshift(['pump','打气筒：给空气修一条单行道','pump.html']);
   function create(title, questions, fresh=false) {
     if (!Array.isArray(questions) || questions.length<1 || questions.length>20 || Array.from(questions).some(q=>!q || !['string','object'].includes(typeof q))) throw new Error('A lesson needs a complete task list');
     const existing=history();

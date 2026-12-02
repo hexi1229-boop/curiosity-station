@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'pump',name:'打气筒：给空气修一条单行道',subject:'物理',group:'explore',stages:['六年级','初中衔接','八年级'],tags:['气压','打气筒','止回阀','压差','压缩','抽气','做功'],description:'先判断空气何时进轮胎，拖动活塞看压差与两只阀配合；再换成给收纳袋抽气，用压力读数独立判断流向。讲解直接开放。',icon:'气·阀',time:'10–15 分钟 · 可分次',tasks:3,fresh:true},
     {id:'sharedfactors',name:'两道整除检查，为什么不能直接相乘？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','公倍数','最小公倍数','质因数','整除','周期','起点'],description:'同一批积木换两种盒子，拆开因数看重复需求怎样共用；再推导两灯首次同闪，分清重复间隔与起点。讲解直接开放。',icon:'共·用',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'digitsum',name:'悟空的整除暗号：各位相加，凭什么管用？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','整除','位值','数字和','反例','分类','孙悟空'],description:'拆开百十个位，证明3与9的整除规则；检验换成6的猜测，再组合9与4的条件补全编号。',icon:'数·位',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'wordtrail',name:'哪吒的英语任务卡：同一个词，怎么换了意思？',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['语境阅读','词汇','多义词','证据','澄清','口语','light','charge','哪吒'],description:'从两处light找依据，再看双属性箱子为何要追问；换成手柄检查通知，独立理解charge与免费范围。',icon:'词·境',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
@@ -115,7 +116,7 @@
     'baicao','fairtest','negative','now','tomato','map','change',
     'addition','supplies','cell','grid','particle','density','subtract','hangar',
     'division','contour','purity','forces','multiply','past','photosynthesis','daynight',
-    'seasons','elements','inertia','quotient','pressure','power','focus','yungong',
+    'seasons','elements','inertia','quotient','pressure','power','focus','pump','yungong',
     'music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
   ];
   const orderIndex=new Map(recommendedOrder.map((id,index)=>[id,index]));
