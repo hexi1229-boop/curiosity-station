@@ -100,5 +100,5 @@ test('catalog, records and cache register H08 once in the intended history seque
   assert.ok(order.indexOf('zhou-network')<order.indexOf('springautumn'));
   assert.equal((feedback.match(/\['springautumn'/g)||[]).length,1);
   assert.match(feedback,/findIndex\(course=>course\[0\]==='zhou-network'\)\+1/);
-  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v202`/);
+  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v203`/);
 });

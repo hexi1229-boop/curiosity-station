@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "neutral entry and all three reading sections are unlocked without answers",
+    "workbench shows actual remainders for the same inventory, with no operation quota",
+    "refresh restores grouping and disclosure without inventing help or answers",
+    "each complete 18-number band is shown; selected position shifts by 18 and window is explicit",
+    "transfer draft and first thought stay separate from hints and later revisions",
+    "original log, modified start and moment/window indicators never contradict one another",
+    "playback stops at 72, resets visibly, pauses on page changes and cannot advance hidden sections",
+    "saved text renders as text; finishing never requires an answer and edits retain the first thought",
+    "backup round trip restores checkpoint, thoughts and original evidence",
+    "MacBook and iPad portrait/landscape fit all closed and open sections, including diagrams and controls",
+    "reduced motion keeps the proof and direct controls; no automatic audio or animation",
+    "no-answer path and unavailable device storage still allow the complete reading",
+    "online-cached lesson and records are fully usable after network is disabled"
+  ],
+  "errors": [],
+  "ok": true
+}
