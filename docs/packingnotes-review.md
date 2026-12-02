@@ -60,4 +60,6 @@ node tools/packingnotes/browser-check.cjs
 
 ## 发布状态
 
-本地制作与验收完成，待正式资源独立回读后补记。正式地址为 `https://hexi1229-boop.github.io/curiosity-station/packingnotes.html`，原网址与iPad入口不变。
+已发布，运行文件提交 `c14dd432c1c1e836963acc0ff02c076f72b9151d`。正式地址为 `https://hexi1229-boop.github.io/curiosity-station/packingnotes.html`，原网址与iPad入口不变。
+
+正式站22个资源独立读取并逐一比对SHA-256，全部与本地验收文件一致，包含新课、目录、记录、缓存和PWA资源。正式页面另完成5项浏览器检查，0页面错误：三段开放、迁移不泄题、改条件分离、数量表与iPad尺寸、断网复开与记录导出；使用隔离的合成数据。证据见 `packingnotes-live-proof.json`。
