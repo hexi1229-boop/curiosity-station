@@ -1,0 +1,190 @@
+{
+  "courseId": "maiyou",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/maiyou.html",
+  "releaseCommit": "885bfb7b77f0b6e0d160fa1918c69e4e9d4003a5",
+  "verifiedAt": "2026-12-02T12:37:39.709494+00:00",
+  "resources": [
+    {
+      "path": "maiyou.html",
+      "status": 200,
+      "bytes": 11463,
+      "sha256": "2b372a6641d73dc026f9472e90e9fff2986010a005de954f7b2f4272f3a49a1b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "maiyou.css",
+      "status": 200,
+      "bytes": 7345,
+      "sha256": "a9ce1a3f2f1a50b91030d6ff3787aea554535eeb814539aa7cffdc256d0d7b5f",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "maiyou.js",
+      "status": 200,
+      "bytes": 11004,
+      "sha256": "cafe53b9a01eaa54ddd7e6247708b9733514bf466b5e3e043c80a2eacb3ea7f5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "maiyou-content.js",
+      "status": 200,
+      "bytes": 10324,
+      "sha256": "b873b8ca91b0ec25be37458d5dc5e9ed5e0b4a0316c70a329833cf6f454d45a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 51450,
+      "sha256": "0c418a54a3c5d201c61190ce2358a283a497b91d1ec24d8a8a0a3b735f5ce43b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29278,
+      "sha256": "035d26a33e51e71e2b4a8d5fda62257bcd443be103fe14681eea34407f300ae8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "6dea2725a3f1fe8c968d1a981dc73612e025d097b3a7dcca821a02aa46f88341",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v207",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browserReview": {
+    "checks": [
+      "complete text, 22 accessible annotations and no manufactured answers",
+      "all teaching is freely reachable; contextual meanings and rewrites do not alter original text",
+      "five action stages show only relevant objects, correct relations, and no invalid coordinates",
+      "playback stops on pause, page change and final stage; refresh never auto-plays",
+      "first note, revisions, help and view restore safely; export/import preserves all versions",
+      "read-only completion creates no answer, and a later note acknowledges completed readback help",
+      "storage refusal does not block reading or falsely claim a saved note",
+      "reduced-motion preference retains manual teaching without animated oil",
+      "MacBook and iPad layouts, touch notes, and keyboard controls fit all checked viewports",
+      "course library has one entry; no-JavaScript reading still contains both complete paragraphs",
+      "cached full text, annotations, action diagram, records and export work offline"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Chrome desktop and iPad viewport/touch simulation; not a physical iPad Safari test",
+    "ok": true,
+    "verifiedAt": "2026-12-02T12:38:48.534Z"
+  }
+}
