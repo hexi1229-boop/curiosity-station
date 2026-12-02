@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "cold records and dialogue do not leak the rule, operation roles or solution; no navigation gate",
+    "first guess remains separate from drafts, self-selected queries and unscored revisions",
+    "changed controls never mislabel a stale result and repeated queries keep one entry per pair",
+    "progressive guidance reveals observations only on request and states the crossing-nine boundary correctly",
+    "probe distinguishes current-query evidence from accumulated evidence and does not preset a revealing query",
+    "new receipts change the rule and presentation without leaking the transfer answer or algorithm",
+    "completion can be reopened, literal user markup is safe and first wording is never overwritten",
+    "refresh and backup import preserve queries, hint history, drafts and first versions",
+    "character effects are opt-in, stoppable and never resume sound after refresh",
+    "MacBook and iPad layouts fit three stages with all guidance open and touch activation works",
+    "reduced motion and unavailable audio leave the entire course usable",
+    "first wording after a completed readback retains prior reference exposure",
+    "storage failure never blocks reading or reports a persisted first guess",
+    "cached character, all terminal rules, hints and record export work offline"
+  ],
+  "errors": [],
+  "ok": true,
+  "environment": {
+    "engine": "Chrome via Playwright",
+    "physicalIPadTest": false,
+    "viewports": [
+      "1440x1000",
+      "1366x900",
+      "820x1180",
+      "1180x820",
+      "768x1024"
+    ],
+    "touch": "Playwright touch taps with native selects",
+    "records": "isolated synthetic data only"
+  }
+}

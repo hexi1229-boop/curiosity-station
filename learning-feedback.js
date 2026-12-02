@@ -127,6 +127,7 @@
       event.source.postMessage({type:'learning-saved-v1',ok:!storageError},'*');
     });
   }
+  courses.unshift(['terminal','酷霸的运算终端','terminal.html']);
   courses.unshift(['courtyard','庭院里的第四块花圃','courtyard.html']);
   courses.unshift(['finalminute','终场前的那一分钟','finalminute.html']);
   courses.unshift(['packingnotes','仓库里的两张分装单','packingnotes.html']);

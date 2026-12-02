@@ -40,3 +40,10 @@
 
 Use case: illustration-story. Create one original Q-version chibi Sun Wukong character illustration as a transparent PNG asset for a Chinese child's mathematics lesson website about sorting peaches. Single full body monkey hero, clearly identifiable: expressive golden-brown monkey face and ears, golden circlet on forehead, red scarf, ochre tunic, tiger-striped waist wrap, long red-and-gold staff held safely upright in one hand, one pink peach in the other hand. Smart curious playful expression as if considering a puzzle, not aggressive. Two-and-a-half heads tall chibi proportions, clean strong silhouette, elegant hand-painted cel-shaded illustration with warm colors and restrained details readable at 240 pixels. All parts including staff and shoes completely inside frame, generous 8 percent transparent padding. No background, no platform, no cast shadow outside character, genuine transparent alpha. No text, no numbers, no logo, no watermark, no other characters. Original interpretation of the public-domain Monkey King, do not copy a particular film or game costume.
 
+
+
+## 酷霸的运算终端（2026-12-02）
+
+本课由用户指定酷霸，作为终端管理员设置机关、回应查询。复用parity.js内已有的酷霸矢量造型，独立保存为assets/characters/bowser-terminal.svg；仅扩大viewBox留出描边空间，旧课未改动。角色不会在孩子看提示前说出“起点/个数/连续拼接”，也不会因猜中一次就宣称掌握。
+
+运行后轻点头并短暂描亮输出区域，回应来自本次真实输入/输出；两候选查询另说明预测是否相同。动作可关并尊重系统减弱动态。轻音效为80毫秒低增益合成音，默认关闭，刷新不自动恢复开启；切换环节、后台与离开页面停止，不能播放时明确提示且继续学习。见terminal-review.md。
