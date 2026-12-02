@@ -1,0 +1,193 @@
+{
+  "courseId": "courtyard",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/courtyard.html",
+  "releaseCommit": "7c288712bbb2f7b7988b81b30daf399d11c5f814",
+  "verifiedAt": "2026-12-02T07:33:45.165823+00:00",
+  "resources": [
+    {
+      "path": "courtyard.html",
+      "status": 200,
+      "bytes": 3734,
+      "sha256": "bcc1fae955d67321428acdd20a471d81a0f299d5ce0d17ad9ae9bb5298c46a28",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courtyard.css",
+      "status": 200,
+      "bytes": 5357,
+      "sha256": "e8be03e39c84baef49bc12c60e3e1e050419dfcd8c85a35827ff91282f581e6c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courtyard.js",
+      "status": 200,
+      "bytes": 21889,
+      "sha256": "cf925c2bb8bf8fa8df377213f7a0cb3c6801055e30ddd78bed9833134e9fa227",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courtyard-content.js",
+      "status": 200,
+      "bytes": 3371,
+      "sha256": "29565fe8cf0eeedf874c47b2a9efd6c5696992e9b23fff6b3adcc40be3b10510",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 50437,
+      "sha256": "341cd57865e01ee79c60760f9dc1ccd36b7ba6ea6fdb4c5fc1a5bbdcbe0ea3d2",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29106,
+      "sha256": "496bd5e25df4a2b316089ab42497af99051367f7eed9b488d67cc67c7e6f8194",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "0a8e7de64d1ea8a6dd7983cdd7180405d04cc64154493a09600d0a7497c5cb0c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v205",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browser": {
+    "checks": [
+      "new problem shows only the three given areas and all sections remain unlocked",
+      "proof compares the correct pair and altitude, then connects ratios without equating the two heights",
+      "rotation and shear retain labels, perpendicular model and visible geometric bounds across extremes",
+      "three positions distinguish centre, counterexample and one-straight-line sufficient condition",
+      "mouse dragging and keyboard move the actual geometry and keep pointer state bounded",
+      "touch dragging works at iPad size and does not require precise pixel selection",
+      "paper transfer begins with labelled geometry and mass records but no answer or method cue",
+      "first reasoning and revisions stay separate from help, material changes and completion",
+      "refresh and export to a fresh browser preserve geometry, original reasoning and assistance timing",
+      "MacBook and iPad portrait/landscape keep all labels, proofs and controls within the page",
+      "reduced motion, unavailable storage and no-answer path retain complete teaching",
+      "cached lesson, draggable model, reasoning and record export remain usable offline"
+    ],
+    "errors": [],
+    "ok": true,
+    "environment": {
+      "engine": "Chrome via Playwright",
+      "physicalIPadTest": false,
+      "profile": "isolated synthetic records, no child records",
+      "touch": "CDP touch events at 820x1180"
+    }
+  }
+}
