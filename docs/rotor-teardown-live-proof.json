@@ -1,0 +1,111 @@
+{
+  "time": "2026-12-02T02:47:24.570894+00:00",
+  "commit": "5b427aaf792b4fedd26c5957b034597ac5ce8999",
+  "files": [
+    {
+      "name": "rotor.html",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor-content.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor-model.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor-teaching.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor-teaching.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor-drawing.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "rotor.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "assets/rotor-teardown/assembled.svg",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "assets/rotor-teardown/exploded.svg",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "catalog.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "sw.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "app.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "style.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "learning-feedback.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "learning-feedback.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "learning-backup.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "records.html",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "records.js",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "records.css",
+      "status": 200,
+      "match": true
+    },
+    {
+      "name": "app.webmanifest",
+      "status": 200,
+      "match": true
+    }
+  ]
+}
