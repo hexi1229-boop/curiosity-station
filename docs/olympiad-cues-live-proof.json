@@ -1,0 +1,305 @@
+{
+  "commit": "bed79fe16735130f53f9f89867cf70a3fdc837e3",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/",
+  "verifiedAt": "2026-12-02T05:50:53.130662+00:00",
+  "cacheVersion": "v202",
+  "resources": [
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesLocal": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesLocal": true
+    },
+    {
+      "path": "balance-logic.mjs",
+      "status": 200,
+      "bytes": 304,
+      "sha256": "b6780d79e00fedeb4d079d89670c1abd6d8b94d44b1270f7e12e6b85a91a8fe7",
+      "matchesLocal": true
+    },
+    {
+      "path": "balance.css",
+      "status": 200,
+      "bytes": 6567,
+      "sha256": "ecc74e2b7b160f0af4dbedf71b59470b2108e77d8b885c4cad8db35af6da630c",
+      "matchesLocal": true
+    },
+    {
+      "path": "balance.html",
+      "status": 200,
+      "bytes": 7040,
+      "sha256": "7fcc9dd820148d159adb09c2fae0786a4f75b75d71dd8fe2e0033acb70ca163e",
+      "matchesLocal": true
+    },
+    {
+      "path": "balance.js",
+      "status": 200,
+      "bytes": 27382,
+      "sha256": "4e41fe3ba77dc5be9380917d22a1bae990f2e83c145f5c5104c79802b6fb2a66",
+      "matchesLocal": true
+    },
+    {
+      "path": "catalog.css",
+      "status": 200,
+      "bytes": 6554,
+      "sha256": "a28b58a797ece41d2fcea4230f0c6eb2dad0a583bfd73d2585345524c49e3be3",
+      "matchesLocal": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 49023,
+      "sha256": "c461e708b0dbf29ab9a2a7d605c361d6613ff794cd7bad4293d18003fa00fa1e",
+      "matchesLocal": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesLocal": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesLocal": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesLocal": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 28856,
+      "sha256": "753b8084fa788207d0476ea7e4b480ec2d79eff4bc790f8f9e06ddbc7ac66a27",
+      "matchesLocal": true
+    },
+    {
+      "path": "parity-content.js",
+      "status": 200,
+      "bytes": 5297,
+      "sha256": "2f2973c3d5e0591d854bf7947529c2b827d6a087e0a5056d142f653d605b3055",
+      "matchesLocal": true
+    },
+    {
+      "path": "parity.css",
+      "status": 200,
+      "bytes": 7890,
+      "sha256": "95610fd2fff6c19ea3fef4737937c0b6e3706d0c39ccfe1c9d03875dd88a77bf",
+      "matchesLocal": true
+    },
+    {
+      "path": "parity.html",
+      "status": 200,
+      "bytes": 3046,
+      "sha256": "2b017d8cc3394f677c487f0ee0651a5eae42f89642cbde8297b0844ac731188c",
+      "matchesLocal": true
+    },
+    {
+      "path": "parity.js",
+      "status": 200,
+      "bytes": 24708,
+      "sha256": "4db75c236d6137b41edfe691d9758c9f6def3ce05ba1b39d6f9c845d2b533a6c",
+      "matchesLocal": true
+    },
+    {
+      "path": "pigeonhole-content.js",
+      "status": 200,
+      "bytes": 4425,
+      "sha256": "585a89cfa795c638914cb0345d7bf08f79095ad93ca96c74f2c409f47187b21c",
+      "matchesLocal": true
+    },
+    {
+      "path": "pigeonhole.css",
+      "status": 200,
+      "bytes": 6092,
+      "sha256": "07eedadf1633148e83bd02526a09f3c15482f7bd56dc8b53accb342401d4891c",
+      "matchesLocal": true
+    },
+    {
+      "path": "pigeonhole.html",
+      "status": 200,
+      "bytes": 3272,
+      "sha256": "c10753053b652dff8191e2d0fe294e7aa2d1e9c03746862c7b466a3e05595513",
+      "matchesLocal": true
+    },
+    {
+      "path": "pigeonhole.js",
+      "status": 200,
+      "bytes": 18340,
+      "sha256": "91d92d23e7d9203f120a45fbb6b4b429326d1aaa6f194bc1681e61e95ddc33d9",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesLocal": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesLocal": true
+    },
+    {
+      "path": "rocket.css",
+      "status": 200,
+      "bytes": 9732,
+      "sha256": "44d2d90e3dc3d529354d7d1566197d5e1b79831f532956bf37854f286334fdc1",
+      "matchesLocal": true
+    },
+    {
+      "path": "sharedfactors-content.js",
+      "status": 200,
+      "bytes": 1902,
+      "sha256": "5bd26383c4d2ef0567062a7af7ff53ba39b3fb15dc5398a4355aae4849b4db4b",
+      "matchesLocal": true
+    },
+    {
+      "path": "sharedfactors.css",
+      "status": 200,
+      "bytes": 4848,
+      "sha256": "4b8925962393a501b01298cc2b9b192ad01f1b74fba93d8273221e37f1935197",
+      "matchesLocal": true
+    },
+    {
+      "path": "sharedfactors.html",
+      "status": 200,
+      "bytes": 2963,
+      "sha256": "d6ce3b53a024d68f470a4512bd3c9a0c2010674fb14217a632f8f8191b699d99",
+      "matchesLocal": true
+    },
+    {
+      "path": "sharedfactors.js",
+      "status": 200,
+      "bytes": 19430,
+      "sha256": "fcf0a720bbd13b4e2d4086ff790628c5feec1c3182ea923931b5fc5df435847f",
+      "matchesLocal": true
+    },
+    {
+      "path": "stairs-content.js",
+      "status": 200,
+      "bytes": 3824,
+      "sha256": "38965ac6b3a26a60a7d691a8d6ce01566f94b40e7b632347bdcfdd840fcfaf30",
+      "matchesLocal": true
+    },
+    {
+      "path": "stairs.css",
+      "status": 200,
+      "bytes": 6018,
+      "sha256": "9cd6caedf897f108077324ef9069ead483334044fa8ca7953636b69c7963a30f",
+      "matchesLocal": true
+    },
+    {
+      "path": "stairs.html",
+      "status": 200,
+      "bytes": 3010,
+      "sha256": "8c04431c4b1b4b5145e41fd5096fd7a9da88caf4fbd86389fb0425de0c6c7d88",
+      "matchesLocal": true
+    },
+    {
+      "path": "stairs.js",
+      "status": 200,
+      "bytes": 23146,
+      "sha256": "12a97a1178a4c2f4e6c596a6b98ff8ae2cc1e17a5d7a56d36a37eae617a5c71d",
+      "matchesLocal": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesLocal": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "a84475fecdfacd665325212ab7ef5821c6913d894d0e7526125d0f7940f91d7b",
+      "matchesLocal": true
+    }
+  ],
+  "pwaIdentityUnchanged": true,
+  "browserReadback": {
+    "url": "https://hexi1229-boop.github.io/curiosity-station/",
+    "checks": [
+      {
+        "id": "parity",
+        "ok": true,
+        "offlineReady": true
+      },
+      {
+        "id": "stairs",
+        "ok": true,
+        "offlineReady": true
+      },
+      {
+        "id": "pigeonhole",
+        "ok": true,
+        "offlineReady": true
+      },
+      {
+        "id": "sharedfactors",
+        "ok": true,
+        "offlineReady": true
+      },
+      {
+        "id": "balance",
+        "ok": true,
+        "offlineReady": true
+      }
+    ]
+  }
+}
