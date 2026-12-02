@@ -1,0 +1,222 @@
+{
+  "courseId": "finalminute",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/finalminute.html",
+  "releaseCommit": "3f07236a29bfa0109ecd367ebe41e5f5710344eb",
+  "verifiedAt": "2026-12-02T06:52:26.654430+00:00",
+  "resources": [
+    {
+      "path": "finalminute.html",
+      "status": 200,
+      "bytes": 4504,
+      "sha256": "1bfa9ce6ba56cbbcbca977597eb87815544f96c7a96ff6ce9979fb3fc70c31fe",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "finalminute.css",
+      "status": 200,
+      "bytes": 5824,
+      "sha256": "c3d61777652847db1b91eda406fd2a31be7ba9f64bab8878a32ec2d68ea60f4c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "finalminute.js",
+      "status": 200,
+      "bytes": 20481,
+      "sha256": "06a77504430d43b66a291add1e3e70a76fb95523f8e22062e17589458634c211",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "finalminute-content.js",
+      "status": 200,
+      "bytes": 4606,
+      "sha256": "5b9be6773311e469b22dafb11a9338af28b9b6b7adf228751907cd8a0f0139de",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 49975,
+      "sha256": "bf38f6608c49354ef17a98443110e284c657a824905f72119a4d1a64e036d1dc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29025,
+      "sha256": "a387c04e7733d65a8d4720d325066e54d48f8520716d357e8b89960f598f9f8c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "4e787083c975a6226f70d8958b85d253c3ed85d0512bb639b6d0682bf30d9c9f",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-after.m4a",
+      "status": 200,
+      "bytes": 63840,
+      "sha256": "d9315a8cd372841ffad9ab5c4df7f5520dd57799fb95e03a65b521eb514d2b3d",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-before.m4a",
+      "status": 200,
+      "bytes": 66456,
+      "sha256": "041e8399368b1589b6b5663b513e5068dcc4859559a7fecbeb9f6a4b5dada7ad",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-reply.m4a",
+      "status": 200,
+      "bytes": 112298,
+      "sha256": "8fe1edc43c0106cc7013fcc7aae03063fe2ca062e7cb655005f94c4c5d25177a",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-story.m4a",
+      "status": 200,
+      "bytes": 467524,
+      "sha256": "9c019b76408bfcc37f5ac8020e740ba36fd3c79036f559393ad5b6ff4f763b84",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-visitor.m4a",
+      "status": 200,
+      "bytes": 77922,
+      "sha256": "bb79806415661e8ce7a5bc33f3d1f9d6f485754a9ca135cca0d3562d55972791",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/audio/finalminute-transcripts.json",
+      "status": 200,
+      "bytes": 2900,
+      "sha256": "022ca970c8fd9192fe0f11816e2324c00db4fd38745d0da3a63a9625b91774a0",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v204",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "publishedBrowserCheck": {
+    "checks": [
+      "full published story, inline notes and all sections open correctly",
+      "transfer reference is initially hidden; changed chronology and iPad-sized layout work",
+      "all five audio resources saved; published checkpoint and audio work after offline reload",
+      "record export and published catalog preserve the new course without invented answers"
+    ],
+    "errors": [],
+    "ok": true
+  },
+  "browserEnvironment": "Isolated Chrome, 820x1180 touch simulation; not physical iPad Safari."
+}

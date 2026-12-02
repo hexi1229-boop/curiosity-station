@@ -61,4 +61,8 @@
 
 ## 发布
 
-本地验收通过，正式发布与资源独立回读待补记。地址为`https://hexi1229-boop.github.io/curiosity-station/finalminute.html`。
+已发布，运行资源提交`3f07236a29bfa0109ecd367ebe41e5f5710344eb`。地址为`https://hexi1229-boop.github.io/curiosity-station/finalminute.html`。
+
+正式站28个资源独立HTTP读取，全部200且SHA-256与本地验收一致，包括4个课程资源、5段音频及脚本清单、目录/记录/离线/PWA依赖。首次读取时构建尚未同步，第二次已全部收敛；没有把推送成功当作已经上线。
+
+正式浏览器另核验4组流程：全文词注与开放导航、迁移隐藏参考与时间切换/iPad尺寸、5音频保存后断网复开播放、原有记录导出与目录。0页面脚本错误；仅使用隔离合成记录，没有提交语言答案。证据见`finalminute-live-proof.json`。原网址和iPad入口不变。
