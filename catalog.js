@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'maiyou',readingTitle:'卖油翁',name:'共读《卖油翁》：园圃中的相逢',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','欧阳修','卖油翁','文言文','一词多义','动作描写','对话','详略','作者用意'],description:'完整读园圃中的一次相逢，点看难词，对照句意；把酌油动作慢下来，沿着对话和前后反应读人物。只读只聊也可以。',icon:'共读',time:'15–20分钟 · 可分次',format:'readalong',tasks:1,fresh:true},
     {id:'terminal',name:'酷霸的运算终端',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','规律探索','归纳推理','新运算','比较','检验','酷霸'],description:'从运行记录提出猜测，向酷霸选择一次查询；比较两份说明，再换一台机器，从维修票据重新寻找联系。',icon:'T·机',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
     {id:'courtyard',name:'庭院里的第四块花圃',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何综合','面积比','同高','条件','反例','证明'],description:'核对一份缺项的花圃面积记录，动手改变图形与分界，再处理纸板称重材料；每个结论都回到条件和依据。',icon:'四·块',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'finalminute',name:'终场前的那一分钟',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['英语共读','口语','词汇','叙事','过去进行时','一般过去时','时间关系'],description:'完整读一段球场故事，点看词义、听朗读；用两份训练记录观察时间关系，再给展览访客回一条消息。',icon:'一·刻',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
@@ -114,7 +115,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute','courtyard','terminal',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute','courtyard','terminal','maiyou',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',

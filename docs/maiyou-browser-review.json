@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "complete text, 22 accessible annotations and no manufactured answers",
+    "all teaching is freely reachable; contextual meanings and rewrites do not alter original text",
+    "five action stages show only relevant objects, correct relations, and no invalid coordinates",
+    "playback stops on pause, page change and final stage; refresh never auto-plays",
+    "first note, revisions, help and view restore safely; export/import preserves all versions",
+    "read-only completion creates no answer, and a later note acknowledges completed readback help",
+    "storage refusal does not block reading or falsely claim a saved note",
+    "reduced-motion preference retains manual teaching without animated oil",
+    "MacBook and iPad layouts, touch notes, and keyboard controls fit all checked viewports",
+    "course library has one entry; no-JavaScript reading still contains both complete paragraphs",
+    "cached full text, annotations, action diagram, records and export work offline"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Chrome desktop and iPad viewport/touch simulation; not a physical iPad Safari test",
+  "ok": true,
+  "verifiedAt": "2026-12-02T12:32:15.745Z"
+}
