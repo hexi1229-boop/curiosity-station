@@ -1,0 +1,60 @@
+{
+  "modelScripts": [
+    "model.js"
+  ],
+  "drawings": [
+    {
+      "id": "rotor",
+      "title": "Concept quadcopter",
+      "description": "Illustrative 11-part teaching assembly; no manufacturer dimensions; mounting hardware and wiring omitted.",
+      "concept": true,
+      "parts": [
+        {
+          "id": "frame",
+          "name": "Frame"
+        },
+        {
+          "id": "battery",
+          "name": "Battery"
+        },
+        {
+          "id": "control",
+          "name": "Control module"
+        },
+        {
+          "id": "motor-0",
+          "name": "Motor 1"
+        },
+        {
+          "id": "prop-0",
+          "name": "Propeller 1"
+        },
+        {
+          "id": "motor-1",
+          "name": "Motor 2"
+        },
+        {
+          "id": "prop-1",
+          "name": "Propeller 2"
+        },
+        {
+          "id": "motor-2",
+          "name": "Motor 3"
+        },
+        {
+          "id": "prop-2",
+          "name": "Propeller 3"
+        },
+        {
+          "id": "motor-3",
+          "name": "Motor 4"
+        },
+        {
+          "id": "prop-3",
+          "name": "Propeller 4"
+        }
+      ],
+      "parameters": []
+    }
+  ]
+}

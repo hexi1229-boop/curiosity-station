@@ -19,6 +19,13 @@
     const y=40+440*(.2*progress+.8*progress*progress),spread=1-.18*progress;
     return {x:320+(lane-1.5)*42*spread,y};
   }
-  root.RotorModel={state,tilt,parcel};
+  function motion(rpm,velocity){
+    if(!['still','up'].includes(velocity))throw new Error('Outside velocity scenario');
+    const m=state(rpm,1);
+    if(m.balance)return velocity==='still'?'原来静止 + 合力为 0：继续静止，这才是悬停。':'原来向上 + 合力为 0：保持向上的速度，匀速上升；不会突然悬停。';
+    if(m.net>0)return velocity==='still'?'推力大于重力：从静止开始向上加速。':'推力大于重力：已经向上飞，还会继续向上加速。';
+    return velocity==='still'?'推力小于重力：从静止开始向下加速。':'推力小于重力：仍先向上飞，但越来越慢；持续如此才会停下、再下降。';
+  }
+  root.RotorModel={state,tilt,parcel,motion};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.RotorModel;
 })(typeof window!=='undefined'?window:globalThis);

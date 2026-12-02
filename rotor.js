@@ -27,8 +27,8 @@
 
   const fromForces=new URLSearchParams(location.search).get('from')==='forces';
   if(fromForces){const back=document.querySelector('.rotor-header .back-link');back.href='forces.html';back.textContent='← 返回「力与平衡」';}
-  const sourceDetails=document.querySelector('.rotor-sources');
-  sourceDetails?.addEventListener('toggle',()=>{if(sourceDetails.open)log.help(Math.min(log.index,L.tasks.length-1),'展开模型边界与知识来源');});
+  // Source notes explain the model; reading them is not an assessment hint.
+  document.querySelector('#rotor-practice')?.addEventListener('toggle',event=>{if(!event.target.open)stopAnimation();});
 
   const $=selector=>host.querySelector(selector);
   function stopAnimation(){playing=false;cancelAnimationFrame(animationFrame);animationFrame=0;lastFrame=0;const button=$('#rotor-play');if(button){button.textContent='播放气流';button.setAttribute('aria-pressed','false');}}
@@ -157,10 +157,10 @@
   function renderSource(){
     const r=log.records[0],after=!!r.first;
     const reason=after?reasonMarkup('q0-final','把两次操作和结论连起来：我切到真空看到……；只看无人机时看到……；所以……'):reasonMarkup('q0','先写下你为什么这样选');
-    host.innerHTML=`<section class="rotor-task-card"><p class="rotor-step-label">01 / 追踪空气</p><h2>空气流走，向上的力会断吗？</h2><p>一架无人机悬停在离地20米处，气流不会撞到地面。哪种解释最站得住？</p>${choiceButtons(L.sourceChoices)}${reason}<p id="rotor-message" class="rotor-message" role="status">${after?(r.first.correct?'首答已经保存。现在别急着背结论，让动画把两个物体分开。':'首答已经保存。动画会帮你追踪空气和旋翼，不会覆盖第一次想法。'):'先留下判断，动画才会出现。'}</p>${after?`${flowMarkup('source')}<details class="rotor-hint" data-help="提示：分开追踪两个物体"><summary>还是容易混？只看一个追踪方法</summary><p>先问“哪个物体的运动发生了改变”，再问“是谁给它的力”。不要把空气运动方向直接当成无人机受力方向。</p></details><button class="primary rotor-submit" id="q0-finish">保存验证后的解释</button>`:'<button class="primary rotor-submit" id="q0-submit">留下首答，再看气流</button>'}</section>`;
+    host.innerHTML=`<section class="rotor-task-card"><p class="rotor-step-label">01 / 追踪空气</p><h2>空气流走，向上的力会断吗？</h2><p>一架无人机远离地面悬停，可忽略地面效应。哪种解释最站得住？</p>${choiceButtons(L.sourceChoices)}${reason}<p id="rotor-message" class="rotor-message" role="status">${after?(r.first.correct?'首答已经保存。现在别急着背结论，让动画把两个物体分开。':'首答已经保存。动画会帮你追踪空气和旋翼，不会覆盖第一次想法。'):'先留下判断，动画才会出现。'}</p>${after?`${flowMarkup('source')}<details class="rotor-hint" data-help="提示：分开追踪两个物体"><summary>还是容易混？只看一个追踪方法</summary><p>先问“哪个物体的运动发生了改变”，再问“是谁给它的力”。不要把空气运动方向直接当成无人机受力方向。</p></details><button class="primary rotor-submit" id="q0-finish">保存验证后的解释</button>`:'<button class="primary rotor-submit" id="q0-submit">留下首答，再看气流</button>'}</section>`;
     bindTask0Choice();if(after)bindReason(0,'q0-final','q0FinalReason','q0FinalUnsure');else bindReason(0,'q0','q0Reason','q0Unsure');bindHelp(0);
     if(!after){
-      $('#q0-submit').onclick=()=>{const reason=reasonValue('q0');if(state.q0Choice===null||!reason){setMessage('先选择一种解释，并留一句理由；说不清也可以如实勾选。',true);return;}const correct=state.q0Choice===L.sourceAnswer;log.submit(0,L.sourceChoices[state.q0Choice],correct,reason);if(!correct)log.help(0,'自动反馈：追踪空气与旋翼');save();render();};
+      $('#q0-submit').onclick=()=>{const reason=reasonValue('q0');if(state.q0Choice===null||!reason){setMessage('先选择一种解释，并留一句理由；说不清也可以如实勾选。',true);return;}const correct=state.q0Choice===L.sourceAnswer;log.submit(0,L.sourceChoices[state.q0Choice],correct,reason);log.note(0,'本轮入口包含完整教学讲解，属于练习，不作为无提示独立测评。');if(!correct)log.help(0,'自动反馈：追踪空气与旋翼');save();render();};
       return;
     }
     setupFlow('source');
@@ -174,7 +174,7 @@
       if(last?.answer!==answer||last.explanation!==reason)log.submit(0,answer,explained,reason);
       log.note(0,'已观察连续气流、真空和无人机单独受力图。');
       const independent=explained&&r.first.correct&&!r.helps.length;
-      log.finish(0,!explained?'已完成三项观察；验证后的因果解释暂时说不清，需回看或面谈':independent?'首答判断正确；能把真空、受力视图与因果解释连起来':'在反馈或提示后完成空气与旋翼的因果解释；待换情境再独立调用');
+      log.finish(0,!explained?'已完成三项观察；验证后的因果解释暂时说不清，需回看或面谈':independent?'练习首答判断正确，已填写因果解释；本页有教学讲解，非独立能力测评':'在反馈或提示后完成空气与旋翼的因果解释；待换情境再独立调用');
       render();
     };
   }
@@ -191,13 +191,13 @@
       if(!complete||!reason){setMessage('三个瞬间都要判断，并留下自己的理由。',true);return;}
       const correct=state.q1Answers.hover==='equal'&&state.q1Answers.accelerate==='greater'&&state.q1Answers.moving==='slow';
       const answer=`悬停：${state.q1Answers.hover}；向上加速：${state.q1Answers.accelerate}；已向上但合力向下：${state.q1Answers.moving}`;
-      log.submit(1,answer,correct,reason);
+      log.submit(1,answer,correct,reason);log.note(1,'本轮入口包含完整教学讲解，属于练习，不作为无提示独立测评。');
       if(!correct){
         const misses=[];if(state.q1Answers.hover!=='equal')misses.push('悬停');if(state.q1Answers.accelerate!=='greater')misses.push('向上加速');if(state.q1Answers.moving!=='slow')misses.push('已有速度');
         log.help(1,'自动反馈：速度与加速度');state.q1Message=`再看这${misses.length}处：${misses.join('、')}。首答已保留，修改不会覆盖。`;save();render();return;
       }
       log.note(1,`在普通空气中把相对转速调到${state.q1Rpm}%，模型推力约${M.state(state.q1Rpm,1).thrust.toFixed(1)} N。`);
-      const independent=rFirstClean(1);log.finish(1,independent?'无提示完成悬停条件与速度—加速度判断':'在提示或反馈后完成本环节；待新状态无提示再做');render();
+      const independent=rFirstClean(1);log.finish(1,independent?'完成悬停条件与速度—加速度练习；本页有教学讲解，非独立能力测评':'在提示或反馈后完成本环节；待新状态无提示再做');render();
     };
   }
   function rFirstClean(index){const r=log.records[index];return !!r.first?.correct&&!r.first.helped&&!r.helps.some(help=>help.phase!=='完成后回看');}
@@ -241,10 +241,10 @@
   }
   function renderTransfer(){
     const r=log.records[2],after=!!r.first;
-    host.innerHTML=`<section class="rotor-task-card"><p class="rotor-step-label">03 / 换介质迁移</p><h2>水下探测器不碰池壁，为什么能向前？</h2><p>尾部螺旋桨启动后，染色水迹向后离开，探测器开始向前。不要套“空气”两个字，自己完成相互作用账本。</p>${transferChoices()}${after?reasonMarkup('q2-final','把反转操作和结论连起来：反转后水向……；探测器受力向……；所以……'):reasonMarkup('q2','先根据这段新证据说明理由')}<p id="rotor-message" class="rotor-message" role="status">${after?(r.first.correct?'首答已经保存。现在反转螺旋桨，检查方向能否一起反过来。':'首答已经保存。接下来用反转实验核对三个格子，不覆盖第一次判断。'):'先独立完成三格判断，再开放反转实验。'}</p>${after?`${transferLab()}<details class="rotor-hint" data-help="提示：先追踪水"><summary>需要一个短提示</summary><p>先只追踪水：是谁改变了水的运动？再把施力者和受力者交换，方向反过来。</p></details><button class="primary rotor-submit" id="q2-finish">保存反转后的解释</button>`:'<button class="primary rotor-submit" id="q2-submit">留下首答，再反转验证</button>'}</section>`;
+    host.innerHTML=`<section class="rotor-task-card"><p class="rotor-step-label">03 / 换介质迁移</p><h2>水下探测器不碰池壁，为什么能向前？</h2><p>尾部螺旋桨启动后，染色水迹向后离开，探测器开始向前。不要套“空气”两个字，自己完成相互作用账本。</p>${transferChoices()}${after?reasonMarkup('q2-final','把反转操作和结论连起来：反转后水向……；探测器受力向……；所以……'):reasonMarkup('q2','先根据这段新证据说明理由')}<p id="rotor-message" class="rotor-message" role="status">${after?(r.first.correct?'首答已经保存。现在反转螺旋桨，检查方向能否一起反过来。':'首答已经保存。接下来用反转实验核对三个格子，不覆盖第一次判断。'):'先用所学完成三格判断，再开放反转实验。'}</p>${after?`${transferLab()}<details class="rotor-hint" data-help="提示：先追踪水"><summary>需要一个短提示</summary><p>先只追踪水：是谁改变了水的运动？再把施力者和受力者交换，方向反过来。</p></details><button class="primary rotor-submit" id="q2-finish">保存反转后的解释</button>`:'<button class="primary rotor-submit" id="q2-submit">留下首答，再反转验证</button>'}</section>`;
     bindTransferChoices();if(after)bindReason(2,'q2-final','q2FinalReason','q2FinalUnsure');else bindReason(2,'q2','q2Reason','q2Unsure');bindHelp(2);
     if(!after){
-      $('#q2-submit').onclick=()=>{const reason=reasonValue('q2');if(!transferComplete()||!reason){setMessage('三格都要判断，并留一句理由；暂时说不清也可以如实勾选。',true);return;}const correct=transferCorrect();log.submit(2,transferAnswer(),correct,reason);if(!correct)log.help(2,'自动反馈：追踪水与探测器');state.q2Judged=true;save();render();};return;
+      $('#q2-submit').onclick=()=>{const reason=reasonValue('q2');if(!transferComplete()||!reason){setMessage('三格都要判断，并留一句理由；暂时说不清也可以如实勾选。',true);return;}const correct=transferCorrect();log.submit(2,transferAnswer(),correct,reason);log.note(2,'本轮入口包含完整教学讲解，属于练习，不作为无提示独立测评。');if(!correct)log.help(2,'自动反馈：追踪水与探测器');state.q2Judged=true;save();render();};return;
     }
     setupTransfer();
     $('#q2-finish').onclick=()=>{
@@ -253,7 +253,7 @@
       if(!transferCorrect()){setMessage('根据正常与反转两种状态，再检查三个格子。',true);return;}
       if(!reason){setMessage('把反转操作和理由连成一句话；暂时说不清也可以如实勾选。',true);return;}
       log.submit(2,transferAnswer(),explained,reason);log.note(2,'已把螺旋桨切到反转：水改为向前加速，探测器受到水向后的力。');
-      const independent=explained&&rFirstClean(2);log.finish(2,!explained?'已完成换介质与反转操作；迁移解释暂时说不清，需回看或面谈':independent?'首答无提示完成水下新情境，并用反转操作验证方向':'在反馈或提示后完成水下迁移；待新装置无提示再做');render();
+      const independent=explained&&rFirstClean(2);log.finish(2,!explained?'已完成换介质与反转操作；迁移解释暂时说不清，需回看或面谈':independent?'完成水下练习并用反转操作验证方向；本页有教学讲解，非独立能力测评':'在反馈或提示后完成水下迁移；待新装置无提示再做');render();
     };
   }
   function finish(){

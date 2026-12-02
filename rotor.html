@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="learning-feedback.css">
   <link rel="stylesheet" href="rotor.css">
+  <link rel="stylesheet" href="rotor-teaching.css">
   <script src="learning-feedback.js" defer></script>
   <script src="rotor-content.js" defer></script>
   <script src="rotor-model.js" defer></script>
   <script src="rotor.js" defer></script>
+  <script src="rotor-drawing.js" defer></script>
+  <script src="rotor-teaching.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -29,18 +32,90 @@
       <p class="eyebrow">太空学校 · 飞行动力实验室 / 006</p>
       <h1>空气往下走，<br>无人机为什么<span>往上？</span></h1>
       <p class="rotor-lead">空气会不停流过旋翼。它不是一块托盘，究竟怎样把持续的向上力传给无人机？</p>
-      <div class="rotor-meta"><span>约 10–15 分钟</span><span>3 个探索环节</span><span>先判断，再让气流说话</span></div>
+      <div class="rotor-meta"><span>约 10–15 分钟</span><span>拆解 · 气流 · 悬停</span><span>讲解直接看，练习可选</span></div>
     </section>
+    <section id="rotor-teaching" class="rt-teaching" aria-label="无人机拆解与原理讲解">
+      <nav class="rt-tabs" aria-label="直接选择讲解环节">
+        <button data-rt-page="0" aria-pressed="true">01 · 拆开看结构</button><button data-rt-page="1" aria-pressed="false">02 · 空气怎样用力</button><button data-rt-page="2" aria-pressed="false">03 · 调出悬停</button>
+      </nav>
+      <section class="rt-panel" data-rt-panel="0">
+        <p class="rt-kicker">看得见零件，也要看见连接</p><h2>力落在旋翼上，为什么整架都能飞？</h2>
+        <p>先把无人机拆开。点部件按钮，看它做什么；再合回去，沿着连接找一找：力怎样传到机架？</p>
+        <div class="rt-layout">
+          <figure class="rt-figure"><div class="rt-drawing" id="rt-drawing"></div><figcaption>概念结构图 · 非真实机型，尺寸不按比例。虚线是装配方向，不是气流；省略紧固件、布线和电机内部。</figcaption>
+            <label class="rt-slider" for="rt-spacing">拆开程度 <output id="rt-spacing-value">0%</output><input id="rt-spacing" type="range" min="0" max="4" step="1" value="0" aria-label="拆开程度，共五档"></label>
+            <div class="rt-controls"><button data-rt-spacing="0" aria-pressed="true">合起来</button><button data-rt-spacing="4" aria-pressed="false">完全拆开</button></div>
+          </figure>
+          <div><div class="rt-parts" aria-label="选择要了解的部件"><button data-rt-part="all" aria-pressed="true">整机 · 11 个组件</button><button data-rt-part="battery" aria-pressed="false">电池 × 1</button><button data-rt-part="control" aria-pressed="false">控制/调速 × 1</button><button data-rt-part="motor" aria-pressed="false">电机 × 4</button><button data-rt-part="prop" aria-pressed="false">旋翼 × 4</button><button data-rt-part="frame" aria-pressed="false">机架 × 1</button></div>
+            <div class="rt-part-copy" aria-live="polite"><h3 id="rt-part-title"></h3><p id="rt-part-detail"></p></div>
+            <div class="rt-note"><b>两个过程，要分开看</b><p>供能：电池 → 调速器 → 电机转动。</p><p>传力：空气 → 旋翼 → 轴、轴承与安装连接 → 机架。</p></div>
+          </div>
+        </div>
+        <details class="rt-disclosure"><summary>四个旋翼为什么不全朝同一方向转？</summary><p>常见四旋翼的一对顺时针转，另一对逆时针转，配用相反旋向的桨叶，仍都把空气总体向下推。在对称悬停状态，反向的旋转力矩可以平衡，机身就不会一直被带着转。本图只示意结构，不演算姿态控制。</p></details>
+        <div class="rt-controls rt-next"><button class="rt-primary" data-rt-next="1">接着看：会流走的空气，怎样持续用力 →</button></div>
+      </section>
+      <section class="rt-panel" data-rt-panel="1" hidden>
+        <p class="rt-kicker">同一次相互作用，分别看两个物体</p><h2>空气会流走，却不是“推不动”。</h2>
+        <p>旋翼持续让空气总体向下加速。空气同时作用在叶片上，给旋翼向上的推力；这不是先付出、再换回，而是同时发生。</p>
+        <div class="rt-layout"><figure class="rt-figure">
+          <svg id="rt-flow-scene" class="rt-scene" viewBox="0 0 560 340" role="img" aria-label="气流与旋翼相互作用示意，可切换观察对象">
+            <defs><marker id="rt-up-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#177463"/></marker><marker id="rt-air-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b56b3b"/></marker><marker id="rt-weight-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#707b78"/></marker></defs>
+            <path d="M220 25V315M340 25V315" stroke="#c5d9d2" stroke-dasharray="4 7" fill="none"/>
+            <g id="rt-parcels"><circle class="rt-air-dot" cx="246" cy="30" r="5"/><circle class="rt-air-dot" cx="280" cy="30" r="5"/><circle class="rt-air-dot" cx="314" cy="30" r="5"/><circle class="rt-air-dot" cx="246" cy="90" r="5"/><circle class="rt-air-dot" cx="280" cy="90" r="5"/><circle class="rt-air-dot" cx="314" cy="90" r="5"/><circle class="rt-air-dot" cx="246" cy="180" r="5"/><circle class="rt-air-dot" cx="280" cy="180" r="5"/><circle class="rt-air-dot" cx="314" cy="180" r="5"/><circle class="rt-air-dot" cx="246" cy="270" r="5"/><circle class="rt-air-dot" cx="280" cy="270" r="5"/><circle class="rt-air-dot" cx="314" cy="270" r="5"/></g>
+            <path d="M185 150H375" stroke="#31574f" stroke-width="8" stroke-linecap="round"/><path d="M280 150V180" stroke="#31574f" stroke-width="7"/><rect x="250" y="175" width="60" height="28" rx="7" fill="#d1ddd0" stroke="#31574f" stroke-width="2"/>
+            <g id="rt-drone-force"><path d="M200 150V55" class="rt-force-up" marker-end="url(#rt-up-head)"/><text x="18" y="60">空气推旋翼 ↑</text><text x="18" y="84" class="rt-label-small">作用在无人机上</text></g>
+            <g id="rt-air-force"><path d="M352 190V285" class="rt-force-down" marker-end="url(#rt-air-head)"/><text x="372" y="250">旋翼推空气 ↓</text><text x="372" y="274" class="rt-label-small">作用在空气上</text></g>
+            <g id="rt-gravity" style="display:none"><path d="M280 190V285" class="rt-weight" marker-end="url(#rt-weight-head)"/><text x="300" y="300">地球的引力 ↓</text></g>
+            <text x="350" y="130" class="rt-label-small">等效旋翼</text><text x="18" y="320" class="rt-label-small">蓝点：一小团空气；箭头：力</text>
+          </svg>
+          <div class="rt-controls"><button id="rt-play" aria-pressed="false">播放连续气流</button><button id="rt-step">单步观察</button></div>
+          <figcaption>有空气时取悬停状态，四个旋翼合为一个等效旋翼；气流轨迹用于解释关系，不是计算流体仿真。流出画面的空气离开，新空气持续进入。</figcaption>
+        </figure><div>
+          <b>先选观察对象</b><div class="rt-controls"><button data-rt-view="pair" aria-pressed="true">一对相互作用力</button><button data-rt-view="air" aria-pressed="false">只看空气受力</button><button data-rt-view="drone" aria-pressed="false">只看整机受力</button></div>
+          <p id="rt-flow-status" class="rt-force-copy" aria-live="polite"></p>
+          <div class="rt-note"><b>空气不必是固定的“支点”</b><p>一小团空气被加速后离开，下一团继续受到作用。持续改变流过空气的运动，就能持续产生推力，不需要先让气流撞到地面。</p></div>
+          <b>再把空气拿走</b><div class="rt-controls"><button data-rt-density="1" aria-pressed="true">有空气</button><button data-rt-density="0" aria-pressed="false">真空</button></div>
+        </div></div>
+        <details class="rt-disclosure" open><summary>更贴近叶片：力是怎么接触到它的？</summary><p>旋转的叶片有倾角和翼形，改变周围气流；叶片各处的空气压力不同，合成了向上的空气动力。压力来自空气与表面的相互作用，空气能流动，不等于它不能施力。看叶片表面的压力、看整股气流的动量变化，是同一过程的两个观察角度。</p><p>这里叫<strong>旋翼推力</strong>。它不同于气球排开空气得到的静浮力；本课忽略很小的静浮力。</p></details>
+        <div class="rt-controls rt-next"><button class="rt-primary" data-rt-next="2">接着看：有向上推力，就一定上升吗 →</button></div>
+      </section>
+      <section class="rt-panel" data-rt-panel="2" hidden>
+        <p class="rt-kicker">相互作用解释推力，合力解释运动怎样变化</p><h2>要悬停，先把同一物体上的力放到一起。</h2>
+        <p>只研究竖直方向，重力固定为 12 N。这里忽略机身空气阻力；转速百分数相对本模型的参考转速，不是真实油门读数。</p>
+        <div class="rt-layout"><figure class="rt-figure">
+          <svg id="rt-balance-scene" class="rt-scene" viewBox="0 0 560 350" role="img" aria-label="整机推力和重力比较">
+            <defs><marker id="rt-b-up-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#177463"/></marker><marker id="rt-b-down-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#707b78"/></marker></defs>
+            <path d="M160 195H390" stroke="#31574f" stroke-width="7" stroke-linecap="round"/><path d="M190 184H220M340 184H370" stroke="#31574f" stroke-width="4"/>
+            <rect x="245" y="192" width="60" height="32" rx="8" fill="#d1ddd0" stroke="#31574f" stroke-width="2"/>
+            <path id="rt-balance-up" d="M260 210V126" class="rt-force-up" marker-end="url(#rt-b-up-head)"/><path d="M296 210V294" class="rt-weight" marker-end="url(#rt-b-down-head)"/>
+            <text id="rt-balance-up-label" x="30" y="45">空气推力 12.0 N ↑</text><text x="320" y="310">重力 12 N ↓</text><text x="30" y="333" class="rt-label-small">固定位置画受力，图中机身不代表正在悬停</text>
+          </svg><figcaption>两支箭头都表示整机受到的力，长度采用同一比例。它们不是一对作用力与反作用力。</figcaption>
+          <label class="rt-slider" for="rt-rpm">四个旋翼一起调转速 <output id="rt-rpm-value">100%</output><input id="rt-rpm" type="range" min="0" max="130" step="1" value="100"></label>
+          <div class="rt-controls"><button data-rt-rpm="70" aria-pressed="false">70%</button><button data-rt-rpm="100" aria-pressed="true">100% · 两力相等</button><button data-rt-rpm="120" aria-pressed="false">120%</button></div>
+        </figure><div>
+          <div class="rt-stats"><div><span>空气给整机的推力</span><strong id="rt-thrust">12.0 N</strong></div><div><span>竖直合力（向上为正）</span><strong id="rt-net">0.0 N</strong></div></div>
+          <b>这个瞬间，原来的速度是？</b><div class="rt-controls"><button data-rt-velocity="still" aria-pressed="true">原来静止</button><button data-rt-velocity="up" aria-pressed="false">原来正向上飞</button></div>
+          <p class="rt-conclusion" id="rt-motion" aria-live="polite"></p>
+          <div class="rt-note"><b>亲手切换这个反例</b><p>保持 100% 转速，切换“原来正向上飞”。合力仍为 0，但它会保持向上的速度，并不会突然停住。</p><p>再调到 70%：它会先向上减速，也不是立刻向下飞。</p></div>
+        </div></div>
+        <div class="rt-synthesis"><b>把三段接起来</b><p>电机带旋翼转 → 旋翼与空气相互作用 → 力沿连接传到机架 → 比较整机的推力与重力，判断速度怎样变化。</p></div>
+        <div class="rt-controls"><button id="rt-open-practice">想再试试？打开原有探索练习 ↓</button><a href="courses.html?group=explore">返回太空学校</a></div>
+      </section>
+    </section>
+    <details id="rotor-practice" class="rotor-details rt-optional">
+      <summary>原有探索练习 · 按需继续</summary>
+      <p>保留原有三环节和本机记录。这里是看过讲解后的练习，不能据此认定已经独立掌握；可以随时收起。</p>
     <ol class="rotor-progress" aria-label="探索进度">
       <li>01 追踪空气</li><li>02 调出悬停</li><li>03 换介质迁移</li>
     </ol>
     <div id="rotor-task"></div>
+    </details>
     <details class="rotor-details rotor-sources">
       <summary>模型边界与知识来源</summary>
       <div class="rotor-details-body">
-        <p>本课把四个旋翼合并成一个等效旋翼，正式环节只研究竖直方向；30°倾斜放在结课后的可选挑战。水下迁移只示意作用方向，不模拟真实水动力与阻力。全课忽略叶尖涡、旋转尾流、地面效应、机身空气阻力和很小的静浮力；箭头表示受力，蓝点表示一小团空气的位置，不是单个分子。</p>
+        <p>拆解图画主要部件的连接关系，属于概念模型；叶片形状、装配尺寸为示意，控制/调速合为一个功能模块。气流与受力图把四个旋翼合并成一个等效旋翼，只研究竖直方向；30°倾斜放在结课后的可选挑战。水下迁移只示意作用方向，不模拟真实水动力与阻力。全课忽略叶尖涡、旋转尾流、地面效应、机身空气阻力和很小的静浮力；箭头表示受力，蓝点表示一小团空气的位置，不是单个分子。</p>
         <p>固定叶片与桨距的理想稳态模型取总推力 = 12 × 相对空气密度 × 相对转速² N；动量账本取每秒通过的空气质量 × 向下速度变化。数值用于看关系，不对应真实机型，不能用于飞行器设计。</p>
-        <p>核对来源：<a href="https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-student-guide_1.pdf" target="_blank" rel="noopener">NASA · The Science Behind Quadcopters</a>、<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/momentum-effects/" target="_blank" rel="noopener">NASA · Momentum Effects</a>、<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton/" target="_blank" rel="noopener">NASA · Bernoulli and Newton</a>。</p>
+        <p>核对来源：<a href="https://www.nasa.gov/wp-content/uploads/2020/05/aam-science-behind-quadcopters-student-guide_1.pdf" target="_blank" rel="noopener">NASA · The Science Behind Quadcopters</a>、<a href="https://www.grc.nasa.gov/www/k-12/airplane/propeller.html" target="_blank" rel="noopener">NASA · Propeller Propulsion</a>、<a href="https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/helicopters/" target="_blank" rel="noopener">ERAU · Helicopters</a>。</p>
       </div>
     </details>
     <noscript><p>请启用 JavaScript 使用互动课程。</p></noscript>
