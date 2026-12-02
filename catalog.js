@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'courtyard',name:'庭院里的第四块花圃',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何综合','面积比','同高','条件','反例','证明'],description:'核对一份缺项的花圃面积记录，动手改变图形与分界，再处理纸板称重材料；每个结论都回到条件和依据。',icon:'四·块',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'finalminute',name:'终场前的那一分钟',subject:'英语',group:'school',stages:['六年级','初中衔接'],tags:['英语共读','口语','词汇','叙事','过去进行时','一般过去时','时间关系'],description:'完整读一段球场故事，点看词义、听朗读；用两份训练记录观察时间关系，再给展览访客回一条消息。',icon:'一·刻',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
     {id:'packingnotes',name:'仓库里的两张分装单',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','余数','共有因数','条件相容','公倍数','完整求解','日志'],description:'核对同一袋零件的两张记录，换一项条件后找出全部总数；再从设备日志中安排交接，检查每一步的依据。',icon:'双·单',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'wolf',readingTitle:'狼',name:'共读《狼》：麦场边的对峙',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','蒲松龄','聊斋志异','狼','文言文','一词多义','叙述顺序','悬念','照应','作者用意'],description:'完整读一段麦场边的故事，点看难词，品动作与句式，再用场景图慢读叙述，联系原文谈人物和结尾。只读只聊也可以。',icon:'共读',time:'15–20分钟 · 可分两次',format:'readalong',tasks:1,fresh:true},
@@ -112,7 +113,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute','courtyard',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',

@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "new problem shows only the three given areas and all sections remain unlocked",
+    "proof compares the correct pair and altitude, then connects ratios without equating the two heights",
+    "rotation and shear retain labels, perpendicular model and visible geometric bounds across extremes",
+    "three positions distinguish centre, counterexample and one-straight-line sufficient condition",
+    "mouse dragging and keyboard move the actual geometry and keep pointer state bounded",
+    "touch dragging works at iPad size and does not require precise pixel selection",
+    "paper transfer begins with labelled geometry and mass records but no answer or method cue",
+    "first reasoning and revisions stay separate from help, material changes and completion",
+    "refresh and export to a fresh browser preserve geometry, original reasoning and assistance timing",
+    "MacBook and iPad portrait/landscape keep all labels, proofs and controls within the page",
+    "reduced motion, unavailable storage and no-answer path retain complete teaching",
+    "cached lesson, draggable model, reasoning and record export remain usable offline"
+  ],
+  "errors": [],
+  "ok": true,
+  "environment": {
+    "engine": "Chrome via Playwright",
+    "physicalIPadTest": false,
+    "viewports": [
+      "1440x1000",
+      "1366x900",
+      "820x1180",
+      "1180x820",
+      "768x1024"
+    ],
+    "touch": "CDP touchStart / touchMove / touchEnd",
+    "scope": "isolated synthetic data only"
+  }
+}
