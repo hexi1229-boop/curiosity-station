@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'wolf',readingTitle:'狼',name:'共读《狼》：麦场边的对峙',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','蒲松龄','聊斋志异','狼','文言文','一词多义','叙述顺序','悬念','照应','作者用意'],description:'完整读一段麦场边的故事，点看难词，品动作与句式，再用场景图慢读叙述，联系原文谈人物和结尾。只读只聊也可以。',icon:'共读',time:'15–20分钟 · 可分两次',format:'readalong',tasks:1,fresh:true},
     {id:'pump',name:'打气筒：给空气修一条单行道',subject:'物理',group:'explore',stages:['六年级','初中衔接','八年级'],tags:['气压','打气筒','止回阀','压差','压缩','抽气','做功'],description:'先判断空气何时进轮胎，拖动活塞看压差与两只阀配合；再换成给收纳袋抽气，用压力读数独立判断流向。讲解直接开放。',icon:'气·阀',time:'10–15 分钟 · 可分次',tasks:3,fresh:true},
     {id:'sharedfactors',name:'两道整除检查，为什么不能直接相乘？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','公倍数','最小公倍数','质因数','整除','周期','起点'],description:'同一批积木换两种盒子，拆开因数看重复需求怎样共用；再推导两灯首次同闪，分清重复间隔与起点。讲解直接开放。',icon:'共·用',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
     {id:'digitsum',name:'悟空的整除暗号：各位相加，凭什么管用？',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','整除','位值','数字和','反例','分类','孙悟空'],description:'拆开百十个位，证明3与9的整除规则；检验换成6的猜测，再组合9与4的条件补全编号。',icon:'数·位',time:'15–20分钟 · 可分次',tasks:3,fresh:true},
@@ -109,7 +110,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',

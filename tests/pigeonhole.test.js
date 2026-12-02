@@ -37,5 +37,5 @@ test('uncertain continue does not invent a correction, and storage failure never
 });
 test('new course has one entry, discoverable math chain, existing links and offline resources',()=>{
   assert.equal(C.items.filter(c=>c.id==='pigeonhole').length,1);assert.equal(C.items.find(c=>c.id==='pigeonhole').group,'school');const ids=C.select({subject:'数学',query:'数学思维'}).map(c=>c.id);for(const id of ['balance','stairs','pigeonhole'])assert.ok(ids.includes(id));assert.equal(device().F.courses.find(c=>c[0]==='pigeonhole')[2],'pigeonhole.html');
-  for(const m of read('pigeonhole.html').matchAll(/(?:src|href)="([^"?#]+)(?:[^\"]*)"/g))if(!m[1].startsWith('http'))assert.ok(fs.existsSync(path.join(__dirname,'..',m[1])),m[1]);assert.match(read('pigeonhole.css'),/prefers-reduced-motion/);assert.match(read('sw.js'),/CACHE_PREFIX\}v200/);
+  for(const m of read('pigeonhole.html').matchAll(/(?:src|href)="([^"?#]+)(?:[^\"]*)"/g))if(!m[1].startsWith('http'))assert.ok(fs.existsSync(path.join(__dirname,'..',m[1])),m[1]);assert.match(read('pigeonhole.css'),/prefers-reduced-motion/);assert.match(read('sw.js'),/CACHE_PREFIX\}v201/);
 });

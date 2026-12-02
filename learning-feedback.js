@@ -37,7 +37,7 @@
   courses.unshift(['repair','错题修复①：数量、语境与判断','repair.html'],['repair-words','错题修复②：词句与表达','repair.html?round=2'],['repair-math-01','近期数学强化考试①：分数运算与单位“1”','repair.html?round=math-01&exam=1'],['repair-math-transfer-01','换情境迁移测评：换了任务单，还能找到同一个关系吗？','repair.html?round=math-transfer-01&exam=1']);
   courses.unshift(['journey','人停了，图上的线为什么还在？','journey.html']);
   courses.splice(courses.findIndex(course=>course[0]==='daynight')+1,0,['seasons','地球为什么一边自转，一边还会有四季？','seasons.html']);
-  const readalongs={beiying:6,baicao:24,chun:10,chentaiqiu:1};
+  const readalongs={beiying:6,baicao:24,chun:10,chentaiqiu:1,wolf:5};
   courses.unshift(['chun','共读《春》：一句话怎样让画面动起来？','chun.html']);
   courses.splice(courses.findIndex(course=>course[0]==='chun')+1,0,['triangle180','三角形三个角为什么正好是180°？','triangle180.html']);
   courses.splice(courses.findIndex(course=>course[0]==='triangle180')+1,0,['polygon360','四边形为什么是360°？更多边呢？','polygon360.html']);
@@ -121,6 +121,7 @@
       event.source.postMessage({type:'learning-saved-v1',ok:!storageError},'*');
     });
   }
+  courses.unshift(['wolf','共读《狼》：麦场边的对峙','wolf.html']);
   courses.unshift(['pump','打气筒：给空气修一条单行道','pump.html']);
   function create(title, questions, fresh=false) {
     if (!Array.isArray(questions) || questions.length<1 || questions.length>20 || Array.from(questions).some(q=>!q || !['string','object'].includes(typeof q))) throw new Error('A lesson needs a complete task list');
