@@ -1,0 +1,191 @@
+{
+  "courseId": "producttail",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/producttail.html",
+  "releaseCommit": "a4383db1fe99ad9138ac521696fde0eea1ead11d",
+  "verifiedAt": "2026-12-03T04:12:14.933776+00:00",
+  "resources": [
+    {
+      "path": "producttail.html",
+      "status": 200,
+      "bytes": 3935,
+      "sha256": "436ff879aa6b8de1a0c5be904fc76f2c664f79d79fada4281bab579d27d01167",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "producttail.css",
+      "status": 200,
+      "bytes": 7306,
+      "sha256": "cc10a1f8b6e4c81463626f51f75ce9f68ed3b3cda74777a7b8e1ce4fdf554090",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "producttail.js",
+      "status": 200,
+      "bytes": 22670,
+      "sha256": "73608d04c22678dbc146f7b6ee7caa0770b239237e4caf1e45e2f26bc5a77d7e",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "producttail-content.js",
+      "status": 200,
+      "bytes": 3207,
+      "sha256": "bc077824ac6aaa450621eb3b4b5079c5b6c163fa7aa6f1674835d05882e35c5c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 53797,
+      "sha256": "10d81044110d00972e5736a991ccebddc8e7ee7b0398b6d04c7c6e5b5f6b201b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29666,
+      "sha256": "26f54fa707eec5e2054e0634bc3f1300691c7188beccc654956f0ad21adede08",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "6b734a6c5c9d0d77a71dab8f5a50d690e76d6156a9b636f372aac708c3b1bf39",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v214",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browser": {
+    "checks": [
+      "concepts distinguish interior and trailing zeros and show factorial versus power notation",
+      "factor workbench preserves every prime source and distinguishes partial from exhausted pairing",
+      "animation is optional, pausable, bounded, and stops on navigation, reset and reload",
+      "long-product first reasoning precedes optional layers and remains intact after revision",
+      "third layer at 125, empty boundary at one and changing upper bound remain exact across reload",
+      "independent task wording hides strategy and results, references address both counts, quotient and impossibility",
+      "first answer, help history, draft and model state survive backup import without executing note text",
+      "read-only completion and denied storage do not invent answers, mastery or successful persistence",
+      "touch, keyboard and reduced-motion controls work without mandatory dragging or animation",
+      "MacBook and iPad layouts fit concepts, pairing, all factor cards and expanded task references",
+      "script-disabled page retains definitions and proof; catalog and records keep original entry points",
+      "after first online cache, offline pairing, layers, references, records and backup export stay available"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Mac Chrome; MacBook/iPad viewport and touch emulation, not physical iPad Safari",
+    "ok": true,
+    "verifiedAt": "2026-12-03T04:12:59.373Z"
+  }
+}
