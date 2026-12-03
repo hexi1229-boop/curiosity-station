@@ -41,3 +41,7 @@ Truth：共同基准、方向、较小角、精确关系与近似显示分层。
 正式22项页面、脚本、样式及公共入口资源均HTTP 200，SHA-256与已验收文件一致。正式网址14组浏览器流程全部通过，无脚本错误、HTTP失败或第三方运行时请求，首次缓存后断网重开、图形、推理、记录和导出均通过。证据见clockhands-live-proof.json。
 
 SW v209，manifest的id、scope、start_url均为“./”；原小站网址与iPad桌面入口不变。MacBook/iPad验证为Chrome尺寸、触控模拟，未冒称物理iPad Safari验收。未上传孩子的学习记录。
+
+## 后续修订
+
+2026-12-03同日新增核心思路升级，最新内容与验收见clockhands-thinking-review.md。本文件保留首次发布历史；版本、时长和检查数量以后续修订记录为准。

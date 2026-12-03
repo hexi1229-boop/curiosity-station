@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const items=[
-    {id:'clockhands',name:'钟楼里的两根指针',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','时钟问题','角度','相对运动','行程'],description:'从10点25分的一张钟面留影出发，拨动时间、解释位置，等待下一次相逢；再到灯塔处理两束光的新任务。',icon:'时·针',time:'18–25分钟 · 可分两次',tasks:4,fresh:true},
+    {id:'clockhands',name:'钟楼里的两根指针',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','时钟问题','角度','相对运动','行程'],description:'从钟面留影到下一次相逢，看清两针怎样移动；学会判断所求、建立关系并回验，再用灯塔和交班便签练习迁移。',icon:'时·针',time:'20–30分钟 · 可分次',tasks:4,fresh:true},
     {id:'shore',name:'河岸边的停靠点',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何综合','路径规划','最短路径','条件限制','证明','哪吒'],description:'从补给队的一张地图选择停靠点，比较两段路程；讲清方案为什么最短，再换成墙面接线任务，处理新的位置要求。',icon:'路·点',time:'18–25分钟 · 可分两次',tasks:3,fresh:true},
     {id:'maiyou',readingTitle:'卖油翁',name:'共读《卖油翁》：园圃中的相逢',subject:'语文',group:'school',stages:['六年级','初中衔接','七年级'],tags:['共读课','欧阳修','卖油翁','文言文','一词多义','动作描写','对话','详略','作者用意'],description:'完整读园圃中的一次相逢，点看难词，对照句意；把酌油动作慢下来，沿着对话和前后反应读人物。只读只聊也可以。',icon:'共读',time:'15–20分钟 · 可分次',format:'readalong',tasks:1,fresh:true},
     {id:'terminal',name:'酷霸的运算终端',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','规律探索','归纳推理','新运算','比较','检验','酷霸'],description:'从运行记录提出猜测，向酷霸选择一次查询；比较两份说明，再换一台机器，从维修票据重新寻找联系。',icon:'T·机',time:'12–18分钟 · 可分次',tasks:3,fresh:true},
