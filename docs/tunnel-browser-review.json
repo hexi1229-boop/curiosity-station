@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "foundation defines events, constant speed, notation and units without inventing an answer",
+    "workbench distinguishes head exit from full passage and tracks endpoints exactly",
+    "longer-than-tunnel train, changed speed, slider and reload keep consistent model state",
+    "animation only starts on action, pauses, stops on control edits and navigation, and reaches the exact end",
+    "two-record challenge hides references and preserves a first reasoning before assisted revision",
+    "independent tasks have no visible method or answers; references cover changed object, motion and missing condition",
+    "draft, original answer and references survive backup import; injected text remains literal",
+    "reading without answers and denied storage never fabricate mastery, answers or save success",
+    "iPad touch and keyboard operate timeline and buttons without drag-only requirements",
+    "MacBook and iPad layouts fit every stage, diagram, controls and expanded proofs",
+    "reduced motion jumps to exact events; script-disabled reading retains reasoning and unit conventions",
+    "catalog and records link the new lesson once while preserving existing entry points",
+    "after first online cache, offline animation, references, records and export remain usable"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Mac Chrome; MacBook/iPad viewport and touch emulation, not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-03T03:50:30.745Z"
+}

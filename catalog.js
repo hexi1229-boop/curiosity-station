@@ -2,6 +2,7 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'tunnel',name:'隧道口的两张计时单',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','行程','列车过桥','隧道','相对运动','单位换算','等式'],description:'先说清计时的起止事件，跟着同一个点观察列车位置；从两份记录寻找数量关系，再独立处理站台日志与交会记录。',icon:'轨·迹',time:'20–25分钟 · 可分次',tasks:4,fresh:true},
     {id:'recurring',name:'小数档案室：写不完的数',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','循环小数','循环节','分数','位值','等式'],description:'辨认三份小数记录，在两行数字工作台比较不同倍数；讲清精确表示的依据，再独立处理整数部分、口述记录和有限显示。',icon:'数·循',time:'18–25分钟 · 可分次',tasks:4,fresh:true},
     {id:'clockhands',name:'钟楼里的两根指针',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','时钟问题','角度','相对运动','行程'],description:'从钟面留影到下一次相逢，看清两针怎样移动；学会判断所求、建立关系并回验，再用灯塔和交班便签练习迁移。',icon:'时·针',time:'20–30分钟 · 可分次',tasks:4,fresh:true},
     {id:'shore',name:'河岸边的停靠点',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','几何综合','路径规划','最短路径','条件限制','证明','哪吒'],description:'从补给队的一张地图选择停靠点，比较两段路程；讲清方案为什么最短，再换成墙面接线任务，处理新的位置要求。',icon:'路·点',time:'18–25分钟 · 可分两次',tasks:3,fresh:true},
@@ -118,7 +119,7 @@
     'repair','stairs','wordchoice','pairing','clarify','overlap','pigeonhole','chentaiqiu',
     'parity','cycle','activewords','rewind','primes','yongxue','fieldwork','routecount',
     'readenglish','remainders','angle180','persuade','parallel','triangle180','chun','polygon360',
-    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute','courtyard','terminal','maiyou','shore','clockhands','recurring',
+    'rigidmotion','poememotion','arearatio','speed','journey','briefing','catchup','meetagain','opening','beiying','peaches','wordtrail','digitsum','sharedfactors','wolf','packingnotes','finalminute','courtyard','terminal','maiyou','shore','clockhands','recurring','tunnel',
     'liketerms','brackets','equation','discount','history','prexia','erlitou','oracle',
     'guandimiao','ligui','zhou-network','springautumn','massconservation','chinese','gist','english',
     'math','scale','reading','weighted','balance','qualifier','causal','character',
