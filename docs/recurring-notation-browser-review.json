@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "cold task distinguishes declared decimal rules without exposing fraction answers",
+    "optional first reasoning is preserved separately from a reference-assisted revision",
+    "textbook dot notation marks only cycle endpoints and preserves every nonrepeating digit",
+    "pure period workbench rejects a one-digit phase mismatch and shows exact cancellation at two digits",
+    "alternative correct shifts work, matching rows do not fabricate a solution, and reload preserves choices",
+    "mixed decimal shifts account for the preperiod and preserve zeros inside a two-digit cycle",
+    "animation is user-started, pausable, bounded, and stopped by control edits, navigation and reload",
+    "method explains the source of nines and zeros; transfer tasks initially hide every reference and multiplier",
+    "independent transfer references cover integer part, spoken zero-prefix and insufficient finite display evidence",
+    "draft, first answer and reference history survive backup import; text is rendered literally",
+    "read-only completion and denied storage never fabricate answers or success messages",
+    "iPad touch and keyboard controls can operate the workbench without drag-only interactions",
+    "MacBook and iPad layouts fit workbench, proof, method and independent tasks",
+    "reduced motion shows an exact static result and disabled scripts retain the core proof",
+    "catalog discovery and records preserve the existing site entry points",
+    "after first online cache, offline navigation, digit workbench, references, records and export remain usable"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Mac Chrome; MacBook/iPad viewport and touch emulation, not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-03T02:53:40.058Z"
+}
