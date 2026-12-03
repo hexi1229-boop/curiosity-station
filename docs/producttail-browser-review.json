@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "concepts distinguish interior and trailing zeros and show factorial versus power notation",
+    "factor workbench preserves every prime source and distinguishes partial from exhausted pairing",
+    "animation is optional, pausable, bounded, and stops on navigation, reset and reload",
+    "long-product first reasoning precedes optional layers and remains intact after revision",
+    "third layer at 125, empty boundary at one and changing upper bound remain exact across reload",
+    "independent task wording hides strategy and results, references address both counts, quotient and impossibility",
+    "first answer, help history, draft and model state survive backup import without executing note text",
+    "read-only completion and denied storage do not invent answers, mastery or successful persistence",
+    "touch, keyboard and reduced-motion controls work without mandatory dragging or animation",
+    "MacBook and iPad layouts fit concepts, pairing, all factor cards and expanded task references",
+    "script-disabled page retains definitions and proof; catalog and records keep original entry points",
+    "after first online cache, offline pairing, layers, references, records and backup export stay available"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Mac Chrome; MacBook/iPad viewport and touch emulation, not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-03T04:08:33.409Z"
+}
