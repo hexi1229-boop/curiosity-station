@@ -1,6 +1,6 @@
 # M-T25 概念与规范写法修订
 
-2026-12-03。本地验收通过，待正式回读。
+2026-12-03。已发布，正式回读与线上流程通过。
 
 ## 问题与调整
 
@@ -35,4 +35,6 @@ https://www.lzmvc.edu.cn/_upload/article/files/94/a7/1e490cbf473c8caa826a31c2a81
 
 ## 发布
 
-待正式资源与线上16组流程回读。
+正式地址：https://hexi1229-boop.github.io/curiosity-station/recurring.html 。教学提交f20a15775e7483eb36faaedd7da6e1ba6ac821b9。
+
+正式22项资源HTTP 200，SHA-256与本地验收内容一致；线上16组流程全部通过，无脚本错误、HTTP失败或运行时外部请求，包含规范记法、MacBook/iPad尺寸模拟、记录导出及缓存后离线。见recurring-notation-live-proof.json。SW v212，原入口与记录身份不变。
