@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "cold opening and lighthouse task expose conditions without numerical answers or methods",
+    "optional first reasoning stays distinct from assisted revision and blank reading is not an answer",
+    "time slider moves both hands, handles noon wrap and selects the genuinely smaller angle",
+    "playback is optional, pause and time editing stop it, and reaching the end stops without looping",
+    "changing stages or reloading stops playback and never resumes it automatically",
+    "catch-up distinguishes directed 305-degree travel from the 55-degree smaller angle, with exact construction times",
+    "independent transfer retains its first answer, provides optional animation and proves the first opposite event",
+    "fresh-device backup import, drafts, first versions and safe literal text survive reload",
+    "read-only completion and later reference preserve exposure without invented scores",
+    "storage failure preserves all explanations and controls without false saved confirmation",
+    "real iPad touch changes the native time slider and controls stay keyboard accessible",
+    "MacBook and iPad layouts fit initial tasks, positions, directed arc and transfer explanations",
+    "reduced motion provides static stepping, no-script content remains readable, and catalog has one new entry",
+    "offline after caching retains diagrams, playback-free navigation, local notes and backup"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Chrome on Mac; MacBook and iPad viewport/touch emulation, not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-03T01:27:32.146Z"
+}
