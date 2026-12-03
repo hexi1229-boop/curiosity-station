@@ -1,0 +1,192 @@
+{
+  "courseId": "tunnel",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/tunnel.html",
+  "releaseCommit": "49ff0d0cff153659ef659c6edf0d4978fe3a1065",
+  "verifiedAt": "2026-12-03T03:51:57.449560+00:00",
+  "resources": [
+    {
+      "path": "tunnel.html",
+      "status": 200,
+      "bytes": 4237,
+      "sha256": "966b95d0ab3f274ec8246ced72cd5d267ca74a2fd0b28899400d3e6dd7ca785d",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "tunnel.css",
+      "status": 200,
+      "bytes": 5895,
+      "sha256": "d9de66cf7b91eaa80c502d6bbbc187c934c6ea19098b00771741734243d363a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "tunnel.js",
+      "status": 200,
+      "bytes": 23860,
+      "sha256": "1d380d4b5e129d983d7429b6756354a0bc7ee3f4ff463d66a56d543cc7bb7fa4",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "tunnel-content.js",
+      "status": 200,
+      "bytes": 2732,
+      "sha256": "0ea5c7bb323c3bfc3d921bfe52b56c40b20ee997a458f4c1d33f733e9dfbdc84",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 53340,
+      "sha256": "1b9cb032da0ef9726deaeef5e31b317a3a3937655083fd4c67914f8073d92806",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29587,
+      "sha256": "255c16660c7075f8667e8dfa32a4c0485b06c2d98649b1dbb36af2a9ed11b53c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "fa630bd15d7dda6ea512e485bbc6f6b147d0329352d8eb9f322ac71c863694c2",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v213",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browser": {
+    "checks": [
+      "foundation defines events, constant speed, notation and units without inventing an answer",
+      "workbench distinguishes head exit from full passage and tracks endpoints exactly",
+      "longer-than-tunnel train, changed speed, slider and reload keep consistent model state",
+      "animation only starts on action, pauses, stops on control edits and navigation, and reaches the exact end",
+      "two-record challenge hides references and preserves a first reasoning before assisted revision",
+      "independent tasks have no visible method or answers; references cover changed object, motion and missing condition",
+      "draft, original answer and references survive backup import; injected text remains literal",
+      "reading without answers and denied storage never fabricate mastery, answers or save success",
+      "iPad touch and keyboard operate timeline and buttons without drag-only requirements",
+      "MacBook and iPad layouts fit every stage, diagram, controls and expanded proofs",
+      "reduced motion jumps to exact events; script-disabled reading retains reasoning and unit conventions",
+      "catalog and records link the new lesson once while preserving existing entry points",
+      "after first online cache, offline animation, references, records and export remain usable"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Mac Chrome; MacBook/iPad viewport and touch emulation, not physical iPad Safari",
+    "ok": true,
+    "verifiedAt": "2026-12-03T03:52:39.445Z"
+  }
+}
