@@ -1,0 +1,251 @@
+{
+  "courseIds": [
+    "lever",
+    "pulley"
+  ],
+  "urls": [
+    "https://hexi1229-boop.github.io/curiosity-station/lever.html",
+    "https://hexi1229-boop.github.io/curiosity-station/pulley.html"
+  ],
+  "releaseCommit": "f21bcce049a08c50bc81a09e7800424d41f5f1c9",
+  "verifiedAt": "2026-12-03T06:00:04.019841+00:00",
+  "resources": [
+    {
+      "path": "lever.html",
+      "status": 200,
+      "bytes": 3502,
+      "sha256": "be5e2fb3eb9811dc2d66f53bd0690048c400a371f2928cacb76dcda8280f1e05",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "lever-content.js",
+      "status": 200,
+      "bytes": 8570,
+      "sha256": "71bcca40fd0b06c803a7ba7fbeefa78ea3376b41bb3fbfd9c5a30c1d53823922",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "pulley.html",
+      "status": 200,
+      "bytes": 3749,
+      "sha256": "ec55460d8625cd03390b357cc83be0d6080ab32a267802ae6256dacf2ecdb45e",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "pulley-content.js",
+      "status": 200,
+      "bytes": 9124,
+      "sha256": "04b103d07672d73bbb3269d3cba94977d5d7522efa0db768c403f958be6cff7a",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "simplemachines-model.js",
+      "status": 200,
+      "bytes": 2429,
+      "sha256": "4d82cd4bf00aa059a9430df46aa7fa8b63d5b7b106de53b63bbbb1b51c3c74ea",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "mechanics-course.js",
+      "status": 200,
+      "bytes": 15850,
+      "sha256": "c01788f7339e8343e0959ef03f073d4350fb0c58e84db3032efbbf9b7a373dc5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "mechanics-course.css",
+      "status": 200,
+      "bytes": 5193,
+      "sha256": "0ff3576fdf529c21457051243b663b42ac78b7bb8eed86ee8e79499e8b3d52f1",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "pulley-drawing.js",
+      "status": 200,
+      "bytes": 214952,
+      "sha256": "127af070359b65a0d3ed6164f1b1cb4f200dce7ff28115b63d5f1b8aff695617",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/mechanics/lever.html",
+      "status": 200,
+      "bytes": 80165,
+      "sha256": "eb6d7b4eead2adf5f3fcbeef744fec2f02694b5bf729450fc75c4f00db46a570",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/mechanics/pulley.html",
+      "status": 200,
+      "bytes": 80166,
+      "sha256": "7fd41faacce2cea2a5424a7944808068559174a819f681bc0a13aee186e3c204",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/mechanics/pulley-assembled.svg",
+      "status": 200,
+      "bytes": 34091,
+      "sha256": "023e3e0b56d18c9aeebe04afafb6c0b5c70711101d545a5d650497a98ae8e7de",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/mechanics/pulley-exploded.svg",
+      "status": 200,
+      "bytes": 46605,
+      "sha256": "9d1c2210531ba44b3e6fda715e00736004e355a575a73e7769bc077581b55ed9",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 54689,
+      "sha256": "0a910bccb71603c20251d27091dbf9cc5286300b85918e0b666ddce764168437",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29814,
+      "sha256": "631953f6d4104adbaa521c6ec917d6c7feb2bc18397956679ca49acdb2b56de5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "fc9350e09f5e1aa5c7849525bb61a18bcb00c736a9bd1b82a2c6bdfd2c3d7212",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v215",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browser": {
+    "checks": [
+      "lever changes point, direction and magnitude; zero arm stays finite and 0 N hides the force arrow",
+      "fixed and moving rigs keep direction, displacement, load and assembly weight synchronized",
+      "play, pause, stage navigation, reload and reduced motion never leave a background simulation running",
+      "portable figures render seven camera angles, closed and see-through, with labels and finite geometry",
+      "teardown reveals the same six parts at all five spacings and provides valid editable SVG bytes",
+      "each course preserves first explanations, actual reference use, drafts and revisions across reload and backup",
+      "read-only completion, failed storage and hostile-looking notes are handled without invented scores or script execution",
+      "MacBook and iPad layouts fit all teaching, controls, open references and touch operation",
+      "after caching from the concept page, both unopened models, teardown, records and backup work offline",
+      "catalog has both physics lessons once and original PWA entry is unchanged"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Mac Chrome with MacBook/iPad viewport and touch emulation; not physical iPad Safari",
+    "ok": true,
+    "verifiedAt": "2026-12-03T06:01:10.349Z"
+  }
+}

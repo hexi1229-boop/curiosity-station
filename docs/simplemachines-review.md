@@ -47,4 +47,7 @@ node tools/teardown/scripts/proof.cjs tools/simplemachines/drawing.json /private
 
 ## 发布读回
 
-待发布后补入提交号、远端逐资源比对与正式网址浏览器验收。
+已发布，教学提交 `f21bcce`。正式30项资源SHA-256均与本地验收版一致；10组正式网址浏览器验收全部通过，包含两课未打开模型的首次缓存后离线、学习记录与备份导入。发布证据：simplemachines-live-proof.json。
+
+- https://hexi1229-boop.github.io/curiosity-station/lever.html
+- https://hexi1229-boop.github.io/curiosity-station/pulley.html
