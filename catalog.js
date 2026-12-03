@@ -2,6 +2,8 @@
 (function(root){
   'use strict';
   const items=[
+    {id:'lever',name:'工具台上的两种选择',subject:'物理',group:'school',stages:['六年级','初中衔接','八年级'],tags:['简单机械','杠杆','支点','力臂','平衡','原理'],description:'转动立体装置、改变施力位置和方向，在侧视图中找力臂；讲清平衡的条件，再独立处理维修工具与不完整图纸。',icon:'力·臂',time:'18–22分钟 · 可分两次',tasks:4,fresh:true},
+    {id:'pulley',name:'吊箱工地的两份方案',subject:'物理',group:'school',stages:['六年级','初中衔接','八年级'],tags:['简单机械','滑轮','力的平衡','绳长','功','原理'],description:'沿绳观察箱子、轮轴与手的联动，拆开轮轴看连接；从力与绳长推导关系，再核对新工地的重量、距离与说法。',icon:'绳·轮',time:'18–25分钟 · 可分两次',tasks:4,fresh:true},
     {id:'producttail',name:'乘积末尾的线索',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','质因数分解','阶乘','末尾零','整除','存在性'],description:'读清连乘记法，拆开因数观察末尾变化；从短例子推导长乘积，再独立处理商与待核实的记录。',icon:'积·迹',time:'20–25分钟 · 可分次',tasks:4,fresh:true},
     {id:'tunnel',name:'隧道口的两张计时单',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','行程','列车过桥','隧道','相对运动','单位换算','等式'],description:'先说清计时的起止事件，跟着同一个点观察列车位置；从两份记录寻找数量关系，再独立处理站台日志与交会记录。',icon:'轨·迹',time:'20–25分钟 · 可分次',tasks:4,fresh:true},
     {id:'recurring',name:'小数档案室：写不完的数',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','循环小数','循环节','分数','位值','等式'],description:'辨认三份小数记录，在两行数字工作台比较不同倍数；讲清精确表示的依据，再独立处理整数部分、口述记录和有限显示。',icon:'数·循',time:'18–25分钟 · 可分次',tasks:4,fresh:true},
@@ -127,7 +129,7 @@
     'baicao','fairtest','negative','now','tomato','map','change',
     'addition','supplies','cell','grid','particle','density','subtract','hangar',
     'division','contour','purity','forces','multiply','past','photosynthesis','daynight',
-    'seasons','elements','inertia','quotient','pressure','power','focus','pump','yungong',
+    'seasons','elements','inertia','quotient','pressure','lever','pulley','power','focus','pump','yungong',
     'music','aicoding','rotor','rocket','charts','parachute','glacier','buoyancy'
   ];
   const orderIndex=new Map(recommendedOrder.map((id,index)=>[id,index]));

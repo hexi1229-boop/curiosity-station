@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "lever changes point, direction and magnitude; zero arm stays finite and 0 N hides the force arrow",
+    "fixed and moving rigs keep direction, displacement, load and assembly weight synchronized",
+    "play, pause, stage navigation, reload and reduced motion never leave a background simulation running",
+    "portable figures render seven camera angles, closed and see-through, with labels and finite geometry",
+    "teardown reveals the same six parts at all five spacings and provides valid editable SVG bytes",
+    "each course preserves first explanations, actual reference use, drafts and revisions across reload and backup",
+    "read-only completion, failed storage and hostile-looking notes are handled without invented scores or script execution",
+    "MacBook and iPad layouts fit all teaching, controls, open references and touch operation",
+    "after caching from the concept page, both unopened models, teardown, records and backup work offline",
+    "catalog has both physics lessons once and original PWA entry is unchanged"
+  ],
+  "errors": [],
+  "badHTTP": [],
+  "externalRequests": [],
+  "scope": "Mac Chrome with MacBook/iPad viewport and touch emulation; not physical iPad Safari",
+  "ok": true,
+  "verifiedAt": "2026-12-03T05:58:47.214Z"
+}

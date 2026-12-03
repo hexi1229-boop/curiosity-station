@@ -1,0 +1,40 @@
+{
+  "modelScripts": [
+    "pulley-model.js"
+  ],
+  "drawings": [
+    {
+      "id": "pulley",
+      "title": "Illustrative pulley block",
+      "description": "Six-part conceptual assembly, NTS. Rope, mounting attachments and minor fasteners omitted to expose axle and wheel. No manufacturing dimensions.",
+      "concept": true,
+      "parts": [
+        {
+          "id": "wheel",
+          "name": "带槽轮"
+        },
+        {
+          "id": "axle",
+          "name": "轮轴"
+        },
+        {
+          "id": "back",
+          "name": "后侧板"
+        },
+        {
+          "id": "front",
+          "name": "前侧板"
+        },
+        {
+          "id": "bridge",
+          "name": "连接横梁"
+        },
+        {
+          "id": "retainer",
+          "name": "轴端挡圈"
+        }
+      ],
+      "parameters": []
+    }
+  ]
+}
