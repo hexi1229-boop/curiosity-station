@@ -1,6 +1,6 @@
 # M-T24 核心思路升级审课记录
 
-日期：2026-12-03。状态：本地验收通过，待发布回读。
+日期：2026-12-03。状态：已发布，公开回读与线上复测通过。
 
 ## 本次要解决的问题
 
@@ -31,4 +31,8 @@ Truth：共同尺度、初始条件、方向、精确回验和首次事件。Bea
 
 ## 发布
 
-待正式资源逐项回读和线上17组流程通过后补充。
+正式地址：https://hexi1229-boop.github.io/curiosity-station/clockhands.html 。教学提交2586e6c56426fe638f169506903dcbd9ba903825。
+
+22项正式资源HTTP 200且SHA-256与本地验收版一致。线上17组浏览器流程通过，无脚本错误、HTTP失败或运行时外部请求；缓存后离线、新转角条和混排便签、旧记录与导出均通过。见clockhands-thinking-live-proof.json。
+
+SW v210，manifest身份和原网址未改。MacBook/iPad为Chrome尺寸和触控模拟，未实测物理iPad Safari。没有上传孩子学习记录。

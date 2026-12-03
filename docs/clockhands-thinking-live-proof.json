@@ -1,0 +1,196 @@
+{
+  "courseId": "clockhands",
+  "url": "https://hexi1229-boop.github.io/curiosity-station/clockhands.html",
+  "releaseCommit": "2586e6c56426fe638f169506903dcbd9ba903825",
+  "verifiedAt": "2026-12-03T02:10:04.967061+00:00",
+  "resources": [
+    {
+      "path": "clockhands.html",
+      "status": 200,
+      "bytes": 4083,
+      "sha256": "a761c7cb5d322c23186936421e6b3d7a96ce59d072332f0760b29bcd1fc7e883",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "clockhands.css",
+      "status": 200,
+      "bytes": 7244,
+      "sha256": "5596cbe7927ffbe67b666044a44be9845d752b64dafe10dd2301ea52d4f97192",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "clockhands.js",
+      "status": 200,
+      "bytes": 29943,
+      "sha256": "0b4ced50b79d3ebb5d59996dffd4155d9f0c306dd2d5c13f435d102230804d09",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "clockhands-content.js",
+      "status": 200,
+      "bytes": 3262,
+      "sha256": "217ee9df025c01a91c5c702dc9ccb8eaab86b5c8ccdfe256323a756732dda11e",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "catalog.js",
+      "status": 200,
+      "bytes": 52383,
+      "sha256": "9cff62a752173dc155c08b84e4517df5cbcdb97eb0e616cba233b5fe425b59ef",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.js",
+      "status": 200,
+      "bytes": 29425,
+      "sha256": "a8ca9076c62a53a2e68ffa53aa5a5d572ae19f0e1990c3d10eb4eefde7f50ce7",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "8d6198ef27bc2af2e08c8628c061f9044d4aba8e5858f16d914d7970d240f22d",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "bytes": 6015,
+      "sha256": "5c5076fa2ddd556c93f1c74e81b3e2acb7f56a976e24abb6f798c062bc6d7859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "app.webmanifest",
+      "status": 200,
+      "bytes": 439,
+      "sha256": "02d88da0a47c60ff98e3fb155f857579a418e003b64ad4e1a32ecffa056bf859",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 3939,
+      "sha256": "e43c394bfcc87bcd7f9d41e3355a8b213cb570009dc4611a5f63fe4c4e4abed8",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.html",
+      "status": 200,
+      "bytes": 3316,
+      "sha256": "bbbb59dc8c4cd91daa2e2262cf72a1a5325e31b7b040afce3e894d8f466660b3",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "courses.js",
+      "status": 200,
+      "bytes": 5573,
+      "sha256": "05e979429d05f17f405140d244ab05920e0c7431fb00509aefb9c36e88082738",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "style.css",
+      "status": 200,
+      "bytes": 15083,
+      "sha256": "892af28e3400bb66ad0f3a3e13fe47c8cd8e3dec1c1b736564fef931dca4c7cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-feedback.css",
+      "status": 200,
+      "bytes": 3112,
+      "sha256": "0ffac8b4a6bd5e994d008b59a6b5c850d70e177fa2bd65aa18032f05b531d681",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.html",
+      "status": 200,
+      "bytes": 2781,
+      "sha256": "23c4b0eb95494f125a88b9c05ae64d661330e8a7fc1febc914acdf5ac104552c",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.js",
+      "status": 200,
+      "bytes": 5920,
+      "sha256": "bd1a0b5eb0b5e45963e201d99ca301e9765ad629323a5b84ff73d7be56a450a5",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "records.css",
+      "status": 200,
+      "bytes": 3250,
+      "sha256": "35a0a2b5b72afecf3330f3e359f6e7c63b46eaf869effac71ab4f2516d30764b",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "learning-backup.js",
+      "status": 200,
+      "bytes": 8416,
+      "sha256": "475c29d04a8655e0dd8fb3d573b54590228667b96ce5daa18e02599a4662f4cc",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-180.png",
+      "status": 200,
+      "bytes": 7568,
+      "sha256": "9ff7fbc50607c45634276bbab1cd03118cf4a65d0236f7d667b4c28f1cbc14a0",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-192.png",
+      "status": 200,
+      "bytes": 8189,
+      "sha256": "43fad8b5e1f2b4d96ed44c69c807455a474312c2e42319c47c88bf6087bdec14",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon-512.png",
+      "status": 200,
+      "bytes": 21701,
+      "sha256": "45270adcd62068f01735db32d14ce78abcda6b700d744c73325362a5da50d675",
+      "matchesAcceptedLocalFile": true
+    },
+    {
+      "path": "assets/icon.svg",
+      "status": 200,
+      "bytes": 382,
+      "sha256": "0fdfda0ddafe592e0efd24ef28d54c1853cea4a0aec2e709e336edf43f627c77",
+      "matchesAcceptedLocalFile": true
+    }
+  ],
+  "cacheVersion": "v210",
+  "pwaIdentity": {
+    "id": "./",
+    "start_url": "./",
+    "scope": "./"
+  },
+  "allMatch": true,
+  "browserVerification": {
+    "checks": [
+      "cold opening and lighthouse task expose conditions without numerical answers or methods",
+      "optional first reasoning stays distinct from assisted revision and blank reading is not an answer",
+      "time slider moves both hands, handles noon wrap and selects the genuinely smaller angle",
+      "playback is optional, pause and time editing stop it, and reaching the end stops without looping",
+      "changing stages or reloading stops playback and never resumes it automatically",
+      "catch-up distinguishes directed 305-degree travel from the 55-degree smaller angle, with exact construction times",
+      "equal-time comparison shows both displacements and their difference on one scale",
+      "explicit thinking route contrasts the question types and keeps proof examples on request",
+      "mixed notes give identical starting time but different targets without exposing methods before each reference",
+      "independent transfer retains its first answer, provides optional animation and proves the first opposite event",
+      "fresh-device backup import, drafts, first versions and safe literal text survive reload",
+      "read-only completion and later reference preserve exposure without invented scores",
+      "storage failure preserves all explanations and controls without false saved confirmation",
+      "real iPad touch changes the native time slider and controls stay keyboard accessible",
+      "MacBook and iPad layouts fit initial tasks, positions, directed arc and transfer explanations",
+      "reduced motion provides static stepping, no-script content remains readable, and catalog has one new entry",
+      "offline after caching retains diagrams, playback-free navigation, local notes and backup"
+    ],
+    "errors": [],
+    "badHTTP": [],
+    "externalRequests": [],
+    "scope": "Chrome on Mac; MacBook and iPad viewport/touch emulation, not physical iPad Safari",
+    "ok": true,
+    "verifiedAt": "2026-12-03T02:10:44.327Z"
+  }
+}
