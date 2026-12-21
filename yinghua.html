@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10463f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="icon" href="assets/icon.svg">
+  <title>英华大屏限时数学挑战 · 好奇心小站</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="yinghua.css">
+  <script src="learning-feedback.js" defer></script>
+  <script src="yinghua-content.js" defer></script>
+  <script src="yinghua.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <a href="./" class="back"><img src="assets/icon.svg" width="31" height="31" alt="">好奇心小站</a>
+    <span>数学挑战 <b> / </b> 六升七</span>
+    <button id="expand" type="button" hidden>全屏显示</button>
+  </header>
+  <main id="stage"><noscript>请启用 JavaScript 进行计时挑战。</noscript></main>
+  <footer class="info"><span id="learning-save-status" role="status">纸面答案由自己保留</span><span id="offline-status"></span></footer>
+  <dialog id="reset-box">
+    <h2>重新开始一场？</h2>
+    <p>本次进度保留在学习记录里。开启新场后，这一场不能再续做。</p>
+    <form method="dialog"><button value="cancel" autofocus>返回</button><button value="reset" class="go">重新选模式</button></form>
+  </dialog>
+</body>
+</html>
