@@ -180,3 +180,36 @@ test('23–24 Triangle areas and tight upper/lower bounds for two guarantees',()
   const variant=bound(24,x=>x%6,(a,b)=>(b-a)%6===0,range(1,6));
   verify(24,main+' 张',['最少 '+variant+' 个']);
 });
+
+test('A review does not masquerade as work, including an expired closed tab',()=>{
+  const exam = {checkpoint:{timed:run},records:T.rounds.map(()=>({done:false}))};
+  assert.match(T.progress(exam,run.start+7200000),/计时结束.*已核对 0.*独立做对 0/);
+  assert.match(T.progress(exam,run.start+601000),/第 3 题/);
+  assert.match(T.progress({checkpoint:{timed:{...run,split:true}}},run.start+7200000),/休息/);
+});
+test('All 24 diagrams have two different views. Transfer tasks stand alone.',()=>{
+  const guide=require('../yinghua-guides');
+  const prompts=new Set();
+  for(let i=0;i<24;i++){
+    const a=guide.frame(i,0), b=guide.frame(i,1);
+    assert.notEqual(a.svg,b.svg);
+    assert.ok(a.prompt.endsWith('？') && a.note && b.note);
+    prompts.add(a.prompt);
+    const variant=guide.variant(i,Q[i]);
+    assert.doesNotMatch(variant.text,/仍从原来|沿用|同样底面|另一张图|条件相同|仍是三角形/);
+    if(i===22)assert.ok(variant.svg && !/36|54|>12<|>18</.test(variant.svg.replace(/<[^>]*>/g,'')));
+  }
+  assert.equal(prompts.size,24);
+});
+test('Shuffled practice is a full restorable permutation. Old flags and marks still work.',()=>{
+  for(let j=0;j<30;j++){
+    const study=T.studyFor({...run,flags:[8,9]});
+    assert.ok(T.deckValid(study));
+    assert.equal(study.q,8);
+    assert.ok(study.order.every((n,i)=>n!==i));
+    assert.deepEqual(T.studyFor({...run,study}),study);
+    assert.equal(T.deckValid({...study,order:Array(24).fill(2)}),false);
+    assert.equal(T.deckValid({...study,cursor:24}),false);
+    assert.equal(T.deckValid({...study,results:Array(24).fill('invalid')}),false);
+  }
+});

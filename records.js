@@ -24,10 +24,9 @@ function renderRecords() {
     const timed=s.courseId==='yinghua';
     const completed=s.records.filter(r=>r.done).length,total=s.records.length,unit=timed?'组':s.courseId.startsWith('repair')||total===5?'题':'环节';
     const workshop=s.courseId==='focus'&&total===1,readalong=!!LearningFeedback.readalongs[s.courseId]&&total===1;
-    const progress=timed?('计时结束 '+completed+' / 3 组'):readalong?(completed?'这次共读已收好':s.records[0].draft?.quote||s.records[0].draft?.note?'留了共读便笺':s.records[0].draft?.$paragraph?'阅读位置已保留':'有共读记录'):workshop?(completed?'作品已留存 · 可再修改':s.records[0].draft?.text?'有草稿，可续写':'共读记录 · 可继续写'):completed===total?`已完成 ${total} ${unit}`:`进行中 · ${completed} / ${total} ${unit}完成`;
-    const body=timed ? `<section class="learning-report"><p>纸笔作答，只记录计时进度、星号标记和本人核对结果。</p>
-      ${s.records.map(r=>`<h4>${escapeRecord(r.title)}</h4><p>${escapeRecord(r.done?r.self:r.draft?.flags||'本组计时未结束')}</p>`).join('')}</section>` : report.html();
-    return `<details class="saved-session" ${i===0?'open':''}><summary><span class="session-heading"><span class="session-date">${escapeRecord(date(s.startedAt))}${s.backupOriginId?' · 备份恢复':''}</span><strong>${escapeRecord(s.title)}</strong><span class="session-progress">${progress}</span></span><span class="session-toggle" aria-hidden="true">展开 / 收起</span></summary><div class="saved-body"><p class="saved-time">最后保存：${escapeRecord(date(s.updatedAt))}${s.completedAt?` · ${workshop||readalong?'收好':'完成'}：${escapeRecord(date(s.completedAt))}`:''}</p>${body}${course?`<a class="secondary continue-lesson" href="${course[2]}">${readalong?'回到共读课':workshop?'回到读写工坊':completed===total?'回到课程':'继续这门课的最近一次练习'} →</a>`:''}</div></details>`;
+    const progress=timed?YinghuaTime.progress(s):readalong?(completed?'这次共读已收好':s.records[0].draft?.quote||s.records[0].draft?.note?'留了共读便笺':s.records[0].draft?.$paragraph?'阅读位置已保留':'有共读记录'):workshop?(completed?'作品已留存 · 可再修改':s.records[0].draft?.text?'有草稿，可续写':'共读记录 · 可继续写'):completed===total?`已完成 ${total} ${unit}`:`进行中 · ${completed} / ${total} ${unit}完成`;
+    const body=timed ? challengeLog(s) : report.html();
+    return `<details class="saved-session" ${i===0?'open':''}><summary><span class="session-heading"><span class="session-date">${escapeRecord(date(s.startedAt))}${s.backupOriginId?' · 备份恢复':''}</span><strong>${escapeRecord(s.title)}</strong><span class="session-progress">${progress}</span></span><span class="session-toggle" aria-hidden="true">展开 / 收起</span></summary><div class="saved-body"><p class="saved-time">最后保存：${escapeRecord(date(s.updatedAt))}${s.completedAt?` · ${timed?'计时结算':workshop||readalong?'收好':'完成'}：${escapeRecord(date(s.completedAt))}`:''}</p>${body}${course?`<a class="secondary continue-lesson" href="${course[2]}">${readalong?'回到共读课':workshop?'回到读写工坊':timed?'打开最近一场挑战':completed===total?'回到课程':'继续这门课的最近一次练习'} →</a>`:''}</div></details>`;
   }).join('');
 }
 filter.onchange=renderRecords;
@@ -67,3 +66,24 @@ backupInput.onchange=async()=>{
   } catch(error) {backupMessage(error.message,true);}
   finally {importing=false;backupInput.value='';refreshRecords();}
 };
+
+function challengeLog(s) {
+  const run=s.checkpoint?.timed, T=YinghuaTime;
+  if(!T.valid(run))return '<p>还没有开始本场计时。</p>';
+  const phase=T.position(run,Date.now());
+  const results=['未核对','独立做对','需要订正','未完成'];
+  const lines=s.records.map((r,k)=>{
+    const count=Math.max(0,Math.min(T.group,phase.index-T.group*k));
+    const flagged=run.flags.filter(n=>Math.floor(n/T.group)===k).map(n=>n+1);
+    const words=count===T.group?run.marks.slice(k*8,k*8+8).map((v,j)=>{
+      const n=k*8+j+1;
+      return String(n).padStart(2,'0')+' '+results[v]+(flagged.includes(n)?' ★':'');
+    }).join('　'):(count?'已计时 '+count+' 题':'本组计时未结束')+
+      (flagged.length?' · 本组回看标记 '+flagged.map(n=>String(n).padStart(2,'0')).join('、'):'');
+    return `<h4>${escapeRecord(r.title)}</h4><p>${words}</p>`;
+  }).join('');
+  const deck=run.study;
+  const extra=phase.phase==='review'&&T.deckValid(deck)?
+    `<h4>独立迁移 · ${T.tally(deck.results)}</h4><p>${deck.results.map((v,i)=>v?'挑战 '+(i+1)+' '+results[v]:'').filter(Boolean).join('　')||'还没有留下自评。'}</p>`:'';
+  return `<section class="learning-report"><p>纸笔作答。计时结束只说明时间已到，核对结果由本人标记。</p>${lines}${extra}</section>`;
+}

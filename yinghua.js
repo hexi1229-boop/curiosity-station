@@ -1,36 +1,21 @@
 (function (root) {
   'use strict';
-  const total = 24, group = 8, duration = 300000;
-  const title = '英华大屏限时数学挑战';
-  const rounds = ['第 01–08 题','第 09–16 题','第 17–24 题'];
-  const num = n => String(n).padStart(2, '0');
-
-  // Keep the original deadline when a browser throttles timers or restores a tab.
-  function position(run, now) {
-    const length = run.split ? group : total;
-    const elapsed = Math.max(0, now - run.start);
-    const passed = Math.min(length, Math.floor(elapsed / duration));
-    const index = run.offset + passed;
-    if (index === total) return {phase:'review', index};
-    if (passed === length) return {phase:'break', index};
-    return {phase:'running', index, seconds: Math.ceil(((passed + 1) * duration - elapsed) / 1000)};
-  }
-  function valid(run) {
-    return run && typeof run.split === 'boolean' && Number.isSafeInteger(run.start) && run.start > 0 &&
-      (run.offset === 0 || (run.split && [8,16].includes(run.offset))) &&
-      Array.isArray(run.flags) && run.flags.every(i => Number.isInteger(i) && i >= 0 && i < total) &&
-      Array.isArray(run.marks) && run.marks.length === total && run.marks.every(n => [0,1,2,3].includes(n));
-  }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {position, valid, rounds, title, duration};
+    module.exports = require('./yinghua-time');
     return;
   }
-
+  const T=root.YinghuaTime, G=root.YinghuaGuides;
+  if(!T||!G||!root.LearningFeedback||!document.getElementById('sound')){
+    document.getElementById('stage').textContent='挑战资源没有加载完整，请联网刷新。本机已有进度会保留。';
+    return;
+  }
+  const {total, group, title, rounds, position, valid} = T;
+  const num = n => String(n).padStart(2, '0');
   const Q = root.YinghuaQuestions, F = root.LearningFeedback;
   const $ = s => document.querySelector(s);
   const stage = $('#stage');
   let log = F.create(title, rounds), run = log.checkpoint.timed;
-  let timer, shown, wake, selected = 0;
+  let timer, shown, wake, study;
   const labels = ['未核对','独立做对','需要订正','未完成'];
   const ids = fn => Array.from({length:total}, (_, i) => fn(i)).join('');
   const svg = (view, label, shapes) => `<svg class="diagram" viewBox="0 0 ${view}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
@@ -72,24 +57,12 @@
       txt(156,147,'36')+txt(233,224,'18'))
   };
 
-  // Overlays are added only to the review copy of a figure.
-  const annotations = {
-    court: txt(177,126,'27 m × 15 m') + txt(177,156,'未刷区域'),
-    sail: txt(95,107,'30') + txt(280,64,'16') + txt(252,215,'42'),
-    grid: [[1,1,1,1,1],[1,2,3,1,2],[1,3,6,7,9],[1,4,10,17,26]]
-      .map((row,r)=>row.map((n,j)=>txt(49+68*j,225-68*r,n)).join('')).join(''),
-    leaf: '<path d="M289 34L73 250" stroke="#8d3c14" stroke-width="2.5" stroke-dasharray="6 5"/>',
-    tank: txt(94,81,'+15 升/分') + txt(310,58,'−6 升/分'),
-    angle: txt(204,136,'64°') + txt(179,237,'122°'),
-    canvas: txt(140,225,'12') + txt(248,171,'54')
-  };
-  function question(q, solved=false) {
+  function question(q) {
     const table = q.data ? '<table>' + q.data.map((row,i) => {
       const cell = i ? 'td' : 'th';
       return '<tr>' + row.split('|').map(s=>`<${cell}>${s}</${cell}>`).join('') + '</tr>';
     }).join('') + '</table>' : '';
-    let drawing = figures[q.figure] || '';
-    if (drawing && solved) drawing = drawing.replace('</svg>', '<g class="annotation">'+annotations[q.figure]+'</g></svg>');
+    const drawing = figures[q.figure] || '';
     return `<div class="problem ${q.figure?'visual':''}"><div class="words"><p>${q.text}</p>${table}<p class="ask">${q.ask}</p></div>${drawing}</div>`;
   }
 
@@ -109,6 +82,7 @@
   const restart = '<button data-action="restart" class="quiet">重新开一场</button>';
   function landing() {
     shown = 'home';
+    soundLabel();
     stage.innerHTML = `<section class="hero">
       <div><span class="kicker">好奇心小站　/　原创模拟</span>
       <h1>英华大屏<br>限时数学挑战</h1>
@@ -117,9 +91,11 @@
         <label><input type="radio" name="pace" value="full" checked><span>连续 24 题<small>120 分钟 · 全程不间断</small></span></label>
         <label><input type="radio" name="pace" value="split"><span>分 3 轮完成<small>每轮 8 题 · 40 分钟，轮间可休息</small></span></label>
       </fieldset><button class="go" data-action="start">开始挑战　→</button></section>
-      <div class="rules"><b>开场前</b><span>无需输入答案，遇到难题可标记。刷新或切到后台仍计时，请让屏幕保持常亮。<br>全部 24 题结束后统一查看解析和变式。家庭自编练习，未经校方命题或认证。</span></div>`;
+      <div class="rules"><b>开场前</b><span>无需输入答案，遇到难题可标记。刷新或切到后台仍计时，请让屏幕保持常亮。<br>剩 30 秒、5 秒和到时有提示音，可在右上方关闭。全场结束后开放图解和乱序练习。家庭自编练习，未经校方命题或认证。</span></div>`;
   }
   function start(split, offset=0) {
+    primeAudio();
+    study = null;
     run = {split, offset, start:Date.now(), flags:offset?run.flags:[], marks:Array(total).fill(0)};
     log.point({timed:run});
     sync();
@@ -129,6 +105,7 @@
   }
   function live(i) {
     shown = i;
+    soundLabel();
     stage.innerHTML = `<section class="board"><div class="head">
       <div class="index"><span>第</span> <strong>${num(i+1)}</strong> / 24 题</div>
       <div class="badge">${run.split?'分轮':'连续'}　·　第 ${1+Math.floor(i/group)} 组</div>
@@ -161,15 +138,20 @@
   }
   function sync() {
     clearTimeout(timer);
-    if (!valid(run)) return landing();
+    if (!valid(run)||Number.isSafeInteger(run.stopped)) return landing();
     const now = Date.now(), p = position(run,now);
+    try { cue(p,now); } catch { enabled=false; soundLabel(); }
+    if (p.phase==='review' && shown!=='review') {
+      study=T.studyFor(run);
+      run.study=study;
+    }
     // Checkpoint contains the deadline. Catch up even across multiple missed rounds.
     for (let k=log.index; k<Math.floor(p.index/group); k++) log.finish(k,summary(k));
     if (p.phase !== 'running') {
       releaseWake();
       if (p.phase==='break') {
         if (shown!=='break') intermission(p.index);
-      } else if (shown!=='review') review(run.flags[0] ?? 0);
+      } else if (shown!=='review') review();
       return;
     }
     if (shown !== p.index) live(p.index);
@@ -179,29 +161,159 @@
     timer = setTimeout(sync, 1000 - Math.max(0, now-run.start) % 1000);
   }
 
-  function review(i) {
-    if (position(run,Date.now()).phase !== 'review') return;
-    shown = 'review';
-    selected = i;
-    const q = Q[i];
-    const lesson = F.courses.find(c=>c[0]===q.link);
-    stage.innerHTML = `<section class="review-top"><div><h1>对照纸面，逐题复盘</h1><p>24 题计时结束 · 星号是场上标记 · 颜色记录你的自评</p></div>${restart}</section>
-      <nav class="jump" aria-label="选择题号">${ids(j=>`<button class="m${run.marks[j]}" data-jump="${j}" aria-label="第 ${j+1} 题，${labels[run.marks[j]]}${run.flags.includes(j)?'，已标记':''}" aria-current="${i===j}">${num(j+1)}${run.flags.includes(j)?'<sup>★</sup>':''}</button>`)}</nav>
-      <article class="paper">
-        <div class="topic"><span>第 ${num(i+1)} 题</span><h2>${q.topic}</h2></div>
-        ${question(q,true)}
-        <div class="answer"><b>答案</b><strong>${q.answer}</strong></div>
-        <ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
-        <div class="score"><b>纸面自评</b>${labels.slice(1).map((s,j)=>`<button class="m${j+1}" data-mark="${j+1}" aria-pressed="${run.marks[i]===j+1}">${s}</button>`).join('')}</div>
-        <section class="transfer"><h3>换个情境</h3><p>${q.variant}</p>
-        <details><summary>展开变式解析</summary><p>${q.solution}</p></details></section>
-        ${lesson?`<a class="related" href="${F.esc(lesson[2])}">回到相关课 · ${F.esc(lesson[1])} ↗</a>`:''}
-      </article>
-      <div class="turn"><button data-jump="${i-1}" ${i===0?'disabled':''}>← 上一题</button><a href="records.html">学习记录</a>
-      <button class="go" data-jump="${(i+1)%total}">${i===total-1?'回到第 1 题':'下一题'}　→</button></div>`;
-    window.scrollTo(0,0);
+  // A cue never drives the clock. After suspension do not replay missed reminders.
+  const sound=$('#sound'), soundKey='curiosity-station:yinghua:sound';
+  let audio, enabled=true, lastTick;
+  try { enabled=localStorage.getItem(soundKey)!=='off'; } catch {}
+  function soundLabel() {
+    sound.setAttribute('aria-pressed',String(enabled));
+    sound.textContent=!enabled?'提示音关':audio?.state==='running'?'提示音开':
+      typeof shown==='number'?'点按启用提示音':'提示音开';
+    sound.hidden=shown==='review';
+  }
+  async function primeAudio(){
+    if(!enabled)return;
+    try {
+      audio ??= new (window.AudioContext||window.webkitAudioContext)();
+      audio.onstatechange=soundLabel;
+      if(audio.state!=='running') await audio.resume();
+    } catch { enabled=false; }
+    soundLabel();
+  }
+  soundLabel();
+  sound.onclick=()=>{
+    enabled=!(enabled && (shown==='home'||shown==='break'||audio?.state==='running'));
+    try { localStorage.setItem(soundKey,enabled?'on':'off'); } catch {}
+    soundLabel();
+    if(enabled)primeAudio();
+  };
+  function cue(p,now){
+    const old=lastTick;
+    lastTick={...p,now,start:run.start};
+    if(!enabled||document.hidden||audio?.state!=='running'||!old||old.start!==run.start||
+      old.phase!=='running'||now-old.now>2000||now<=old.now)return;
+    const notes=p.index===old.index+1?[659,880]:old.index===p.index&&p.seconds<old.seconds?
+      p.seconds===30?[523]:p.seconds===5?[784,784]:[]:[];
+    notes.forEach((hz,j)=>{
+      const o=audio.createOscillator(), g=audio.createGain(), at=audio.currentTime+j*.19;
+      o.frequency.value=hz;
+      g.gain.setValueAtTime(.0001,at);
+      g.gain.exponentialRampToValueAtTime(.085,at+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,at+.17);
+      o.connect(g).connect(audio.destination);
+      o.start(at);o.stop(at+.18);
+    });
   }
 
+  function scoring(value){
+    return `<div class="score"><b>纸面自评</b>${labels.slice(1).map((s,j)=>
+      `<button class="m${j+1}" data-mark="${j+1}" aria-pressed="${value===j+1}">${s}</button>`).join('')}</div>`;
+  }
+  function model(i){
+    const f=G.frame(i,study.step);
+    return `<div class="view">${f.svg}</div><div class="explain">
+      <div class="step">图解　${study.step?'2 / 2':'1 / 2'}</div>
+      <h3>${f.prompt}</h3><p>${f.note}</p>
+      <button data-action="flip">${study.step?'← 回看第一步':'看下一步　→'}</button>
+    </div>`;
+  }
+  function walkthrough(i){
+    const q=Q[i],lesson=F.courses.find(c=>c[0]===q.link);
+    return `<article class="paper">
+      <div class="topic"><span>第 ${num(i+1)} 题</span><h2>${q.topic}</h2></div>
+      ${question(q)}
+      <section class="discovery" aria-label="破题与图解" aria-live="polite">${model(i)}</section>
+      <details class="worked" ${study.worked?'open':''}><summary>规范解法与答案</summary>
+        <ol>${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+        <div class="answer"><b>答案</b><strong>${q.answer}</strong></div>
+        ${lesson?`<a class="related" href="${F.esc(lesson[2])}">回到相关课 · ${F.esc(lesson[1])} ↗</a>`:''}
+      </details>${scoring(run.marks[i])}
+    </article>`;
+  }
+  function transfer(i){
+    const source=study.order[i],q=Q[source],v=G.variant(source,q);
+    return `<article class="paper solo"><div class="topic"><span>挑战 ${num(i+1)}</span>
+        <h2>换个情境，自己试试</h2></div>
+      <div class="task ${v.svg?'has-figure':''}"><p>${v.text}</p>${source===22?
+        `<div class="movable">${v.svg}<label>移动 E 点<input id="move-point" type="range" min="20" max="85" value="50" aria-label="沿 AD 移动 E 点"></label></div>`:v.svg}</div>
+      <div class="check-work">${study.reveal?
+        `<div class="reason"><h3>核对思路</h3><p>${q.solution}</p></div>
+          ${scoring(study.results[i])}<button class="quiet" data-action="check">收起解析</button>`:
+        '<span>先在纸上写下依据和答案。</span><button class="go" data-action="check">我写好了，核对思路</button>'}
+      </div>
+    </article>`;
+  }
+  const inTransfer=()=>study.mode==='transfer';
+  function current(){return inTransfer()?study.cursor:study.q;}
+  function review(){
+    if (position(run,Date.now()).phase!=='review') return;
+    shown='review';
+    soundLabel();
+    const i=current(),solo=inTransfer(),marks=solo?study.results:run.marks;
+    const star=j=>!solo&&run.flags.includes(j);
+    stage.innerHTML=`<section class="review-top"><div><h1>${solo?'独立迁移':'对照纸面，逐题复盘'}</h1>
+      <p>${solo?'24 道变式已打乱 · 编号与原题无关 · 不限时':'24 题计时结束 · ★ 场上标记'}　<span class="tally">${T.tally(marks)}</span></p></div>${restart}</section>
+      <div class="modes"><button data-action="review" aria-pressed="${!solo}">原题图解</button>
+      <button data-action="transfer" aria-pressed="${solo}">独立迁移</button>
+      <span>${solo?'自评单独保存，空白题可以稍后再做。':'先看图找关系，再对照规范解法。'}</span></div>
+      <nav class="jump" aria-label="选择题号">${ids(j=>`<button class="m${marks[j]}" data-jump="${j}" aria-label="第 ${j+1} 题，${labels[marks[j]]}${star(j)?'，已标记':''}" aria-current="${i===j}">${num(j+1)}${star(j)?'<sup>★</sup>':''}</button>`)}</nav>
+      ${solo?transfer(i):walkthrough(i)}
+      <div class="turn"><button data-jump="${i-1}" ${i===0?'disabled':''}>← 上一题</button><a href="records.html">学习记录</a>
+      ${i===total-1&&!solo?'<button class="go" data-action="transfer">进入独立迁移　→</button>':
+        `<button class="go" data-jump="${(i+1)%total}">${i===total-1?'回到第 1 题':'下一题'}　→</button>`}</div>`;
+    const details=$('details.worked');
+    if(details)details.addEventListener('toggle',()=>{
+      if(!details.isConnected||details.open===study.worked)return;
+      study.worked=details.open;log.save();
+    });
+    window.scrollTo(0,0);
+  }
+  function reviewAction(action,jump,mark){
+    const solo=inTransfer(),i=current();
+    if(action==='review'||action==='transfer'){
+      if(study.mode===action)return;
+      study.mode=action;
+    } else if(jump!==undefined&&Q[+jump]){
+      if(i===+jump)return;
+      if(solo){study.cursor=+jump;study.reveal=false;}
+      else{study.q=+jump;study.step=0;study.worked=false;}
+    } else if(action==='flip'&&!solo){
+      study.step=1-study.step;
+      log.save();
+      $('.discovery').innerHTML=model(i);
+      $('[data-action=flip]').focus({preventScroll:true});
+      return;
+    } else if(action==='check'&&solo){
+      study.reveal=!study.reveal;
+      log.save();
+      const value=$('#move-point')?.value;
+      $('.solo').outerHTML=transfer(i);
+      if(value){
+        $('#move-point').value=value;
+        $('.movable .model').outerHTML=G.moving(Number(value)/100);
+      }
+      return;
+    } else if(mark && (!solo||study.reveal)){
+      const marks=solo?study.results:run.marks;
+      const v=marks[i]===+mark?0:+mark;
+      marks[i]=v;
+      if(!solo)log.records[Math.floor(i/group)].self=summary(Math.floor(i/group));
+      log.save();
+      document.querySelectorAll('[data-mark]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.mark===v)));
+      const nav=$('.jump [data-jump="'+i+'"]');
+      nav.className='m'+v;
+      nav.setAttribute('aria-label','第 '+(i+1)+' 题，'+labels[v]+(!solo&&run.flags.includes(i)?'，已标记':''));
+      $('.tally').textContent=T.tally(marks);
+      return;
+    } else return;
+    log.save();
+    review();
+  }
+
+
+  stage.addEventListener('input',e=>{
+    if(e.target.id==='move-point')$('.movable .model').outerHTML=G.moving(e.target.valueAsNumber/100);
+  });
   stage.addEventListener('click', e=>{
     const button = e.target.closest('button');
     if (!button) return;
@@ -220,26 +332,22 @@
       run.flags = run.flags.includes(shown) ? run.flags.filter(n=>n!==shown) : run.flags.concat(shown);
       log.draft(Math.floor(shown/group),{flags:'本组回看标记 '+(run.flags.filter(n=>Math.floor(n/group)===Math.floor(shown/group)).map(n=>num(n+1)).join('、')||'无')});
       updateFlag();
-    } else if (shown==='review' && jump!==undefined && Q[+jump]) {
-      review(+jump);
-    } else if (shown==='review' && mark) {
-      const v = run.marks[selected]===+mark ? 0 : +mark;
-      run.marks[selected] = v;
-      const round = Math.floor(selected/group);
-      log.records[round].self = summary(round);
-      log.save();
-      document.querySelectorAll('[data-mark]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.mark===v)));
-      const nav = $('[data-jump="'+selected+'"]');
-      nav.className = 'm'+v;
-      nav.setAttribute('aria-label','第 '+(selected+1)+' 题，'+labels[v]+(run.flags.includes(selected)?'，已标记':''));
+    } else if (shown==='review' && position(run,Date.now()).phase==='review') {
+      reviewAction(action,jump,mark);
     }
   });
   $('#reset-box').addEventListener('close',e=>{
     if (e.target.returnValue!=='reset') return;
     clearTimeout(timer);
     releaseWake();
+    // An abandoned attempt must not keep accumulating elapsed time in history.
+    if(valid(run)&&position(run,Date.now()).phase!=='review'){
+      run.stopped=Date.now();
+      log.save();
+    }
     // Persist a ready state, leaving previous attempts in the original session.
     log = F.create(title,rounds,true);
+    study = null;
     run = null;
     log.point({timed:null});
     landing();

@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const items=[
-    {id:'yinghua',name:'英华大屏限时数学挑战',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['六升七','奥数专项','限时','模拟','英华','数学思维','小升初'],description:'原创综合题，纸笔作答，每题 5 分钟自动换题。可连做或分三轮，第 24 题结束后统一看解析和变式。',icon:'24',time:'120 分钟',tasks:3,format:'timed',fresh:true},
+    {id:'yinghua',name:'英华大屏限时数学挑战',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['六升七','奥数专项','限时','模拟','英华','数学思维','小升初'],description:'原创综合题，纸笔作答，每题 5 分钟自动换题。可连做或分三轮，计时结束后看分步图解，或独立挑战乱序变式。',icon:'24',time:'120 分钟',tasks:3,format:'timed',fresh:true},
     {id:'lever',name:'工具台上的两种选择',subject:'物理',group:'school',stages:['六年级','初中衔接','八年级'],tags:['简单机械','杠杆','支点','力臂','平衡','原理'],description:'转动立体装置、改变施力位置和方向，在侧视图中找力臂；讲清平衡的条件，再独立处理维修工具与不完整图纸。',icon:'力·臂',time:'18–22分钟 · 可分两次',tasks:4,fresh:true},
     {id:'pulley',name:'吊箱工地的两份方案',subject:'物理',group:'school',stages:['六年级','初中衔接','八年级'],tags:['简单机械','滑轮','力的平衡','绳长','功','原理'],description:'沿绳观察箱子、轮轴与手的联动，拆开轮轴看连接；从力与绳长推导关系，再核对新工地的重量、距离与说法。',icon:'绳·轮',time:'18–25分钟 · 可分两次',tasks:4,fresh:true},
     {id:'producttail',name:'乘积末尾的线索',subject:'数学',group:'school',stages:['六年级','初中衔接'],tags:['数学思维','奥数专项','整数性质','质因数分解','阶乘','末尾零','整除','存在性'],description:'读清连乘记法，拆开因数观察末尾变化；从短例子推导长乘积，再独立处理商与待核实的记录。',icon:'积·迹',time:'20–25分钟 · 可分次',tasks:4,fresh:true},

@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v216`;
+const CACHE = `${CACHE_PREFIX}v217`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -15,6 +15,7 @@ const CORE_FILES = [
   'app.js',
   'catalog.js',
   'courses.js',
+  'yinghua-time.js',
   'learning-feedback.js',
   'learning-backup.js',
   'records.js',

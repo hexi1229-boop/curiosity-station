@@ -39,7 +39,7 @@ async function checkPage(p,i) {
     text:document.querySelector('.problem')?.innerText,
     right:document.documentElement.scrollWidth-window.innerWidth,
     bottom:document.querySelector('.actions')?.getBoundingClientRect().bottom-window.innerHeight,
-    reveal:!!document.querySelector('.topic, .answer, .transfer, .jump, details, [data-jump], .annotation'),
+    reveal:!!document.querySelector('.topic, .answer, .discovery, .solo, .jump, details, [data-jump], .annotation'),
     article:document.body.innerText
   }));
   assert.equal(+state.idx,i+1);
@@ -77,22 +77,62 @@ async function runScreen(width,height) {
   await p.waitForSelector('.jump');
   assert.equal(await p.locator('[data-jump="4"][aria-current=true]').count(),1);
   assert.equal(await p.locator('.jump button').count(),24);
+  const fastClick=s=>p.locator(s).evaluate(el=>el.click());
   for(let i=0;i<24;i++){
-    await p.click('.jump [data-jump="'+i+'"]');
-    assert.equal(await p.textContent('.answer strong'),Q[i].answer);
+    await fastClick('.jump [data-jump="'+i+'"]');
+    assert.equal(await p.locator('.discovery .model').count(),1);
+    assert.equal(await p.locator('.answer').isVisible(),false);
+    assert.equal(await p.locator('.solo,.reason').count(),0);
+    for(let frame=0;frame<2;frame++){
+      if(frame)await fastClick('[data-action=flip]');
+      const outside=await p.locator('.model').evaluate(el=>[...el.querySelectorAll('text')].filter(x=>{
+        const r=x.getBBox();return r.x < -1 || r.y < -2 || r.x+r.width>481 || r.y+r.height>252;
+      }).map(x=>x.textContent));
+      assert.deepEqual(outside,[],[i+1,frame,outside].join('/'));
+      if(width===1024 && height===768)await p.locator('.model').screenshot({path:out+'/guide-'+(i+1)+'-'+frame+'.png'});
+    }
+    await fastClick('.worked summary');
+    if(i===0&&width===1366)await p.screenshot({path:out+'/guide-review.png',fullPage:true});
+    assert.equal(await p.innerText('.answer strong'),Q[i].answer);
     assert.deepEqual(await p.locator('.paper li').allTextContents(),Q[i].steps);
-    assert.equal(await p.locator('.transfer details p').isVisible(),false);
-    await p.click('.transfer summary');
-    assert.equal(await p.innerText('.transfer details p'),Q[i].solution);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    assert.equal(await p.locator('.annotation').count(),Q[i].figure?1:0);
-    if(Q[i].figure==='leaf') assert.equal(await p.locator('.annotation path').evaluate(el=>getComputedStyle(el).stroke!=='none'),true);
-    if(Q[i].figure && width===1024 && height===768) await p.locator('.paper .diagram').screenshot({path:out+'/sol-'+(i+1)+'.png'});
-    if(i===11) await p.screenshot({path:out+'/'+size+'-review.png',fullPage:true});
+    if(i===11)await p.screenshot({path:out+'/'+size+'-review.png',fullPage:true});
   }
   await p.click('[data-mark="2"]');
   await p.reload();
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'24');
   assert.ok(await p.locator('.jump button[data-jump="23"].m2').count());
+  assert.ok(await p.isVisible('.answer'));
+  await p.click('.modes [data-action=transfer]');
+  const order=await p.evaluate(()=>LearningFeedback.history()[0].checkpoint.timed.study.order);
+  assert.equal(new Set(order).size,24);
+  for(let i=0;i<24;i++){
+    await fastClick('.jump [data-jump="'+i+'"]');
+    assert.equal(await p.locator('.reason, .answer, .worked, .discovery, .paper .related, [data-mark]').count(),0);
+    const text=await p.innerText('#stage');
+    assert.ok(!Q.some(q=>text.includes(q.topic)||text.includes(q.solution)||text.includes(q.ask)));
+    if(order[i]===22){
+      assert.equal(await p.locator('.task .model').count(),1);
+      assert.doesNotMatch(await p.locator('.task .model').textContent(),/\d/);
+      const original=await p.locator('.movable .model').innerHTML();
+      await p.locator('#move-point').fill('68');
+      assert.notEqual(await p.locator('.movable .model').innerHTML(),original);
+      assert.doesNotMatch(await p.locator('.movable .model').textContent(),/\d/);
+      if(width===1024)await p.screenshot({path:out+'/'+size+'-independent.png',fullPage:true});
+    }
+    await fastClick('[data-action=check]');
+    assert.equal(await p.innerText('.reason p'),Q[order[i]].solution);
+    if(i===2)await fastClick('[data-mark="1"]');
+    await fastClick('[data-action=check]');
+    assert.equal(await p.locator('.reason').count(),0);
+  }
+  await p.reload();
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'24');
+  assert.equal(await p.locator('.jump .m1').count(),1);
+  assert.deepEqual(await p.evaluate(()=>LearningFeedback.history()[0].checkpoint.timed.study.order),order);
+  await p.click('[data-action=review]');
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'24');
+
   await p.goto(base+'records.html');
   assert.match(await p.innerText('.saved-session'),/24 需要订正/);
   assert.match(await p.innerText('.saved-session'),/05 未核对 ★/);
@@ -109,8 +149,15 @@ async function runScreen(width,height) {
   await p.click('[data-action=start]');
   assert.equal(await p.locator('.answer').count(),0);
   assert.equal(await p.evaluate(()=>LearningFeedback.history().length),2);
+  await p.clock.fastForward(720000);
+  await p.click('[data-action=restart]');
+  await p.click('[value=reset]');
+  await p.waitForSelector('[data-action=start]');
+  await p.clock.fastForward(24*step);
+  await p.goto(base+'records.html');
+  assert.match(await p.locator('.session-progress').nth(1).innerText(),/已中止.*第 3 题/);
   await p.context().close();
-  report.push(size+' all 24 × 299999+1 ms, no leaks, fit, full review, flags, backup round trip, restart');
+  report.push(size+' all 24 × 299999+1 ms, no leaks, fit, 48 frames, independent variants, flags, backup round trip, restart');
 }
 async function split() {
   const p=await pageFor({width:1024,height:768});
@@ -157,11 +204,80 @@ async function storageFailure() {
   assert.equal(await p.getAttribute('#learning-save-status','data-state'),'failed');
   await p.tap('[data-action=flag]');
   await p.clock.fastForward(24*step);
+  assert.equal(await p.isVisible('.answer'),false);
+  await p.click('.worked summary');
   assert.equal(await p.innerText('.answer strong'),Q[0].answer);
   assert.equal(await p.getAttribute('#learning-save-status','data-state'),'failed');
   await p.context().close();
   report.push('blocked storage announced correctly, timer and review still usable');
 }
+async function cuesAndRecovery(){
+  const p=await pageFor({width:1440,height:900});
+  await p.addInitScript(()=>{
+    window.pitches=[];
+    const orig=OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start=function(...args){
+      pitches.push(this.frequency.value);
+      return orig.apply(this,args);
+    };
+  });
+  await p.clock.install({time:new Date('2026-12-22T06:00:00Z')});
+  await p.clock.pauseAt(new Date('2026-12-22T06:00:02Z'));
+  await p.goto(url);
+  await p.click('[data-action=start]');
+  await p.waitForFunction(()=>document.querySelector('#sound').textContent==='提示音开');
+  await p.clock.fastForward(269000);
+  await p.clock.fastForward(1000);
+  assert.deepEqual(await p.evaluate(()=>window.pitches),[523]);
+  await p.clock.fastForward(24000);
+  await p.clock.fastForward(1000);
+  await p.clock.fastForward(4000);
+  await p.clock.fastForward(1000);
+  assert.deepEqual(await p.evaluate(()=>window.pitches),[523,784,784,659,880]);
+  await p.click('#sound');
+  await p.clock.fastForward(269000);
+  await p.clock.fastForward(1000);
+  await p.clock.fastForward(29000);
+  await p.clock.fastForward(1000);
+  assert.equal((await p.evaluate(()=>window.pitches)).length,5);
+  await p.click('[data-action=flag]');
+  await p.reload();
+  await checkPage(p,2);
+  assert.equal(await p.getAttribute('#sound','aria-pressed'),'false');
+  await p.goto(base+'records.html');
+  await p.clock.fastForward(22*step);
+  await p.reload();
+  assert.match(await p.innerText('.session-progress'),/计时结束.*已核对 0.*独立做对 0/);
+  await p.goto(base+'courses.html?q='+encodeURIComponent('英华'));
+  assert.match(await p.innerText('#course-results'),/计时结束.*已核对 0.*独立做对 0/);
+  await p.click('#course-results a');
+  assert.equal(await p.textContent('.jump [aria-current=true]'),'03★');
+  await p.click('.jump [data-jump="18"]');
+  await p.click('[data-action=flip]');
+  await p.click('.worked summary');
+  await p.click('[data-mark="2"]');
+  await p.reload();
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'19');
+  assert.ok(await p.isVisible('.answer'));
+  assert.match(await p.innerText('.explain .step'),/2 \/ 2/);
+  await p.click('a.related');
+  await p.goBack();
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'19');
+  await p.click('.modes [data-action=transfer]');
+  await p.click('.jump [data-jump="7"]');
+  await p.click('[data-action=check]');
+  await p.click('[data-mark="1"]');
+  await p.goto(base+'records.html');
+  const text=await p.innerText('.saved-session');
+  assert.match(text,/已核对 1\/24 · 自评独立做对 0/);
+  assert.match(text,/独立迁移 · 已核对 1\/24 · 自评独立做对 1/);
+  await p.goto(url);
+  assert.equal(await p.innerText('.jump [aria-current=true]'),'08');
+  assert.equal(await p.locator('.reason').count(),1);
+  await p.context().close();
+  report.push('Web Audio 30s/5s/deadline, mute persists, time-only counts, #19 guide after return, independent scores');
+}
+
 async function offline() {
   const p=await pageFor({width:1180,height:820},{serviceWorkers:'allow'});
   await p.clock.install();
@@ -179,8 +295,11 @@ async function offline() {
   await checkPage(p,0);
   await p.clock.fastForward(24*step);
   await p.click('.jump [data-jump="23"]');
-  await p.click('.transfer summary');
-  assert.equal(await p.innerText('.transfer details p'),Q[23].solution);
+  await p.click('[data-action=flip]');
+  await p.click('.modes [data-action=transfer]');
+  await p.click('[data-action=check]');
+  const k=await p.evaluate(()=>LearningFeedback.history()[0].checkpoint.timed.study.order[0]);
+  assert.equal(await p.innerText('.reason p'),Q[k].solution);
   await p.context().close();
   report.push('real service worker, warm-cache offline reload, local record, offline home resume and review');
 }
@@ -191,6 +310,7 @@ async function offline() {
     else {
       for(const size of [[1366,768],[768,1024],[1024,768],[1194,834],[1920,1080],[1024,660],[1280,720]]) await runScreen(...size);
       await split();
+      await cuesAndRecovery();
       await storageFailure();
       await offline();
     }
