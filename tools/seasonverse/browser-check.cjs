@@ -87,7 +87,14 @@ async function offlineBook(p,url){
 
 async function untitled(p){
   const prompts=new Set(),prior=(await saved(p))[0].records.map(r=>r.first);
-  await p.click('.later > summary');
+  // The native details element opens before its asynchronous toggle event.
+  // Never expose an editable field without its prompt and input handler.
+  const premature=await p.evaluate(()=>{
+    document.querySelector('.later > summary').click();
+    return !!document.querySelector('#extra-answer').getClientRects().length&&
+      !document.querySelector('#extra-task').textContent.trim();
+  });
+  assert.equal(premature,false,'review answer field must not precede its prompt');
   for(let i=0;i<4;i++){
     await p.waitForSelector('#extra-answer');
     const text=(await p.innerText('#extra-task')).trim();
@@ -112,6 +119,13 @@ async function untitled(p){
   assert.ok(state.checkpoint.extra);
   await p.reload();await p.waitForSelector('#summary');
   assert.deepEqual((await saved(p))[0].checkpoint.extra,state.checkpoint.extra);
+  await p.click('.later > summary');
+  await p.waitForSelector('#extra-result');
+  assert.equal(await p.innerText('#extra-task'),[...prompts].at(-1));
+  await p.click('#extra-next');
+  assert.equal(await p.innerText('#extra-count'),'无题画　1 / 4');
+  assert.equal(await p.inputValue('#extra-answer'),'');
+  assert.equal(await p.isVisible('#extra-result'),false);
   done('four title-free prompts, written and oral review, separate checkpoint preserved on reload');
 }
 

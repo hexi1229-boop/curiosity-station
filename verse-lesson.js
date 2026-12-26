@@ -27,9 +27,14 @@
       if(this.open)log.help(later.index,'对照隔天换景题诗句');
     });
   }
-  if(extra) $('.later').addEventListener('toggle',function(){
-    if(this.open)renderExtra();
-  });
+  if(extra) {
+    const panel=$('#extra');
+    panel.hidden=true;
+    $('.later').addEventListener('toggle',function(){
+      if(this.open)renderExtra();
+      panel.hidden=!this.open;
+    });
+  }
   $('#book').onclick=()=>book.pages.forEach(i=>log.help(i,'打开《'+book.name+'》字帖'));
   function go(i) {
     document.querySelectorAll('.later,.later details').forEach(el=>{el.open=false;});
