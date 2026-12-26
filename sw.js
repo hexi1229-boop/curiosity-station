@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v220`;
+const CACHE = `${CACHE_PREFIX}v221`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -49,7 +49,7 @@ function isCacheable(request) {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return false;
   if (request.mode === 'navigate' || CACHEABLE_DESTINATIONS.has(request.destination)) return true;
-  return /\.(?:css|html?|ico|jpe?g|js|json|m4a|mjs|mp3|mp4|png|svg|webmanifest|webp|woff2?)$/i.test(url.pathname);
+  return /\.(?:css|html?|ico|jpe?g|js|json|m4a|mjs|mp3|mp4|pdf|png|svg|webmanifest|webp|woff2?)$/i.test(url.pathname);
 }
 
 async function fetchAndStore(url, cacheName = CACHE) {
@@ -198,8 +198,8 @@ async function audioResponse(request) {
   return cached || fetch(request);
 }
 
-async function rangeResponse(request) {
-  const full = await fullAudio(request);
+async function rangeResponse(request, isAudio) {
+  const full = isAudio ? await fullAudio(request) : await (await caches.open(CACHE)).match(cacheKey(request));
   if (!full) return fetch(request);
 
   const bytes = await full.arrayBuffer();
@@ -251,9 +251,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   const hasRange = event.request.headers.has('Range');
   const isAudio = /\.(?:m4a|mp3|mp4)$/i.test(url.pathname);
-  const isAudioRange = hasRange && isAudio;
-  if (hasRange && !isAudioRange) return;
-  event.respondWith(isAudioRange ? rangeResponse(event.request) : isAudio ? audioResponse(event.request) : currentOrNetwork(event.request));
+  if (hasRange && !isAudio && !/\.pdf$/i.test(url.pathname)) return;
+  event.respondWith(hasRange ? rangeResponse(event.request, isAudio) : isAudio ? audioResponse(event.request) : currentOrNetwork(event.request));
 });
 
 self.addEventListener('message', event => {
