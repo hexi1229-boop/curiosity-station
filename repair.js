@@ -120,31 +120,78 @@
   const q=round.questions[index],seen=[...new Set(F.history().filter(s=>L.rounds.some(r=>r.id===s.courseId)).flatMap(s=>s.checkpoint.studySeen||[]))],titles=L.lessons.filter(l=>seen.includes(l.id)&&q.sources.includes(l.id)).map(l=>l.title);
   if(!log.records[index].first&&!log.records[index].notes.some(n=>n.startsWith('本题开始前')))log.note(index,titles.length?'本题开始前，本专题页面展示过对应讲解：'+titles.join('；')+'。展示记录不是学会证明。':'本题开始前没有本专题对应讲解的展示记录；不代表从未学过或没有外部帮助。');
  }
- function answerValue(q){if(q.kind==='choice'){const checked=panel.querySelector('input[name="exam-choice"]:checked');return checked?Number(checked.value):null;}return panel.querySelector('#exam-answer').value.trim();}
+ function answerValue(q){
+  if(q.kind==='pair')return [...panel.querySelectorAll('.answer-pair input')].map(field=>field.value.trim().normalize('NFKC'));
+  if(q.kind==='choice'){const checked=panel.querySelector('input[name="exam-choice"]:checked');return checked?Number(checked.value):null;}return panel.querySelector('#exam-answer').value.trim();}
  function renderQuestion(){
   const index=practiceIndex===null?log.index:practiceIndex;if(index>=round.questions.length){renderReport();return;}if(practiceIndex!==null)log.point({practiceIndex,lessonIndex:L.lessons.findIndex(l=>l.id===round.questions[index].sources[0])});if(log.records[index].done){renderReport(index);return;}noteTeaching(index);log.point({examStarted:true,practiceIndex,mode:'exam'});const q=round.questions[index],record=log.records[index],draft=record.draft;
-  const options=q.kind==='choice'?`<div class="exam-options">${q.options.map((text,i)=>`<label><input type="radio" name="exam-choice" value="${i}" ${draft.choice===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${esc(text)}</span></label>`).join('')}</div>`:q.kind==='open'?`<label class="reason-label" for="exam-answer">先留自己的回答；可以使用键盘语音输入。</label><textarea id="exam-answer" maxlength="1000" rows="4">${esc(draft.answer||'')}</textarea>`:`<label class="reason-label" for="exam-answer">${q.kind==='fraction'?'分数用 / 输入，例如3/2。':q.kind==='character'?'填一个汉字；手写准确性需要另看纸笔。':'填数字，单位已在输入框旁。'}</label><div class="answer-input"><input id="exam-answer" type="text" inputmode="${q.kind==='number'?'decimal':'text'}" maxlength="60" autocomplete="off" value="${esc(draft.answer||'')}"><span>${esc(q.unit||'')}</span></div>`;
+  const options=q.kind==='pair'
+   ? `<div class="answer-pair">${q.labels.map((label,i)=>`<label class="answer-input">${esc(label)}<input type="text" inputmode="decimal" maxlength="12" autocomplete="off" required value="${esc(draft.answer?.[i]||'')}">${esc(q.unit)}</label>`).join('')}</div>`
+   : q.kind==='choice'?`<div class="exam-options">${q.options.map((text,i)=>`<label><input type="radio" name="exam-choice" value="${i}" ${draft.choice===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${esc(text)}</span></label>`).join('')}</div>`:q.kind==='open'?`<label class="reason-label" for="exam-answer">先留自己的回答；可以使用键盘语音输入。</label><textarea id="exam-answer" maxlength="1000" rows="4">${esc(draft.answer||'')}</textarea>`:`<label class="reason-label" for="exam-answer">${q.kind==='fraction'?'分数用 / 输入，例如3/2。':q.kind==='character'?'填一个汉字；手写准确性需要另看纸笔。':'填数字，单位已在输入框旁。'}</label><div class="answer-input"><input id="exam-answer" type="text" inputmode="${q.kind==='number'?'decimal':'text'}" maxlength="60" autocomplete="off" value="${esc(draft.answer||'')}"><span>${esc(q.unit||'')}</span></div>`;
   const table=q.table?`<table><thead><tr>${q.table[0].map(cell=>`<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${q.table.slice(1).map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
   const studyAction=round.studyTabLabel?`回看${round.studyTabLabel}（会记录）`:'回看讲解（会记录）';
   panel.innerHTML=`<section class="exam-card"><div class="exam-progress"><span>${practiceIndex===null?esc(label(round))+' · 第 '+(index+1)+' / '+round.questions.length+' 题':'本次选择 · 一道变式'}</span><button class="text-button" id="exam-to-study">${esc(studyAction)}</button></div><h2>${esc(q.title)}</h2><p class="exam-context">${esc(q.context)}</p>${table}${q.diagram||''}<p class="exam-task">${esc(q.task)}</p>${options}<label class="reason-label" for="exam-reason">${q.reasonRequired?'关键依据（必填，可写一行算式或使用语音输入）':q.kind==='open'?'补充说明（可选）':'留一句自己的理由（可选，可写算式或语音输入）'}</label><textarea id="exam-reason" maxlength="500" rows="2" ${q.reasonRequired?'required aria-required="true"':''}>${esc(draft.reason||'')}</textarea><details class="exam-help"><summary>需要一点提示（会记录）</summary><p>${esc(q.hint)}</p></details><p class="small-note">想不出也能先记下来；“暂时不会”会保留为首答，不会被后来的订正覆盖。${round.kind==='exam'?'整卷交卷后才显示参考。':'提交后才显示本题参考。'}</p><p id="exam-message" class="exam-message" role="status"></p><div class="exam-actions"><button class="secondary" id="unsure-answer">暂时不会，记下再继续</button><button class="primary" id="commit-answer">${practiceIndex!==null?'保留首答，查看本题反馈':index===round.questions.length-1?'交卷，查看反馈':'保留本题，下一题'}</button></div></section>`;
   const reason=panel.querySelector('#exam-reason');
-  function saveDraft(){const value=answerValue(q),fields={reason:reason.value};if(q.kind==='choice')fields.choice=value===null?-1:value;else fields.answer=value;log.draft(index,fields);}
+  function saveDraft(){const value=answerValue(q),fields={reason:reason.value};if(q.kind==='choice')fields.choice=value===null?-1:value;else fields.answer=q.kind==='pair'&&!value.some(Boolean)?'':value;log.draft(index,fields);}
   panel.querySelectorAll('input,textarea').forEach(field=>field.addEventListener(field.type==='radio'?'change':'input',saveDraft));
   panel.querySelector('.exam-help').addEventListener('toggle',event=>{if(event.target.open)log.help(index,'本题短提示');});
   panel.querySelector('#exam-to-study').onclick=()=>{saveDraft();setMode('study');renderLesson(L.lessons.findIndex(l=>l.id===q.sources[0]),true);};
   function commit(unsure){
-   const value=answerValue(q);if(!unsure&&(value===null||value==='')){panel.querySelector('#exam-message').textContent='先选一个答案或留一句话；也可以用“暂时不会”保留这次尝试。';return;}if(!unsure&&q.reasonRequired&&!reason.value.trim()){panel.querySelector('#exam-message').textContent='再留一行关键算式或一句理由，才能判断这次是不是自己想通了。';reason.focus();return;}
-   const answer=unsure?'暂时不会':q.kind==='choice'?`${String.fromCharCode(65+value)}. ${q.options[value]}`:String(value),result=unsure?q.kind==='open'?null:false:L.grade(q,value);
+   const value=answerValue(q);
+   if(!unsure&&q.kind==='pair'){
+    const invalid=value.findIndex(v=>L.numberValue(v)===null);
+    if(invalid>=0){
+     panel.querySelector('#exam-message').textContent='请在“'+q.labels[invalid]+'”一栏填数字，单位已标好。';
+     panel.querySelectorAll('.answer-pair input')[invalid].focus();return;
+    }
+   }
+   if(!unsure&&(value===null||value==='')){panel.querySelector('#exam-message').textContent='先选一个答案或留一句话；也可以用“暂时不会”保留这次尝试。';return;}if(!unsure&&q.reasonRequired&&!reason.value.trim()){panel.querySelector('#exam-message').textContent='再留一行关键算式或一句理由，才能判断这次是不是自己想通了。';reason.focus();return;}
+   let answer=String(value);
+   if(unsure)answer='暂时不会';
+   else if(q.kind==='choice')answer=`${String.fromCharCode(65+value)}. ${q.options[value]}`;
+   else if(q.kind==='pair')answer=q.labels.map((label,i)=>label+' '+value[i]+' '+q.unit).join('，');
+   const result=unsure?(q.kind==='open'?null:false):L.grade(q,value);
    log.submit(index,answer,result,reason.value);log.finish(index);log.point({mode:practiceIndex!==null||index===round.questions.length-1?'report':'exam'});if(practiceIndex!==null)renderReport(index);else renderQuestion();focusPanel(panel);
   }
   panel.querySelector('#commit-answer').onclick=()=>commit(false);panel.querySelector('#unsure-answer').onclick=()=>commit(true);
+ }
+ function renderWarehousePlan(){
+  const box=panel.querySelector('#warehouse-plan');
+  if(!box)return;
+  box.innerHTML=`<h3>都干了 8 天，丙能各帮 4 天吗？</h3>
+   <p>把丙的一天从甲挪给乙，看看两边各变了多少。绿色是甲、乙自己能做的，黄色是丙能帮的。竖线标出每仓需要的 36 份。</p>
+   <label for="warehouse-days">丙的 8 天怎么分？ <output id="warehouse-split" for="warehouse-days"></output></label>
+   <input id="warehouse-days" type="range" min="0" max="8" step="1" value="4">
+   <div class="warehouse-bars" aria-live="polite"></div>
+   <div class="work-buttons"><button type="button" class="secondary" data-days="4">试试平分</button><button type="button" class="secondary" data-days="2">按缺口分</button></div>
+   <p class="takeaway"><b>还有一种快算法。</b>甲每天比乙多做 1 份，8 天就多做 8 份。两仓一样大，丙帮乙就得比帮甲多用 8 ÷ 2 ＝ 4 天。从 8 天中拿掉多出的 4 天，剩下的两段一样长。帮甲的时间就是（8 － 4）÷ 2 ＝ 2 天。</p>`;
+  const slider=box.querySelector('input'),split=box.querySelector('output'),bars=box.querySelector('.warehouse-bars');
+  function draw(){
+   const plan=L.warehousePlan(slider.valueAsNumber);
+   split.value=`帮甲 ${plan[0].days} 天，帮乙 ${plan[1].days} 天`;
+   slider.setAttribute('aria-valuetext',split.value);
+   bars.innerHTML=plan.map(({own,extra,total,balance},i)=>{
+    const status=balance===0?'正好':balance>0?`多排 ${balance} 份`:`还差 ${-balance} 份`;
+    return `<div class="warehouse-row"><div><b>${i===0?'甲':'乙'}仓</b>　${own} ＋ ${extra} ＝ ${total} 份<strong>${status}</strong></div>
+     <div class="warehouse-track" aria-hidden="true"><span style="width:${own/48*100}%"></span><span style="width:${extra/48*100}%"></span></div></div>`;
+   }).join('')+`<div class="work-legend">${plan[0].balance===0?'两边都刚好到线。帮甲的 2 天和帮乙的 6 天，正好用完丙的 8 天。':'两边总共能做 72 份，但一边多排了人手，另一边还没做完。让两条色带同时到线试试。'}</div>`;
+  }
+  slider.oninput=draw;
+  box.querySelectorAll('[data-days]').forEach(button=>button.onclick=()=>{slider.value=button.dataset.days;draw();});
+  draw();
+ }
+ function nextPractice(q){
+  if(!q.nextPractice)return '';
+  const next=related(q.sources[0]).find(x=>x.q.id===q.nextPractice);
+  return `<div class="work-transfer"><b>换个情境，自己试一次</b><a class="secondary" href="${esc(route(next.r,'practice',next.q.id))}">${esc(next.q.title)} →</a></div>`;
  }
  function renderReport(only=null){
   log.point({mode:'report'});
   const selected=round.questions.map((q,i)=>({q,i})).filter(x=>log.records[x.i].done&&(only===null||x.i===only)),records=selected.map(x=>log.records[x.i]);
   const objective=records.filter(r=>r.first&&r.first.correct!==null),right=objective.filter(r=>r.first?.correct).length,open=records.filter(r=>r.first?.correct===null).length;
   selected.forEach(({i})=>log.help(i,'提交后查看本题参考'));
-  panel.innerHTML=`<section class="round-report"><p class="eyebrow">${only===null?esc(label(round))+' · 作答回看':'这道题先收好'}</p><h2>先看哪里卡住，再看怎么修。</h2><div class="round-summary">${objective.length?`<span>客观题首答 ${right} / ${objective.length}</span>`:''}${open?`<span>${open}题开放表达，待对照</span>`:''}<span>${records.length}份首答已保留</span></div><p class="small-note">这是本次作答的表现，不等于长期掌握。客观题只核对结果；理由是否成立，还要结合原话。以下“订正”不会覆盖首答。</p>${selected.map(({q,i})=>{const r=log.records[i],last=r.attempts[r.attempts.length-1];return `<section class="answer-review"><h3>${only===null?(i+1)+'. ':''}${esc(q.title)}</h3><span class="review-label ${r.first.correct===false?'needs':''}">${r.first.correct===null?'开放表达 · 不自动判分':r.first.correct?'首答结果正确 · 理由待核对':'首答结果需再核对'}</span><p><b>首次答案：</b>${esc(r.first.answer)}</p>${r.first.explanation?`<p><b>首次理由：</b>${esc(r.first.explanation)}</p>`:''}<p class="small-note">答前回看：${r.first.helped?'有，请在过程记录里查看':'未打开本题帮助；前置讲解另有记录'}</p><div class="reference"><p><b>对照方法：</b>${esc(q.reference)}</p><ul>${q.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>${r.attempts.length>1?`<p><b>最近订正：</b>${esc(last.answer)}</p>${last.explanation?`<p><b>订正理由：</b>${esc(last.explanation)}</p>`:''}`:''}<details class="correction" data-correction="${i}"><summary>我想订正，留住新答案和理由</summary><label class="reason-label" for="correction-answer-${i}">订正后的答案</label><textarea id="correction-answer-${i}" maxlength="1000" rows="2">${esc(r.draft.correctionAnswer||'')}</textarea><label class="reason-label" for="correction-reason-${i}">哪里改变了？一句话即可。</label><textarea id="correction-reason-${i}" maxlength="500" rows="2">${esc(r.draft.correctionReason||'')}</textarea><button class="secondary" data-save-correction="${i}">留住这次订正</button><p class="small-note" role="status"></p></details></section>`;}).join('')}<div class="exam-actions"><a class="secondary" href="repair.html">这次先到这里，回到修复站 →</a><a class="secondary" href="records.html">查看学习记录与导出 →</a></div><details class="report-evidence"><summary>完整过程记录（方便截图）</summary><div id="round-evidence">${log.html()}</div></details></section>`;
+  panel.innerHTML=`<section class="round-report"><p class="eyebrow">${only===null?esc(label(round))+' · 作答回看':'这道题先收好'}</p><h2>先看哪里卡住，再看怎么修。</h2><div class="round-summary">${objective.length?`<span>客观题首答 ${right} / ${objective.length}</span>`:''}${open?`<span>${open}题开放表达，待对照</span>`:''}<span>${records.length}份首答已保留</span></div><p class="small-note">这是本次作答的表现，不等于长期掌握。客观题只核对结果；理由是否成立，还要结合原话。以下“订正”不会覆盖首答。</p>${selected.map(({q,i})=>{const r=log.records[i],last=r.attempts[r.attempts.length-1];return `<section class="answer-review"><h3>${only===null?(i+1)+'. ':''}${esc(q.title)}</h3><span class="review-label ${r.first.correct===false?'needs':''}">${r.first.correct===null?'开放表达 · 不自动判分':r.first.correct?'首答结果正确 · 理由待核对':'首答结果需再核对'}</span><p><b>首次答案：</b>${esc(r.first.answer)}</p>${r.first.explanation?`<p><b>首次理由：</b>${esc(r.first.explanation)}</p>`:''}<p class="small-note">答前回看：${r.first.helped?'有，请在过程记录里查看':'未打开本题帮助；前置讲解另有记录'}</p><div class="reference"><p><b>对照方法：</b>${esc(q.reference)}</p><ul>${q.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>${q.id==='warehouses'?'<section id="warehouse-plan" class="work-box"></section>':''}${r.attempts.length>1?`<p><b>最近订正：</b>${esc(last.answer)}</p>${last.explanation?`<p><b>订正理由：</b>${esc(last.explanation)}</p>`:''}`:''}<details class="correction" data-correction="${i}"><summary>我想订正，留住新答案和理由</summary><label class="reason-label" for="correction-answer-${i}">订正后的答案</label><textarea id="correction-answer-${i}" maxlength="1000" rows="2">${esc(r.draft.correctionAnswer||'')}</textarea><label class="reason-label" for="correction-reason-${i}">哪里改变了？一句话即可。</label><textarea id="correction-reason-${i}" maxlength="500" rows="2">${esc(r.draft.correctionReason||'')}</textarea><button class="secondary" data-save-correction="${i}">留住这次订正</button><p class="small-note" role="status"></p></details>${nextPractice(q)}</section>`;}).join('')}<div class="exam-actions"><a class="secondary" href="repair.html">这次先到这里，回到修复站 →</a><a class="secondary" href="records.html">查看学习记录与导出 →</a></div><details class="report-evidence"><summary>完整过程记录（方便截图）</summary><div id="round-evidence">${log.html()}</div></details></section>`;
+  renderWarehousePlan();
   panel.querySelectorAll('[data-correction]').forEach(details=>{const i=Number(details.dataset.correction),a=details.querySelector('textarea'),b=details.querySelectorAll('textarea')[1];for(const el of [a,b])el.oninput=()=>log.draft(i,{correctionAnswer:a.value,correctionReason:b.value});details.querySelector('button').onclick=()=>{if(!a.value.trim()){details.querySelector('[role=status]').textContent='先留一个新答案，原来的首答会保留。';return;}log.reopen(i);log.help(i,'订正前已看参考');log.submit(i,a.value,null,b.value);log.finish(i,'对照参考后订正，未再作独立验证');renderReport(only);};});
  }
  function showExam(focus=false){setMode('exam');if(practiceIndex!==null)renderQuestion();else if(log.records.every(r=>r.done))renderReport();else if(log.checkpoint.examStarted)renderQuestion();else renderWelcome();if(focus)focusPanel(panel);}

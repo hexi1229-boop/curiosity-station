@@ -49,6 +49,41 @@
   {id:'direction-return',sources:['direction'],kind:'open',title:'救援队返回：路线顺序也要反过来',context:'救援队从营地R向南偏东20°走600米到路口S，再向北偏东35°走300米到观测塔T。现在从T沿原路返回R。',task:'分两段描述返回路线，写出每段的方向、角度、距离和到达点。',hint:'先返回最后经过的路口S，再返回R。对每一段，把两个方向都换成相反方向，保留原来的角度和距离。',reference:'从T先向南偏西35°走300米到S，再向北偏西20°走600米到R。第一段也可写西偏南55°，第二段也可写西偏北70°。原路返回要同时倒转行程顺序与每一段的方向。',checks:['先T→S，再S→R，顺序没有照抄去程。','两段依次为南偏西35°、北偏西20°，或其互余角等价说法。','依次走300米、600米，距离与路段对应。']},
   {id:'direction-scale',sources:['direction'],kind:'number',reasonRequired:true,title:'地图放大了，怎样重新标医务站？',context:'一张营地地图上，1.5厘米的标尺段表示200米。医务站在帐篷的南偏西40°方向600米处。',task:'帐篷到医务站应画多少厘米？理由中再说明以谁为观察点、从哪条方向线向哪边量40°。',unit:'厘米',expected:4.5,hint:'600米包含几个200米？每一份在这张图上长1.5厘米。方向与长度分别核对。',reference:'画4.5厘米：600÷200×1.5＝4.5。以帐篷为观察点，从南向线向西量40°，沿这条射线取4.5厘米并标出医务站；也可从西向南量50°。',checks:['把600米换成3个标尺段，再乘每段的图上长度。','南偏西40°的起边是南向线，目标落在西南方向。','数值判定只核对4.5；方向说明与纸上作图需另对照。']}
  ]});
+ rounds.push({id:'repair-work-01',key:'work-01',title:'工程问题专项练习 · 两个仓库同时完工',label:'工程问题 · 两个仓库',route:'repair.html?round=work-01&practice=warehouses',questions:[
+  {id:'warehouses',sources:['work'],kind:'pair',title:'两个仓库同时完工',labels:['帮甲','帮乙'],unit:'天',expected:[2,6],
+   context:'甲、乙分别整理两个工作量相同的仓库。三人同时开工，甲、乙、丙每天分别整理一个仓库的 1/9、1/12、1/18。丙先帮甲，再帮乙，两个仓库同时完工。',
+   task:'丙分别帮助甲、乙多少天？',
+   hint:'丙从一个仓库换到另一个仓库，三个人一天合起来整理的工作量会变吗？',
+   nextPractice:'water-tanks',
+   reference:'先合起来求工期，再分开看各差多少。读到“丙先帮甲，再帮乙”，先想一想，丙换了地方，三个人每天合起来能做的活变了吗？',
+   checks:['找不变量。丙在哪边都做得一样快，三人又一直在干活。只要每天的总效率不变，就能用总工作量 ÷ 总效率求工期。',
+           '统一单位。一个仓库算 1，两个就要算 2。为了好算，取 9、12、18 的最小公倍数 36，把每仓看成 36 份。甲每天做 36 ÷ 9 ＝ 4 份，乙做 3 份，丙做 2 份。',
+           '合起来算。两仓共 72 份，每天做 4 ＋ 3 ＋ 2 ＝ 9 份，共需 72 ÷ 9 ＝ 8 天。',
+           '分开看。“同时开工、同时完工”说明甲、乙都做了 8 天。甲还差 36 － 4 × 8 ＝ 4 份，乙还差 36 － 3 × 8 ＝ 12 份。',
+           '帮忙时间＝还差的工作量 ÷ 帮手每天完成的量。甲这边要 4 ÷ 2 ＝ 2 天，余下 8 － 2 ＝ 6 天全给乙。',
+           '丙帮甲 2 天，帮乙 6 天。验算乙仓，6 × 2 ＝ 12 份，刚好补齐。丙离开甲时，甲还要独自做 6 天。']}
+ ]});
+ rounds.push({id:'repair-work-02',key:'work-02',title:'工程问题专项练习 · 给温室备水',label:'工程问题 · 给温室备水',route:'repair.html?round=work-02&practice=water-tanks',questions:[
+  {id:'water-tanks',sources:['work'],kind:'pair',title:'给温室备水',labels:['移管时已过','移管后还要'],unit:'分钟',expected:[6,2],
+   context:'温室里有两个空水箱。两根固定水管同时打开，各给一个水箱注水。过了 3 分钟，园丁又打开一根每分钟出水 4 升的软管，先往甲箱注水，再移到乙箱。移管不费时间，所有水管一经打开就持续出水，流量不变。两个水箱同时注满，没有水溢出。',
+   table:[['水箱','容量','固定水管每分钟注入'],['甲','36 升','3 升'],['乙','48 升','5 升']],
+   task:'从打开固定水管算起，经过几分钟要把软管移到乙箱？移过去后还要几分钟才能注满？',
+   hint:'在纸上标出开固定管、开软管、移软管、注满四个时刻。题目要你从哪一个时刻开始计时？',
+   reference:'开软管时，总流量增加了。移动软管时，只有水流的去向变了。先找出总流量改变的时刻，再算总时间。',
+   checks:['前 3 分钟只有固定管，注了（3 ＋ 5）× 3 ＝ 24 升。两箱共需 36 ＋ 48 ＝ 84 升，还差 60 升。',
+           '软管打开后，三根管每分钟共注 3 ＋ 5 ＋ 4 ＝ 12 升。还要 60 ÷ 12 ＝ 5 分钟，全程共 3 ＋ 5 ＝ 8 分钟。',
+           '甲箱的固定管注了 3 × 8 ＝ 24 升，软管还得补 12 升，需 3 分钟。软管晚开了 3 分钟，所以从起点算，经过 3 ＋ 3 ＝ 6 分钟才移管，移管后还要 8 － 6 ＝ 2 分钟。',
+           '验算乙箱。固定管注了 5 × 8 ＝ 40 升，软管注了 4 × 2 ＝ 8 升，正好 48 升。',
+           '换题时先问，哪一刻让大家合起来干活的速度变了？有人加入、离开或改变速度时，先核对总效率。总效率变了就分段算，只换地方、总效率没变就可以合起来算。']}
+ ]});
+ // 按排班计算人手能完成的份数，超过 36 只表示多排了人手。
+ function warehousePlan(daysForA){
+  if(!Number.isInteger(daysForA)||daysForA<0||daysForA>8)throw RangeError('排班演示按整天调整，从 0 天到 8 天');
+  return [4,3].map((rate,i)=>{
+   const days=i===0?daysForA:8-daysForA,own=rate*8,extra=2*days,total=own+extra;
+   return {days,own,extra,total,balance:total-36};
+  });
+ }
  function directionModel(base,angle,back=false){
   if(!['N','E'].includes(base)||!Number.isFinite(angle)||angle<0||angle>90)throw Error('方向模型只接受北或东起边，以及0至90度');
   const bearing=base==='N'?angle:90-angle,r=bearing*Math.PI/180;
@@ -139,7 +174,10 @@
  }
  function workModel(day){if(!Number.isInteger(day)||day<0||day>3)throw Error('模型只显示合作的0至3天');return {day,total:24,yangPerDay:4,hongPerDay:3,done:7*day,left:24-7*day,fraction:[7*day,24]};}
  function fraction(value){const s=String(value).trim().replace(/倍$/,'').trim(),mixed=/^(\d+)\s*(?:又|\s)\s*(\d+)\s*\/\s*(\d+)$/.exec(s),simple=/^(\d+)\s*\/\s*(\d+)$/.exec(s);if(mixed&&+mixed[3]>0)return +mixed[1]+mixed[2]/mixed[3];if(simple&&+simple[2]>0)return simple[1]/simple[2];if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);return null;}
- function grade(q,value){if(q.kind==='open')return null;if(q.kind==='choice')return Number.isInteger(value)&&value===q.expected;if(q.kind==='fraction'){const n=fraction(value);return n!==null&&Math.abs(n-q.expected[0]/q.expected[1])<1e-8;}if(q.kind==='number'){const s=String(value).trim().replace(/(?:小时|天|时|h)$/i,'').trim();return /^\d+(?:\.\d+)?$/.test(s)&&Number(s)===q.expected;}return [q.expected,...(q.accepted||[])].includes(String(value).trim());}
+ function numberValue(s){return /^\d+(?:\.\d+)?$/.test(s)?Number(s):null;}
+ function grade(q,value){
+  if(q.kind==='pair')return Array.isArray(value)&&value.length===q.expected.length&&q.expected.every((n,i)=>numberValue(value[i])===n);
+  if(q.kind==='open')return null;if(q.kind==='choice')return Number.isInteger(value)&&value===q.expected;if(q.kind==='fraction'){const n=fraction(value);return n!==null&&Math.abs(n-q.expected[0]/q.expected[1])<1e-8;}if(q.kind==='number'){const s=String(value).trim().replace(/(?:小时|天|时|h)$/i,'').trim();return numberValue(s)===q.expected;}return [q.expected,...(q.accepted||[])].includes(String(value).trim());}
  function carryRecords(records,questions){return questions.map((q,i)=>{const r=records[i],context=[q.context,q.source,q.task].filter(Boolean).join(' ');return r?.title===q.title&&r.context===context?JSON.parse(JSON.stringify(r)):null;});}
- root.RepairLesson={lessons,rounds,readingNotes,readingTokens,workModel,directionModel,directionDiagram,grade,carryRecords};if(typeof module!=='undefined'&&module.exports)module.exports=root.RepairLesson;
+ root.RepairLesson={lessons,rounds,readingNotes,readingTokens,workModel,warehousePlan,directionModel,directionDiagram,numberValue,grade,carryRecords};if(typeof module!=='undefined'&&module.exports)module.exports=root.RepairLesson;
 })(typeof window!=='undefined'?window:globalThis);
