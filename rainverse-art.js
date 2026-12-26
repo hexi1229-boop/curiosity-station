@@ -1,5 +1,5 @@
 /* Four little landscapes. Fixed seed keeps the shore still when a word changes the view. */
-window.rainArt = function(view) {
+window.verseArt = function(view) {
   'use strict';
   const night = view==='garden'||view==='path', storm = view==='lake'||view==='cloud';
   const field = view==='street'||view==='near', far = view==='gone';

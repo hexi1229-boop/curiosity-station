@@ -1,0 +1,30 @@
+.season .glide{animation:paddle 11s ease-in-out infinite alternate}
+.season .hovering{animation:flit 1.9s ease-in-out infinite alternate}
+.season .flake{animation:drift 7s linear infinite}
+.season .flake:nth-child(3n){animation-delay:-2s;animation-duration:5.2s}
+.season .flake:nth-child(3n+1){animation-delay:-4s;animation-duration:9s}
+.season.paused svg *{animation-play-state:paused}
+@keyframes paddle{from{transform:translateX(-40px)}to{transform:translateX(38px)}}
+@keyframes flit{from{transform:translate(10px,2px)}to{transform:translate(-15px,12px)}}
+@keyframes drift{0%{opacity:0;transform:translate(6px,-42px)}20%,75%{opacity:.9}100%{opacity:0;transform:translate(-13px,34px)}}
+@media(prefers-reduced-motion:reduce){.season svg *{animation:none!important}}
+.season #extra{max-width:760px;margin:12px 0 25px}
+.season #extra-task{font:600 20px/1.8 var(--song)}
+.season #extra-result:not([hidden]){display:grid;grid-template-columns:minmax(0,32%) 1fr;gap:18px;align-items:center;padding:16px;background:#eaf0e1;border-left:3px solid #749776}
+.season #extra-picture{width:100%;height:auto;border-radius:6px}
+.season #extra-line{font:600 21px/1.7 var(--kai)}
+.season #extra-by{font-size:14px;color:var(--dim)}
+.season #extra-note{margin-bottom:0}
+.season .family a{color:var(--pine);text-decoration:underline}
+@media(max-width:650px){.season #extra-result:not([hidden]){grid-template-columns:1fr}}
+.season #extra-answer{margin-bottom:13px}
+.season #extra-next{margin-top:12px}
+.season .booktabs button,.season #controls button{min-height:44px}
+.season #motion{min-height:44px}
+.season .bypass button{min-height:42px}
+.season .choices button{max-width:100%;text-wrap:balance}
+.season #poem .word{line-height:1.75}
+@media(min-width:761px) and (max-width:840px){
+  .season .mast{flex-direction:column;align-items:flex-start}
+  .season nav{align-self:flex-start}
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#214e48">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="好奇心小站">
+  <title>四季入画 · 古诗词情境迁移 · TY敏捷课堂</title>
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="learning-feedback.css">
+  <link rel="stylesheet" href="rainverse.css">
+  <link rel="stylesheet" href="seasonverse.css">
+  <link rel="prefetch" href="assets/seasonverse-week10.pdf">
+  <script defer src="learning-feedback.js"></script>
+  <script defer src="verse-text.js"></script>
+  <script defer src="seasonverse-content.js"></script>
+  <script defer src="seasonverse-art.js"></script>
+  <script defer src="verse-lesson.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="rain season">
+  <header class="site-header">
+    <a href="courses.html?group=school&amp;subject=语文">← 语文课程</a>
+    <div><button id="motion" type="button">暂停画面</button><a href="records.html">学习记录 ↗</a></div>
+  </header>
+  <main>
+    <div class="mast">
+      <div>
+        <div class="kicker">TY 敏捷课堂　 /　古诗词情境迁移　·　第二辑</div>
+        <h1>四季入画<span aria-hidden="true">四时</span></h1>
+        <p>给四幅画题诗。只听你读两句，朋友能猜出是哪一幅吗？</p>
+      </div>
+      <nav aria-label="四幅画" id="chapters"></nav>
+    </div>
+    <div id="lesson"></div>
+    <noscript>请启用 JavaScript 阅读互动诗笺。也可以直接下载下方的练字册。</noscript>
+    <section class="bookrow">
+      <div class="grids" aria-hidden="true"><span>画</span><span>画</span><span>画</span></div>
+      <div><h2>每周练字册　·　第 10 周《四季入画》</h2>
+      <p>先看画，再描四组诗句。隔一天合上字帖，来抽一张无题画。</p></div>
+      <a id="book" href="assets/seasonverse-week10.pdf" target="_blank" rel="noopener">打开 A4 字帖 · 2 页 ↗</a>
+    </section>
+    <details class="later">
+      <summary>隔天再来　/　抽一张无题画</summary>
+      <div class="write" id="extra">
+        <div class="folio" id="extra-count"></div>
+        <p id="extra-task" tabindex="-1"></p>
+        <label for="extra-answer">我的题诗 <small>也可以口答</small></label>
+        <textarea id="extra-answer" rows="2" maxlength="160" placeholder="想好后再看参考。每次只抽一张也可以。"></textarea>
+        <button class="solid" id="extra-reveal">想好了，对照诗句</button>
+        <div id="extra-result" role="status" hidden>
+          <img id="extra-picture" width="640" height="442" alt="">
+          <div><strong id="extra-line"></strong><p id="extra-by"></p><p id="extra-note"></p></div>
+        </div>
+        <button id="extra-next" hidden>再抽一张 →</button>
+      </div>
+    </details>
+    <details class="family">
+      <summary>陪读建议与选篇说明</summary>
+      <p>第一次只看画和题意，允许孩子口头背、在纸上写，或直接读一首还没学过的诗。等他说完再追问“你选的那个字，能在画里指给我看吗？”其他贴切的答案也值得听。需要默写时，合书写在纸上再核对字形。</p>
+      <p>选自统编小学语文一至三年级的六首诗，册次随教材版本可能有变化。插画按诗意绘制。前两幕可以换个条件再选，后两幕由孩子独立题诗。无题画另抽四种情境，打乱顺序，参考诗句都和字帖上的不同。</p>
+      <p>想换回雨天的画面，可以回到<a href="rainverse.html">第一辑《窗外的雨》</a>。</p>\n      <p>字句按本页版本辅助核对，不能自动判断你的理解。点读会保留查看痕迹，口答只记方式，不录音。学习记录留在本机，可在「学习记录」导出。</p>
+    </details>
+    <footer><span id="offline-status" role="status">正在准备离线内容…</span><span>Truth · Beauty · Curiosity</span></footer>
+  </main>
+</body>
+</html>

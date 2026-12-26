@@ -114,27 +114,25 @@
       ['lake',2,'“忽吹散”抓住了转折，后一句却已经是风雨过后的湖面。试试把起点往前移一句，让人先看见雨。']
     ]
   };
-  function excerpt(id,first) {
-    return poems[id].lines.flatMap(line=>line.match(/[^，。]+/gu)).slice(first,first+2).join('　');
-  }
-  const clean = text => text.replace(/[\s，。！？；、,.!?;“”‘’《》]/gu,'');
-  // Only compare fixed lines. An unseen poem or an explanation needs a human reader.
-  function compare(index, answer) {
-    const raw = clean(answer);
-    const task = tasks[index];
-    for (const id of task.books) {
-      const poem = poems[id], pair = clean(poem.lines[poem.pair]);
-      if (raw===pair) return {id, kind:'same'};
-      if (id==='sail'&&raw===pair.replace('唯','惟')) return {id,kind:'variant'};
-      if (raw.length===pair.length) {
-        const i = [...pair].findIndex((v,i)=>v!==raw[i]);
-        if (raw.slice(i+1)===pair.slice(i+1)) return {id,kind:'check',word:pair[i],position:i+1};
-      }
-    }
-    const known=Object.values(poems).find(p=>p.lines.some(line=>clean(line)===raw));
-    return {id:task.scene,kind:known?'elsewhere':'open'};
-  }
-  const lesson={title:'窗外的雨',tasks,poems,compare,excerpt};
+  const frames={
+    street:[['street','站远一点','一片浅绿连起来了。'],['near','走到近处','泥土上只有零星几根草芽，刚才连成片的绿淡了。']],
+    lake:[['cloud','云压过来','黑云还没盖住山，下一秒，雨就打进了船。'],['lake','雨打船头','看雨点从船帮弹起。“跳”写出了这一下。'],['clear','风过天晴','风把乌云吹走，镜头移到开阔的湖面。']],
+    sail:[['sail','还看得见','船在远处，岸边的人守着这片帆。'],['gone','帆影消失','船已经看不见，岸上的人却还望着江面。']]
+  };
+  const focus={'遥看':'street','近却无':'near','翻墨':'cloud','未遮山':'cloud','跳珠':'lake','乱入船':'lake','卷地风':'clear','忽吹散':'clear','水如天':'clear','孤帆':'sail','尽':'gone','唯见':'gone'};
+  poems.sail.variant={text:poems.sail.lines[1].replace('唯','惟'),note:'这份课本写作“唯见”。遇到“惟见”的版本，默写时请以自己课本的字形为准。'};
+  const make=typeof module!=='undefined' ? require('./verse-text.js') : root.makeVerseLesson;
+  const lesson=make({title:'窗外的雨',tasks,poems,frames,focus,
+    book:{name:'听雨',pages:[0,1]},
+    later:{index:1,text:poems.lake.lines[1]+'　——苏轼《'+poems.lake.name+'》。照片拍在雨后，前两句写的那阵急雨已经过去了。'},
+    review:['早春的一抹绿，也可以是夜里的静。','雨点打进船，风过天晴。顺序不能颠倒。','同样是夏天，雨才落下几滴。','船影消失，人的目光还在。'],
+    other:[
+      '它写的是刚入春时的细雨吗？看看上下句给了哪些线索。',
+      '回到船头，找雨正落下的那一刻。风来之后，湖面又是什么样？',
+      '要同时照顾夜色和雨量。诗里有哪几个字能对上？',
+      '谁在看，看到什么时候？你的两句把这个过程留下了吗？'
+    ]
+  });
   if(typeof module!=='undefined'&&module.exports)module.exports=lesson;
-  else root.RainVerse=lesson;
+  else root.VerseLesson=lesson;
 })(typeof window!=='undefined'?window:globalThis);

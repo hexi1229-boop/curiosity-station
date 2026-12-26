@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const {title,tasks,poems,compare,excerpt}=window.RainVerse;
+  const {title,tasks,poems,compare,excerpt,frames,focus,book,later,review,other,extra}=window.VerseLesson;
   const F=window.LearningFeedback, esc=F.esc;
   const $=selector=>document.querySelector(selector);
   const host=$('#lesson'), chapters=$('#chapters');
@@ -18,14 +18,19 @@
   respectMotion();
   reduced.addEventListener?.('change',respectMotion);
   $('#motion').onclick=()=>motion(!document.body.classList.contains('paused'));
-  $('#after-rain').textContent=poems.lake.lines[1]+'　——苏轼《'+poems.lake.name+'》。照片拍在雨后，前两句写的那阵急雨已经过去了。';
-  $('.later').addEventListener('toggle',function(){
-    if(this.open)log.help(1,'打开隔天换景题');
+  if(later) {
+    $('#after-rain').textContent=later.text;
+    $('.later').addEventListener('toggle',function(){
+      if(this.open)log.help(later.index,'打开隔天换景题');
+    });
+    $('.later details').addEventListener('toggle',function(){
+      if(this.open)log.help(later.index,'对照隔天换景题诗句');
+    });
+  }
+  if(extra) $('.later').addEventListener('toggle',function(){
+    if(this.open)renderExtra();
   });
-  $('.later details').addEventListener('toggle',function(){
-    if(this.open)log.help(1,'对照隔天换景题诗句');
-  });
-  $('#book').onclick=()=>[0,1].forEach(i=>log.help(i,'打开《听雨》字帖'));
+  $('#book').onclick=()=>book.pages.forEach(i=>log.help(i,'打开《'+book.name+'》字帖'));
   function go(i) {
     document.querySelectorAll('.later,.later details').forEach(el=>{el.open=false;});
     page=i;
@@ -37,14 +42,14 @@
   function nav() {
     chapters.innerHTML=tasks.map((t,i)=>`<button data-page="${i}" ${i===page?'aria-current="step"':''}>
       <span>${log.records[i].done?'✓':'0'+(i+1)}</span>${t.title}</button>`).join('')+
-      (log.index===tasks.length?`<button data-page="4" ${page===4?'aria-current="step"':''}><span>回</span>回看</button>`:'');
+      (log.index===tasks.length?`<button data-page="4" ${page===4?'aria-current="step"':''}><span aria-hidden="true">↺</span>回看</button>`:'');
   }
   chapters.onclick=e=>{
     const btn=e.target.closest('[data-page]');
     if(btn)go(Number(btn.dataset.page));
   };
   function picture(view,caption) {
-    $('#landscape').innerHTML=window.rainArt(view);
+    $('#landscape').innerHTML=window.verseArt(view);
     $('#caption').textContent=caption;
   }
   function render() {
@@ -127,23 +132,12 @@
   }
   function feedback(attempt,match,t) {
     if([oral,unsure].includes(attempt.answer))return '读完全篇，找一处和画面相合的字。再试着把那两句连起来读。';
-    if(match.kind==='same')return '两句用字和本页选句一致。再对照画面，看看你选的字有没有说服力。';
-    if(match.kind==='variant')return '这份课本写作“唯见”。遇到“惟见”的版本，默写时请以自己课本的字形为准。';
-    if(match.kind==='check')return '与这组诗句只差一个字。去掉标点数到第 '+match.position+' 个，本页写作“'+match.word+'”。可按手里的课本复核。';
-    if(match.kind==='elsewhere')return '诗句能在本课找到。'+[
-      '它写的是刚入春时的细雨吗？看看上下句给了哪些线索。',
-      '回到船头，找雨正落下的那一刻。风来之后，湖面又是什么样？',
-      '要同时照顾夜色和雨量。诗里有哪几个字能对上？',
-      '谁在看，看到什么时候？你的两句把这个过程留下了吗？'
-    ][tasks.indexOf(t)];
+    if(match.kind==='same')return '两句用字和《'+poems[match.id].name+'》里的选句一致。哪个字能帮你认出原来的画？';
+    if(match.kind==='variant')return poems[match.id].variant.note;
+    if(match.kind==='check')return '与《'+poems[match.id].name+'》里的选句只差一个字。去掉标点数到第 '+match.position+' 个，本页写作“'+match.word+'”。可按手里的课本复核。';
+    if(match.kind==='elsewhere')return '诗句能在本课找到。'+other[tasks.indexOf(t)];
     return '也可以选别的诗。先用课本核对原句，再指给同伴看，哪一处词和眼前的景物、时刻或心情相合。';
   }
-  const frames={
-    street:[['street','站远一点','一片浅绿连起来了。'],['near','走到近处','泥土上只有零星几根草芽，刚才连成片的绿淡了。']],
-    lake:[['cloud','云压过来','黑云还没盖住山，下一秒，雨就打进了船。'],['lake','雨打船头','看雨点从船帮弹起。“跳”写出了这一下。'],['clear','风过天晴','风把乌云吹走，镜头移到开阔的湖面。']],
-    sail:[['sail','还看得见','船在远处，岸边的人守着这片帆。'],['gone','帆影消失','船已经看不见，岸上的人却还望着江面。']]
-  };
-  const focus={'遥看':'street','近却无':'near','翻墨':'cloud','未遮山':'cloud','跳珠':'lake','乱入船':'lake','卷地风':'clear','忽吹散':'clear','水如天':'clear','孤帆':'sail','尽':'gone','唯见':'gone'};
   function changeScene(change,r) {
     const {prompt,options}=change;
     const panel=$('#change');
@@ -178,7 +172,7 @@
         <div><h3>我留下的诗句</h3><p class="myline">${esc(attempt.answer)}</p>
           ${attempt.explanation?`<p>${esc(attempt.explanation)}</p>`:''}
           <p class="check">${feedback(attempt,match,t)}</p></div>
-        <div><h3>我会这样配</h3><p id="model"></p><p id="contrast"></p></div>
+        <div><h3 id="model-title">我会这样配</h3><p id="model"></p><p id="contrast"></p></div>
       </div>
       ${t.change?'<section id="change"></section>':''}
       <div class="actions finish"><button id="revise">再改一改</button>
@@ -189,6 +183,7 @@
       document.querySelectorAll('[data-poem]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.poem===k)));
       $('#poem').innerHTML=`<h3>${lineHtml(poem.name,poem)}</h3><div class="byline">${poem.by}　·　${poem.book}</div>`+
         poem.lines.map((s,i)=>`<p class="${i===poem.pair?'ink':''}">${lineHtml(s,poem)}</p>`).join('');
+      $('#model-title').textContent=(t.targets&&!t.targets.includes(k))?'换幅画再读':'我会这样配';
       $('#model').textContent=poem.model;
       $('#contrast').textContent=poem.contrast;
       $('#gloss').textContent='点有虚线的字，读注释、看画面。';
@@ -212,10 +207,8 @@
         const word=b.textContent;
         document.querySelectorAll('.word').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
         $('#gloss').textContent=word+'　·　'+poem.words[word];
-        if(focus[word]) {
-          const frame=choices.find(([id])=>id===focus[word]);
-          show(frame[0],frame[2]);
-        }
+        const frame=choices.find(([id])=>id===focus[word]);
+        if(frame)show(frame[0],frame[2]);
         log.help(page,'点读「'+word+'」');
       };
     }
@@ -233,13 +226,59 @@
       go(after>=0?after:log.index);
     };
   }
+  function renderExtra() {
+    // Optional review has a separate checkpoint; the four original attempts stay intact.
+    const saved=log.checkpoint.extra;
+    const valid=saved&&Array.isArray(saved.order)&&saved.order.length===extra.length&&
+      new Set(saved.order).size===extra.length&&saved.order.every(i=>Number.isInteger(i)&&extra[i])&&
+      Number.isInteger(saved.at)&&saved.at>=0&&saved.at<extra.length;
+    const state=valid?saved:{order:extra.map((_,i)=>i),at:0};
+    if(!valid) {
+      for(let i=extra.length-1;i>0;--i){
+        const j=Math.floor(Math.random()*(i+1));
+        [state.order[i],state.order[j]]=[state.order[j],state.order[i]];
+      }
+      log.point({extra:state});
+    }
+    const task=extra[state.order[state.at]],poem=poems[task.id];
+    const answer=$('#extra-answer'),result=$('#extra-result'),reveal=$('#extra-reveal'),next=$('#extra-next');
+    $('#extra-count').textContent='无题画　'+(state.at+1)+' / '+extra.length;
+    $('#extra-task').textContent=task.prompt;
+    answer.value=typeof state.answer==='string'?state.answer:'';
+    answer.oninput=()=>log.point({extra:{...state,answer:answer.value}});
+    function show(shown) {
+      answer.readOnly=shown;
+      result.hidden=next.hidden=!shown;
+      reveal.hidden=shown;
+      if(shown) {
+        // A standalone SVG keeps the gradients independent from the main illustration.
+        $('#extra-picture').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(window.verseArt(task.view));
+        $('#extra-line').textContent=poem.lines[task.pair];
+        $('#extra-by').textContent=poem.by+'《'+poem.name+'》';
+        $('#extra-note').textContent=task.why;
+      }
+      next.textContent=state.at+1===extra.length?'重新洗牌':'再抽一张 →';
+    }
+    show(state.shown===true);
+    reveal.onclick=()=>{
+      const i=tasks.findIndex(t=>t.books.includes(task.id));
+      log.note(i,'无题画 · '+task.prompt+'　'+(answer.value.trim()||'未填写，直接对照'));
+      log.help(i,'查看无题画参考');
+      log.point({extra:{...state,answer:answer.value,shown:true}});
+      show(true);
+      next.focus({preventScroll:true});
+    };
+    next.onclick=()=>{
+      log.point({extra:state.at+1<extra.length?{order:state.order,at:state.at+1}:null});
+      renderExtra();
+      $('#extra-task').focus();
+    };
+  }
   function summary() {
     host.innerHTML=`<section id="summary"><div class="folio">四幅画　/　回看</div>
       <h2 tabindex="-1">诗里有哪一个字，换掉就不像了？</h2>
       <p>以后碰到情境填诗，先圈出题里不能漏的条件。把想到的诗读回画面，指一指哪个字对上了。两组都像，就换掉一个条件试一试。</p>
-      <div class="strip">${tasks.map((t,i)=>`<button data-back="${i}"><b>${t.title} ↗</b>${[
-        '早春的一抹绿，也可以是夜里的静。','雨点打进船，风过天晴。顺序不能颠倒。','同样是夏天，雨才落下几滴。','船影消失，人的目光还在。'
-      ][i]}</button>`).join('')}</div>
+      <div class="strip">${tasks.map((t,i)=>`<button data-back="${i}"><b>${t.title} ↗</b>${review[i]}</button>`).join('')}</div>
       <details><summary>看我的首答和修改</summary>${log.html()}</details>
       <button class="solid" id="restart">换张空白诗笺，再来一轮</button></section>`;
     document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(Number(b.dataset.back)));
