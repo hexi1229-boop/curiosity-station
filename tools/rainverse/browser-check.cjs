@@ -144,12 +144,15 @@ async function journey(){
   assert.deepEqual(await copy.p.evaluate(async text=>[(await LearningBackup.importText(text)).added,
     (await LearningBackup.importText(text)).skipped],file),[1,1]);
   await copy.p.reload();await copy.p.click('.continue-lesson');
+  await copy.p.waitForSelector('#summary');
+  assert.equal(copy.p.url(),root+'rainverse.html');
   assert.deepEqual((await saved(copy.p))[0].records,session.records);
   await copy.c.close();
   done('escaped records, backup, independent restore and deduplication');
 
   await c.setOffline(true);
-  await p.click('.continue-lesson');await p.reload();
+  await p.click('.continue-lesson');await p.waitForSelector('#summary');
+  await p.reload();await p.waitForSelector('#summary');
   await p.waitForFunction(()=>document.querySelector('#offline-status')?.innerText.includes('离线'));
   await offlineBook(p,url,pdf);
   assert.deepEqual((await saved(p))[0].records,session.records);
