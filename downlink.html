@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153c42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="好奇心小站">
+<title>深空影像，赶得上首映吗？ · TY敏捷课堂</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learning-feedback.css">
+<link rel="stylesheet" href="downlink.css">
+<script defer src="learning-feedback.js"></script>
+<script defer src="downlink-content.js"></script>
+<script defer src="downlink.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="dl">
+<header class="site-header"><a href="courses.html?group=school&amp;subject=数学">← 数学课程</a><a href="records.html">学习记录 ↗</a></header>
+<main>
+  <section class="sky">
+    <svg viewBox="0 0 540 225" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="gas" x1=".1" y1="0" x2=".55" y2="1"><stop stop-color="#fff2ac"/><stop offset=".55" stop-color="#f8bd6b"/><stop offset="1" stop-color="#da8456"/></linearGradient>
+        <linearGradient id="hill" x2=".3" y2="1"><stop stop-color="#76afa2"/><stop offset="1" stop-color="#2a5659"/></linearGradient>
+        <radialGradient id="planet" cx=".15" cy=".06" r=".88"><stop offset=".46" stop-color="#eeac61" stop-opacity="0"/><stop offset="1" stop-color="#392a42" stop-opacity=".61"/></radialGradient>
+        <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".42" stop-color="white"/></linearGradient>
+        <mask id="horizon"><rect width="540" height="225" fill="url(#fade)"/></mask>
+        <clipPath id="disk"><circle r="55"/></clipPath>
+        <pattern id="stars" width="158" height="103" patternUnits="userSpaceOnUse"><g fill="#d5f7ec"><circle cx="33" cy="57" r="1.2"/><circle cx="138" cy="29" r="1.1"/><circle cx="80" cy="81" r=".7"/><circle cx="69" cy="14" r=".75"/><circle cx="32" cy="13" r=".55"/><circle cx="129" cy="94" r=".85"/><circle cx="11" cy="78" r=".65"/></g></pattern>
+      </defs>
+      <g mask="url(#horizon)">
+        <rect width="540" height="225" fill="url(#stars)"/>
+        <g fill="#f7edc4"><path d="M164 38l1.5 6 6 1-6 1.5-1.5 6-1.5-6-6-1.5 6-1zM474 35l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM335 59l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
+        <path d="M47 137Q252 -28 514 24" stroke="#99c8b6" fill="none" stroke-width=".65" stroke-dasharray="3 7"/>
+        <g transform="translate(257 90) rotate(-18)">
+          <g stroke="#ffdf96" fill="none"><ellipse rx="99" ry="14" stroke-width="3.1"/><ellipse rx="108" ry="19" stroke-width="1"/></g>
+          <g clip-path="url(#disk)">
+            <circle r="55" fill="url(#gas)"/>
+            <path d="M-60-30Q-20-15 66-36M-71-15C-30-8 26 3 72-16M-65 27Q-10 45 64 25" fill="none" stroke="#ffe6a3" stroke-width="7" opacity=".68"/>
+            <path d="M-60-18Q-2-1 61-22M-59 19Q17 36 55 18M-40 37Q-12 49 41 36" fill="none" stroke="#d87852" stroke-width="3"/>
+            <circle r="55" fill="url(#planet)"/>
+          </g>
+          <path d="M-99 0a99 14 0 0 0 198 0" fill="none" stroke="#ffe8ac" stroke-width="3.1"/>
+          <path d="M-108 0a108 19 0 0 0 216 0" fill="none" stroke="#ffdf96"/>
+        </g>
+        <circle cx="390" cy="29" r="6.4" fill="#c4dbc5"/>
+        <path d="M0 204L68 191 116 166 130 170 169 152 185 158 213 150 259 174 295 164 310 170 362 151 438 180 495 153 520 162 540 146V225H0Z" fill="url(#hill)"/>
+        <path d="M42 221L181 182 220 190 304 176 349 184 398 169 429 180 504 161 540 171V225H0Z" fill="#255255"/>
+        <path d="M55 225L220 210 297 189 337 197 408 180 482 185 540 174V225Z" fill="#102c36"/>
+        <g stroke-linejoin="round" stroke="#cedbcb" stroke-width="3" fill="none">
+          <path d="M405 179L424 141 444 179ZM410 168H438M413 161L438 177M435 161L413 177"/>
+          <path d="M402 181H448" stroke-width="7"/>
+        </g>
+        <g transform="translate(413 123) rotate(-34)">
+          <path d="M-48-8Q0 62 48-8Z" fill="#77a6a1" stroke="#d6e8d0" stroke-width="2"/>
+          <path d="M-33-7Q-5 52 32-7M-13-7Q-1 57 13-7" fill="none" stroke="#e4edd3" stroke-width="1.5"/>
+          <ellipse cy="-8" rx="48" ry="7" fill="#e4ecd4"/>
+          <path d="M-42-7L0-36 42-7M0-36V-4" fill="none" stroke="#d1dfcd" stroke-width="1.8"/>
+          <rect x="-5" y="-40" width="10" height="8" fill="#ffb65f" rx="2"/>
+          <path d="M-10-47Q0-54 10-47M-16-54Q0-66 16-54" stroke="#f4ca86" stroke-width="2" fill="none"/>
+        </g>
+        <path d="M345 196v-17h26v17M348 179l5-7h14l4 7" fill="#386969"/>
+        <path d="M350 185H355M359 185H366M465 178H469M289 201H297" stroke="#f7c777" stroke-width="3"/>
+      </g>
+    </svg>
+    <div><p class="kicker">TY 敏捷课堂　 /　奥数专项　·　进阶</p>
+      <h1>深空影像，赶得上首映吗？</h1>
+      <p>19:00，三包影像抵达中继站。<br>19:15，天文馆的首映就要开始。</p>
+      <small>18–25 分钟　·　可分次　·　可以只用纸笔</small>
+    </div>
+  </section>
+  <nav class="steps" aria-label="课程环节">
+    <button data-page="0"><b>01</b> 接下任务</button>
+    <button data-page="1"><b>02</b> 调度台</button>
+    <button data-page="2"><b>03</b> 最快的证据</button>
+    <button data-page="3"><b>04</b> 独立试一试</button>
+  </nav>
+  <div id="lesson"></div>
+  <noscript><p>三包影像都要先完整接收再处理。A 用 6 和 2 分钟，B 用 2 和 5 分钟，C 用 4 和 5 分钟。每台设备一次只处理一包，设备之间可同时工作。</p><details><summary>看推理</summary>处理机最早在第 2 分钟开工，之后要工作 12 分钟。按 B、C、A 的顺序，接收完毕的时刻是第 2、6、12 分钟，处理时段是 2 至 7、7 至 12、12 至 14 分钟，恰好达到 14 分钟。</details></noscript>
+  <details class="family"><summary>给家长的陪读建议</summary><p>接小学时间计算、工程问题和统筹安排，向初中的不等式与分类讨论延伸。先请孩子指出图上一段等待，讲清是谁在等谁。再问他，别人把两台设备的顺序排得不一样，凭什么还是快不过你？</p><p>四段可自由进入。最后三题可任选，压轴留到下次也行。每段可选记想法，参考展开会留下查看记录。阅读进度只表示读到了哪里。</p></details>
+  <footer><span id="offline-status" role="status">正在准备离线内容…</span><span>Truth · Beauty · Curiosity</span></footer>
+</main>
+</body></html>

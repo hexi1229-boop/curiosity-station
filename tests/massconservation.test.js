@@ -105,6 +105,6 @@ test('course is registered once across catalog, records, sequence and offline re
   assert.match(catalog,/recommendedOrder=[\s\S]*'massconservation'/);
   assert.equal((feedback.match(/\['massconservation'/g)||[]).length,1);
   assert.match(previous,/href="massconservation\.html"/);
-  assert.match(sw,/curiosity-station-`?v218|CACHE_PREFIX\}v218/);
+  assert.match(sw,/curiosity-station-`?v219|CACHE_PREFIX\}v219/);
 });
 

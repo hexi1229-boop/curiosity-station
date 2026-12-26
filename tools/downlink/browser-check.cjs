@@ -1,0 +1,171 @@
+'use strict';
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=process.env.COURSE_URL||'http://127.0.0.1:8864/';
+const out=process.env.QA_DIR||'/private/tmp/downlink-check';
+fs.mkdirSync(out,{recursive:true});
+const errors=[],checks=[];
+const done=name=>{checks.push(name);console.log('PASS',name);};
+const tap=(p,selector)=>p.locator(selector).click();
+const section=(p,n)=>tap(p,'[data-page="'+n+'"]');
+const choose=(p,r,o)=>tap(p,`[data-row="${r}"][data-order="${o}"]`);
+const read=p=>p.evaluate(()=>LearningFeedback.history().find(s=>s.courseId==='downlink'));
+const ready=p=>p.waitForFunction(()=>document.getElementById('offline-status')?.innerText.includes('已保存'));
+const text=(p,selector)=>p.locator(selector).innerText();
+const reveal=async(p,id)=>{
+  await tap(p,`[data-detail="${id}"] summary`);
+  await p.waitForFunction(k=>LearningFeedback.history().find(s=>s.courseId==='downlink')?.checkpoint?.downlink?.open.includes(k),id);
+};
+async function fit(p){
+  const trouble=await p.evaluate(()=>[...document.querySelectorAll('main,.paper,.work,table,button,.chart,.order,.bound,.account,.mission')].filter(e=>
+    e.clientWidth&& (e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>innerWidth+1)).map(e=>e.className||e.textContent.slice(0,18)));
+  assert.deepEqual(trouble,[]);
+  // Labels are centered on each tick, including the endpoints. Test the full chart, including its inset.
+  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('.chart .ticks span,.chart .block')].every(el=>{
+    const box=el.closest('.chart').getBoundingClientRect(),r=el.getBoundingClientRect();
+    return r.left>=box.left&&r.right<=box.right;
+  })),true);
+}
+let browser;
+async function make(extra={},init){
+  const c=await browser.newContext({viewport:{width:1366,height:820},serviceWorkers:'block',...extra});
+  if(init)await c.addInitScript(init);
+  const p=await c.newPage();
+  p.setDefaultTimeout(9000);
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+  p.on('request',r=>{if(!r.url().startsWith(root))errors.push(r.url());});
+  return {p,c};
+}
+async function main(){
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+  const {p,c}=await make({serviceWorkers:'allow'});
+  await p.goto(root);
+  await ready(p);
+  await tap(p,'a[href="courses.html?group=school"]');
+  await p.fill('#course-search','奥数专项 深空');
+  assert.equal(await p.locator('.catalog-card').count(),1);
+  await tap(p,'a[href="downlink.html"]');
+  await p.waitForSelector('#explain');
+  assert.equal(await read(p),undefined);
+  assert.doesNotMatch(await text(p,'main'),/BCA|19:14|至少 14/);
+  await p.screenshot({path:path.join(out,'mac-first.png')});
+  await tap(p,'[data-example="1"]');
+  assert.match(await text(p,'#explain'),/只能先存着/);
+  await tap(p,'#continue');
+  assert.equal((await read(p)).records[0].done,true);
+  done('home, catalog, no fabricated answer and ungated navigation');
+  assert.equal(await text(p,'#result'),'19:18');
+  await tap(p,'#pin');
+  await choose(p,'receive','BCA');
+  await choose(p,'process','BAC');
+  await p.fill('#minute','7');
+  assert.match(await text(p,'#now'),/等 A 收齐.*暂存 C/);
+  await tap(p,'#next');
+  assert.equal(await text(p,'#clock'),'19:12');
+  await choose(p,'process','BCA');
+  assert.equal(await text(p,'#result'),'19:14');
+  assert.match(await text(p,'#comparison'),/提前 4 分钟/);
+  await p.reload();
+  assert.equal(await text(p,'#clock'),'19:12');
+  assert.match(await text(p,'#comparison'),/提前 4 分钟/);
+  await tap(p,'#next');
+  assert.equal(await text(p,'#clock'),'19:14');
+  assert.ok(await p.locator('#next').isDisabled());
+  await tap(p,'#play');
+  await p.waitForFunction(()=>document.querySelector('#minute').value==='1');
+  await tap(p,'#play');
+  assert.equal(await text(p,'#play'),'播放');
+  done('independent queues, waiting, boundary clock, pin, reload, replay and pause');
+  await section(p,2);
+  assert.match(await text(p,'.conclusion'),/19:14/);
+  await reveal(p,'puzzle');
+  await tap(p,'#replay');
+  assert.equal(await text(p,'#result'),'19:14');
+  await section(p,3);
+  assert.doesNotMatch(await text(p,'.paper'),/10:01|16:14|17 分钟|切线|至少 13/);
+  await tap(p,'.notes summary');
+  await p.fill('#draft','先试试甲 < 丙');
+  await tap(p,'#save');
+  await reveal(p,'hint0');
+  await reveal(p,'solve0');
+  assert.match(await text(p,'[data-detail=solve0]'),/10:01/);
+  await p.fill('#draft','改成先甲再丙，最后乙。');
+  await tap(p,'#save');
+  await reveal(p,'solve1');
+  assert.match(await text(p,'[data-detail=solve1]'),/16:16.*16:14/s);
+  await reveal(p,'solve2');
+  for(let k=0;k<=3;k++){
+    await tap(p,'[data-cut="'+k+'"]');
+    const times=(await text(p,'.account')).match(/\d+/g).map(Number);
+    assert.deepEqual(times,[7+k,10-k]);
+  }
+  await fit(p);
+  const session=await read(p);
+  assert.equal(session.records[3].first.helped,false);
+  assert.equal(session.records[3].attempts[1].helped,true);
+  assert.equal(session.records[3].first.answer,'先试试甲 < 丙');
+  assert.equal(session.records[3].helps.length,4);
+  assert.equal(session.records[3].attempts[1].correct,null);
+  assert.equal(session.records[1].first,null);
+  done('proof and three folded transfers, four cuts, first vs revised explanation');
+  await ready(p);
+  await tap(p,'a[href="records.html"]');
+  await p.waitForSelector('.saved-session');
+  assert.match(await text(p,'#records-list'),/先试试甲 < 丙/);
+  const file=await p.evaluate(()=>LearningBackup.exportText().content);
+  const other=await make();
+  await other.p.goto(root+'records.html');
+  const restored=await other.p.evaluate(async content=>[(await LearningBackup.importText(content)).added,(await LearningBackup.importText(content)).skipped],file);
+  assert.deepEqual(restored,[1,1]);
+  await other.p.reload();
+  await tap(other.p,'.continue-lesson');
+  assert.equal(await other.p.inputValue('#draft'),'改成先甲再丙，最后乙。');
+  assert.equal((await read(other.p)).records[3].first.answer,'先试试甲 < 丙');
+  await other.c.close();
+  done('records, backup, clean device restore, repeated import ignored');
+  await p.evaluate(()=>navigator.serviceWorker.ready);
+  await c.setOffline(true);
+  await tap(p,'.continue-lesson');
+  assert.match(await text(p,'h2'),/换个地方/);
+  await section(p,1);
+  await p.reload();
+  assert.equal(await text(p,'#result'),'19:14');
+  await choose(p,'process','ABC');
+  assert.equal(await text(p,'#result'),'19:24');
+  assert.match(await text(p,'#offline-status'),/离线/);
+  await c.close();
+  done('offline re-entry from records, reload and recompute');
+  for(const [width,height] of [[1440,900],[1180,820],[820,1180],[1024,768],[768,1024]]){
+    const touch=width!==1440;
+    const {c,p}=await make({viewport:{width,height},hasTouch:touch,reducedMotion:'reduce'});
+    await p.goto(root+'downlink.html');
+    await fit(p);
+    await section(p,1);
+    const choice=p.locator('[data-row="process"][data-order="BAC"]');
+    if(touch)await choice.tap();else await choice.click();
+    assert.equal(await text(p,'#result'),'19:20'); // B 8-13, A 13-15, C 15-20
+    await fit(p);
+    await p.screenshot({path:path.join(out,width+'-lab.png')});
+    await section(p,2);await fit(p);
+    await tap(p,'#replay');
+    assert.equal(await text(p,'#play'),'播放');
+    await section(p,3);
+    for(let k=0;k<3;k++){await reveal(p,'hint'+k);await reveal(p,'solve'+k);}
+    await fit(p);
+    if(width===768)await p.locator('.ledger').screenshot({path:path.join(out,'cut.png')});
+    await c.close();done(width+'x'+height+' '+(touch?'touch':'desktop')+' / four stages and reduced motion');
+  }
+  const limited=await make({},()=>{Storage.prototype.setItem=()=>{throw new Error('quota');};});
+  await limited.p.goto(root+'downlink.html');
+  await section(limited.p,1);
+  await choose(limited.p,'receive','BCA');
+  await choose(limited.p,'process','BCA');
+  assert.equal(await text(limited.p,'#result'),'19:14');
+  assert.match(await text(limited.p,'#warning'),/没能保存/);
+  await limited.c.close();
+  done('failed storage does not block the lesson');
+  assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({root,checks,errors},null,2));
+}
+main().catch(e=>{console.error(e,errors);process.exitCode=1;}).finally(()=>browser?.close());
