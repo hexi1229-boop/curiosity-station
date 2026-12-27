@@ -67,6 +67,7 @@ test('every ordinary math path has one review, no extra lesson, and working offl
       for(const q of pair.filter(Boolean)){
         for(const key of ['scene','answer','why','bridge','hint'])assert.ok(q[key].trim(),id+' '+key);
         assert.ok(!scenes.has(q.scene));scenes.add(q.scene);
+        if(q.sketch)assert.deepEqual(q.size,read(q.sketch).match(/viewBox="0 0 (\d+) (\d+)"/).slice(1).map(Number));
         for(const [src,alt]of [[q.sketch,q.alt],[q.figure,q.caption]])if(src){
           assert.ok(alt&&sw.includes("'"+src+"'"),id);assert.match(read(src),/<svg/);
         }

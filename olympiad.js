@@ -71,9 +71,11 @@
     const section=el('div','om-workspace'),surface=el('div','om-surface');
     if(task.sketch){
       const image=el('img','om-material');
-      image.src=task.sketch;image.alt=task.alt;
+      // Reserve the SVG's real aspect ratio before the first network response.
+      if(task.size)[image.width,image.height]=task.size;
+      image.alt=task.alt;
       image.onerror=()=>{image.replaceWith(el('p','om-alt',task.alt));};
-      surface.append(image);
+      image.src=task.sketch;surface.append(image);
     }
     section.append(surface);
     if(!task.draw)return section;

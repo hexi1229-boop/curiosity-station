@@ -189,3 +189,19 @@ test('offline drawing, solution figure and later retrieval all work on a visited
   await unseen(p,cards.journey[1]);await verify(p,cards.journey[1]);
   await close(p);await p.reload();assert.equal(await p.isVisible('.om-home'),false);
 });
+test('on a slow first visit the diagram reserves its space and the drawing controls stay put',async t=>{
+  const p=await open(t,820,1180);
+  const q=cards.journey[0];
+  let release;
+  const hold=new Promise(resolve=>{release=resolve;});
+  await p.route('**/'+q.sketch,async route=>{await hold;await route.continue();});
+  await visit(p,paths.journey);
+  const request=p.waitForRequest(r=>r.url().endsWith(q.sketch));
+  await p.click('.om-open');await request;
+  const image=p.locator('.om-material'),pen=p.locator('.om-pen');
+  const before=await pen.boundingBox(),height=(await image.boundingBox()).height;
+  release();await image.evaluate(img=>img.decode());
+  const after=await pen.boundingBox();
+  assert.ok(height>100,'collapsed first frame: '+height);
+  assert.ok(Math.abs(after.y-before.y)<1,'drawing tools moved by '+(after.y-before.y)+' px');
+});

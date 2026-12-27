@@ -207,7 +207,7 @@ test('PWA update: previous runtime entry and draft survive, fresh units and back
   await p.goto(root+path);
   await p.fill('#exam-answer','５０°');
   await p.evaluate(async()=>{
-    const old=await caches.open('curiosity-station-v224');
+    const old=await caches.open('curiosity-station-v225');
     await old.put('learning-backup.js',new Response('stale'));
     await old.put('previous-runtime.html',new Response('saved lesson'));
   });
@@ -221,7 +221,7 @@ test('PWA update: previous runtime entry and draft survive, fresh units and back
       current:(await (await active.match('learning-backup.js'))?.text())?.includes('LearningBackup')};
   });
   assert.equal(cachesAfter.keys.length,1);
-  assert.notEqual(cachesAfter.keys[0],'curiosity-station-v224');
+  assert.notEqual(cachesAfter.keys[0],'curiosity-station-v225');
   assert.equal(cachesAfter.old,'saved lesson');
   assert.equal(cachesAfter.current,true);
   t.diagnostic('active cache '+cachesAfter.keys[0]);

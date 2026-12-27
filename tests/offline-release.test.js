@@ -10,7 +10,7 @@ function worker(){
 }
 test('the single release cache contains the complete portal, backup and units helper under the original PWA identity',()=>{
   const {name,core}=vm.runInContext('({name:CACHE,core:CORE_FILES})',worker());
-  assert.equal(name,'curiosity-station-v225');
+  assert.equal(name,'curiosity-station-v226');
   assert.equal(new Set(core).size,core.length);
   for(const file of ['./','index.html','app.webmanifest','learning-feedback.js','learning-backup.js','answer-units.js','olympiad.css','olympiad.js','olympiad-counting.js','olympiad-motion.js','olympiad-numbers.js'])
     assert.ok(core.includes(file),file);
