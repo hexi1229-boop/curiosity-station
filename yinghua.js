@@ -261,6 +261,7 @@
       <div class="turn"><button data-jump="${i-1}" ${i===0?'disabled':''}>← 上一题</button><a href="records.html">学习记录</a>
       ${i===total-1&&!solo?'<button class="go" data-action="transfer">进入独立迁移　→</button>':
         `<button class="go" data-jump="${(i+1)%total}">${i===total-1?'回到第 1 题':'下一题'}　→</button>`}</div>`;
+    if(run.stopped==null&&!solo)root.OlympiadReview?.(log,'yinghua',stage);
     const details=$('details.worked');
     if(details)details.addEventListener('toggle',()=>{
       if(!details.isConnected||details.open===study.worked)return;

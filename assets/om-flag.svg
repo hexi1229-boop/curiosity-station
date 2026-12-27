@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 211" font-family="system-ui,sans-serif" fill="#1b453a" text-anchor="middle" font-size="16">
+  <title>两片三角旗同高，按面积分出两段底边的比</title>
+  <path fill="#f8ead0" d="M152 26 52 158H196Z"/>
+  <path fill="#d4eee1" d="M152 26 196 158H388Z"/>
+  <g stroke="#295b50" fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M152 26 52 158H388Z M152 26 196 158"/>
+    <path d="M152 26V158" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <path d="M152 148H162V158" stroke-width="1.5"/>
+  </g>
+  <text x="152" y="18">A</text><text x="36" y="164">B</text><text x="196" y="177">D</text><text x="404" y="164">C</text>
+  <text x="120" y="124" font-size="20" font-weight="600">36</text>
+  <text x="249" y="124" font-size="20" font-weight="600">48</text>
+  <g fill="none" stroke-width="2"><path d="M52 184v6h144v-6" stroke="#996118"/><path d="M196 184v6h192v-6" stroke="#206949"/></g>
+  <text x="124" y="208">3 份</text><text x="292" y="208">4 份</text>
+  <path d="M151 73H75" stroke="#405c56"/><text x="49" y="78">同高</text>
+</svg>

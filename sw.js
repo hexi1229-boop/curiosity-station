@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v223`;
+const CACHE = `${CACHE_PREFIX}v224`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -19,6 +19,8 @@ const CORE_FILES = [
   'learning-feedback.js',
   'learning-backup.js',
   'answer-units.js',
+  'olympiad.css','olympiad.js','olympiad-counting.js','olympiad-motion.js','olympiad-numbers.js',
+  'assets/om-flag.svg','assets/om-field.svg','assets/om-ring.svg',
   'records.js',
   'app.webmanifest',
   'assets/icon.svg',

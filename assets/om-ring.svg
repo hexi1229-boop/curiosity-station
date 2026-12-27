@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 200" font-family="system-ui,sans-serif" text-anchor="middle" fill="#204d42">
+  <title>每圈顶端为一号，顺时针编号。上排一号亮两种，下排一号灭五种。</title>
+  <defs><g id="ring" fill="#fffefa" stroke="#93aa9f" stroke-width="1.5">
+    <circle cx="0" cy="0" r="27" fill="none"/>
+    <circle cx="0" cy="-27" r="9"/>
+    <circle cx="27" cy="0" r="9"/>
+    <circle cx="0" cy="27" r="9"/>
+    <circle cx="-27" cy="0" r="9"/>
+  </g></defs>
+  <text x="52" y="55">1 号亮</text><text x="52" y="157">1 号灭</text>
+  <g transform="translate(141 48)"><use href="#ring"/>
+    <circle cx="0" cy="-27" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <text x="27" y="4" font-size="12">2</text>
+    <text x="0" y="31" font-size="12">3</text>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(227 48)"><use href="#ring"/>
+    <circle cx="0" cy="-27" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <text x="27" y="4" font-size="12">2</text>
+    <circle cx="0" cy="27" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="0" y="31" font-size="12">3</text>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(141 148)"><use href="#ring"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <text x="27" y="4" font-size="12">2</text>
+    <text x="0" y="31" font-size="12">3</text>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(227 148)"><use href="#ring"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <circle cx="27" cy="0" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="27" y="4" font-size="12">2</text>
+    <text x="0" y="31" font-size="12">3</text>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(313 148)"><use href="#ring"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <text x="27" y="4" font-size="12">2</text>
+    <circle cx="0" cy="27" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="0" y="31" font-size="12">3</text>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(399 148)"><use href="#ring"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <text x="27" y="4" font-size="12">2</text>
+    <text x="0" y="31" font-size="12">3</text>
+    <circle cx="-27" cy="0" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+  <g transform="translate(485 148)"><use href="#ring"/>
+    <text x="0" y="-23" font-size="12">1</text>
+    <circle cx="27" cy="0" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="27" y="4" font-size="12">2</text>
+    <text x="0" y="31" font-size="12">3</text>
+    <circle cx="-27" cy="0" r="10" stroke="#a76911" stroke-width="2" fill="#ffcd57"/>
+    <text x="-27" y="4" font-size="12">4</text>
+  </g>
+</svg>

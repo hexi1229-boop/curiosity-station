@@ -8,7 +8,7 @@ const report={checks:[],errors:[]};let browser;
 async function run(name,fn){await fn();report.checks.push(name);console.log('PASS '+name);}
 async function setup(id,index=0,state={},extra={}){
  const c=await browser.newContext({serviceWorkers:'block',viewport:{width:1366,height:900}}),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>report.errors.push(id+': '+e.message));await p.goto(base+id+'.html');
- await p.evaluate(({id,index,state,key,extra})=>{localStorage.clear();const L=window[key],f=LearningFeedback.create(extra.title||(L?L.title:'9 个果子，只称 2 次？'),L?L.tasks:Array.from({length:5},(_,i)=>({title:"验收初始化环节 "+(i+1)})),true);for(let i=0;i<index;i++)f.finish(i);f.point({[id]:state});if(extra.answer)f.submit(index,extra.answer,false,extra.reason||'');},{id,index,state,key:keys[id],extra});await p.reload();return {c,p};
+ await p.evaluate(({id,index,state,key,extra})=>{localStorage.clear();const L=window[key];if(id==='stairs'&&extra.answer)L.tasks[2].context='用长度 1 或 2 的砖铺满 5 格长条。';const f=LearningFeedback.create(extra.title||(L?L.title:'9 个果子，只称 2 次？'),L?L.tasks:Array.from({length:5},(_,i)=>({title:"验收初始化环节 "+(i+1)})),true);for(let i=0;i<index;i++)f.finish(i);f.point({[id]:state});if(extra.answer)f.submit(index,extra.answer,false,extra.reason||'');},{id,index,state,key:keys[id],extra});await p.reload();return {c,p};
 }
 const session=(p,id)=>p.evaluate(id=>LearningFeedback.history().find(s=>s.courseId===id),id);
 async function noOverflow(p){assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');}
@@ -23,7 +23,7 @@ async function capture(p,name,selector){await p.locator(selector).scrollIntoView
   await p.locator('[data-choice="parity"]').click();await p.locator('[data-choice="one"]').click();await p.locator('[data-submit]').click();await p.locator('[data-next]').click();for(let i=0;i<4;i++)await p.locator('[data-jump="2"]').click();await p.locator('[data-choice="eleven"]').click();await p.locator('[data-submit]').click();await p.locator('[data-next]').first().click();const s=await session(p,'parity');assert.ok(s.records.every(r=>r.done));assert.deepEqual(s.records[0].first,first);await c.close();
  });
  for(const config of [
-  {id:'stairs',input:'#tile-answer',reason:'#tile-reason',right:'8',wrong:'7',proof:'.stair-response',leak:/按最右端一块砖分：|长 1 留下 4 格|每格选一种砖/},
+  {id:'stairs',input:'#tile-answer',reason:'#tile-reason',right:'6',wrong:'8',proof:'.stair-response',leak:/按最右端一块砖分：|长 1 留下 4 格|每格选一种砖/},
   {id:'pigeonhole',input:'#people',reason:'#transfer-reason',right:'11',wrong:'10',proof:'.coin-response',leak:/把队员按报名的星期几分成|每位队员各是一类|目标是 3 人，所以分成/}
  ])for(const mode of ['correct','wrong-then-revise','hint','unsure'])await run(config.id+': '+mode+' without a supplied classification',async()=>{
   const {id,input,reason,right,wrong,proof,leak}=config,{c,p}=await setup(id,2);assert.doesNotMatch(await p.locator('body').innerText(),leak);assert.equal(await p.locator('[data-choice]').count(),0);assert.equal(await p.locator(proof).count(),0);

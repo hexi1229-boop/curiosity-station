@@ -4,3 +4,6 @@
 @media(prefers-reduced-motion:reduce){.stair-robot,.stair-flag{transition:none}.stair-sprite.jumping{animation:none}.stair-main *{scroll-behavior:auto!important}}
 
 .stair-sequence-arrow{font-size:13px;color:#547569}.stair-group .stair-chip{min-width:26px;padding:2px 6px}
+.stair-strip.has-joint{position:relative}
+.stair-strip.has-joint::after{content:"";position:absolute;top:0;bottom:0;left:40%;transform:translateX(-50%);border-left:4px dashed #993d25;box-shadow:0 0 0 2px #fff9ed;pointer-events:none}
+.stair-rule .stair-joint{display:block;margin-top:8px;color:#7a311f}

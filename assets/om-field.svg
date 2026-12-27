@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 240" font-family="system-ui,sans-serif" fill="#193d35" text-anchor="middle" font-size="17">
+  <title>沿对角线 BD 两侧的面积比为二比三，靠 A 一侧是十加八</title>
+  <path fill="#d4eee1" d="M36 133 116 23 215 221Z"/>
+  <path fill="#f8ead0" d="M116 23 373.5 133 215 221Z"/>
+  <path fill="none" stroke="#295b50" stroke-linejoin="round" stroke-width="2.4" d="M36 133 116 23 373.5 133 215 221Z M36 133H373.5 M116 23 215 221"/>
+  <text x="19" y="138">A</text><text x="116" y="17">B</text><text x="390" y="139">C</text><text x="215" y="238">D</text>
+  <text x="181" y="124" font-size="15">O</text>
+  <g font-size="21" font-weight="600"><text x="110" y="103">10</text><text x="227" y="103">15</text><text x="147" y="167">8</text><text x="249" y="167">12</text></g>
+  <text x="333" y="45">10 ∶ 15</text><text x="333" y="68">＝ 2 ∶ 3</text>
+  <text x="335" y="194">8 ∶ 12</text><text x="335" y="217">＝ 2 ∶ 3</text>
+</svg>
