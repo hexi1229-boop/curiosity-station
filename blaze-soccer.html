@@ -9,7 +9,7 @@
 [hidden]{display:none!important}
 body{margin:0;display:grid;place-items:center;height:100dvh;background:#060e20;color:white;overflow:hidden;font:700 16px var(--face);user-select:none}
 #game{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;container-type:size;background:#1663df}
-section,.backdrop,canvas,#shade{position:absolute;inset:0;width:100%;height:100%}
+section,.backdrop,#pitch,#shade{position:absolute;inset:0;width:100%;height:100%}
 button{color:inherit;border:none;background:none;font:inherit;padding:0;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 button:focus-visible{outline:.21cqw solid white;outline-offset:.25cqw}
 svg{display:block;shape-rendering:crispEdges;flex-shrink:0}
@@ -21,7 +21,7 @@ svg{display:block;shape-rendering:crispEdges;flex-shrink:0}
 .stars i:nth-child(3){left:32%;top:6.5%;animation-delay:-1.8s;width:1.1cqw}
 @keyframes twinkle{0%,65%,100%{opacity:0;transform:scale(.25)}84%{opacity:1;transform:scale(1.1)}}
 .choices{display:flex;flex-direction:column;align-items:stretch;gap:1.13cqw;width:25cqw}
-#titleScreen .choices{position:absolute;top:41%;left:10.5%}
+#titleScreen .choices{position:absolute;top:38.4%;left:10.5%;gap:1cqw}
 .choices button,.back{
   --base:#13275c;position:relative;height:5.12cqw;display:flex;align-items:center;justify-content:center;
   transform:skewX(-10deg);border:.33cqw solid var(--ink);background:linear-gradient(#233f82 0 7%,var(--base) 7% 89%,#0b1942 89%);
@@ -37,8 +37,8 @@ svg{display:block;shape-rendering:crispEdges;flex-shrink:0}
 .choices .picked:after{right:calc(100% + 1.86cqw);width:1.87cqw;height:2.28cqw;clip-path:polygon(0 0,23% 0,23% 11%,42% 11%,42% 22%,61% 22%,61% 33%,80% 33%,80% 44%,100% 44%,100% 56%,80% 56%,80% 67%,61% 67%,61% 78%,42% 78%,42% 89%,23% 89%,23% 100%,0 100%);background:linear-gradient(#fff484 0 40%,#ffdd2b 40% 68%,#ffac17 68%);animation:nudge .65s steps(2) infinite}
 @keyframes nudge{50%{margin-right:.4cqw}}
 #titleScreen .picked{transform:translateX(.7cqw) skewX(-10deg) scale(1.045)}
-#titleScreen .choices button{padding-left:2.2cqw}
-#level{position:absolute;top:77.3%;left:13.9%;width:18.2%;height:3.32cqw;display:flex;align-items:center;justify-content:space-between;color:#dbeeff;background:#081433f2;box-shadow:inset 0 .13cqw #44568c,0 .2cqw 0 #030922;border:.22cqw solid var(--ink);font-size:1.38cqw;letter-spacing:.12cqw}
+#titleScreen .choices button{padding-left:2.2cqw;height:4.7cqw;font-size:1.92cqw}
+#level{position:absolute;top:81%;left:13.9%;width:18.2%;height:3.32cqw;display:flex;align-items:center;justify-content:space-between;color:#dbeeff;background:#081433f2;box-shadow:inset 0 .13cqw #44568c,0 .2cqw 0 #030922;border:.22cqw solid var(--ink);font-size:1.38cqw;letter-spacing:.12cqw}
 #level button{color:var(--gold);font-size:1.4cqw;padding:0 .65cqw;height:100%;width:22%}
 #level button:hover{color:white;background:#385cb7}
 #level strong{color:var(--gold)}
@@ -65,17 +65,24 @@ kbd{justify-content:center;display:inline-flex;padding:0 .45cqw;min-width:1.88cq
 time{font:bold 2.63cqw/1 monospace;color:var(--gold);width:10.4cqw;text-align:center}
 time.urgent{color:#ff715a}
 .boost,#pause{position:absolute;top:4%;height:2.52cqw;background:#071430eb;border:.2cqw solid #060e29;font:900 1.26cqw/1 var(--face);box-shadow:inset 0 .12cqw #4572a8,0 .13cqw #0714298c}
-.boost{gap:.52cqw;padding:0 .69cqw;color:#ffe354}
-.boost span{font-size:1.05cqw;color:white}
-#boost0{left:2%}#boost1{right:6.8%;color:#7ae1ff}
-.boost i{width:6cqw;height:.84cqw;background:repeating-linear-gradient(90deg,transparent 0 17%,#0a1533 17% 20%),linear-gradient(90deg,currentColor 0 var(--ready,100%),#354669 var(--ready,100%))}
+.boost{padding:0 .69cqw;color:#ffe354;top:2.2%;height:4.66cqw;gap:.6cqw}
+#boost0{left:1.4%}#boost1{right:6.2%;color:#7ae1ff}
+.boost canvas,#lineup canvas{image-rendering:pixelated;width:3.5cqw;height:3.5cqw}
+.boost b,.boost strong{display:block;font-size:1.08cqw}
+.boost b{margin-bottom:.33cqw;color:white}
+.boost strong{font-size:1.27cqw;letter-spacing:.08cqw}
+.boost span{font-size:.87cqw;margin-left:.35cqw}
+.boost i{display:block;margin-top:.5cqw;width:4.75cqw;height:.84cqw;background:repeating-linear-gradient(90deg,transparent 0 17%,#0a1533 17% 20%),linear-gradient(90deg,currentColor 0 var(--ready,100%),#354669 var(--ready,100%))}
 #pause{right:2%;width:3.16cqw;font-size:1.03cqw;text-indent:.25cqw}
 #pause:hover{color:var(--gold)}
 .play footer{height:3.1cqw;padding:0 2cqw;font-size:1.05cqw}
 .play #hints,.play .tools{gap:1.35cqw}
 .play kbd{font-size:1cqw;height:1.45cqw;min-width:1.6cqw}
 #signal{position:absolute;top:25%;left:50%;transform:translateX(-50%) skew(-10deg);padding:.24cqw 2.2cqw .41cqw;background:var(--ink);color:var(--gold);border:.21cqw solid #feffdc;box-shadow:0 .43cqw var(--ink);font-size:2.2cqw;letter-spacing:.14cqw;animation:pop .19s steps(5)}
-#signal.fire{top:12.7%;color:#fff695;font-weight:1000;font-size:1.65cqw;border-color:#ffe444;background:#e13314;text-shadow:.13cqw .14cqw #8e1b23;box-shadow:0 .25cqw #720c20}
+#signal.special{top:12.1%;display:flex;align-items:center;gap:1cqw;color:var(--accent);font-weight:1000;font-size:1.82cqw;border-color:var(--accent);background:linear-gradient(95deg,#0a102b,#182e5d);text-shadow:.13cqw .14cqw #000;box-shadow:0 .25cqw #0c1937;padding:.22cqw 1.6cqw .22cqw .6cqw;white-space:nowrap}
+#signal.special canvas{width:3.55cqw;height:3.55cqw;image-rendering:pixelated;transform:skew(10deg)}
+#signal.special span{font-size:1.1cqw;color:white}
+#signal.saved{top:29%;font-size:1.7cqw}
 #signal.goal{top:32%;font:1000 6.3cqw/.98 "Arial Black",Impact,sans-serif;letter-spacing:.1cqw;padding:.92cqw 3cqw 1.1cqw;text-shadow:0 .35cqw #eb381d;white-space:nowrap}
 #signal small{display:block;text-align:center;font:900 1.54cqw/1.3 var(--face);letter-spacing:.18cqw;color:white;text-shadow:none;margin-top:.64cqw}
 @keyframes pop{from{transform:translateX(-50%) skew(-10deg) scale(.6)}}
@@ -106,6 +113,21 @@ td kbd{padding:0 .39cqw}
 #report{width:100%;margin:.88cqw 0 1.48cqw}
 #report div{display:grid;grid-template-columns:1fr 1fr 1fr;place-items:center;color:#bcd7ff;line-height:1.76}
 #report b{color:white;font-family:monospace}
+.practice #signal.special{top:20%}
+.practice .boost,.practice .board,.practice #pause{display:none}
+#lab{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:9.8cqw;padding:0 2.6cqw;background:#081534f5;border-bottom:.26cqw solid #385a9b}
+.lab-title{font-size:2.38cqw;letter-spacing:.12cqw;transform:skew(-12deg);color:#fff056;text-shadow:.16cqw .22cqw #bc3a1e;font-weight:900}
+#lab>button{font-size:1.3cqw;color:#e7f5ff;padding:.82cqw 1cqw;background:#142d64;border:.16cqw solid #82a7ce}
+#lineup{display:flex;gap:.63cqw}
+#lineup button{font-size:1.04cqw;width:7.15cqw;padding:.35cqw 0 .6cqw;display:flex;flex-direction:column;align-items:center;border:.2cqw solid #0c143a}
+#lineup button:nth-child(5){margin-left:1.1cqw}
+#lineup canvas{width:4.2cqw;height:4.2cqw;margin-bottom:.21cqw}
+#lineup button[aria-pressed=true],#lineup button:hover{outline:.25cqw solid var(--gold);color:#fff48b}
+#lesson{position:absolute;top:45cqw;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:1.6cqw;border:.25cqw solid #080f29;box-shadow:inset 0 0 0 .11cqw #476faa,0 .3cqw #06132c80;background:#081236f2;width:79cqw;padding:1.1cqw 1.4cqw;font-size:1.29cqw}
+#lesson b{font-size:1.9cqw;transform:skew(-10deg);white-space:nowrap}
+#lesson button{min-width:10.6cqw;background:var(--gold);color:var(--ink);padding:.69cqw .9cqw;font-weight:900;box-shadow:0 .28cqw #fa8a13}
+#lesson button:disabled{opacity:.58;cursor:default}
+#lesson button kbd{margin-left:.3cqw}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 </head>
@@ -149,6 +171,7 @@ td kbd{padding:0 .39cqw}
     <nav class="choices" aria-label="模式选择">
       <button data-action="solo" class="picked"><svg><use href="#pad"/></svg>单人挑战</button>
       <button data-action="duel"><svg><use href="#players"/></svg>双人对战</button>
+      <button data-action="practice"><svg><use href="#flame"/></svg>绝招试踢</button>
       <button data-action="help"><svg><use href="#book"/></svg>操作指南</button>
     </nav>
     <div id="level">
@@ -164,8 +187,14 @@ td kbd{padding:0 .39cqw}
       <time id="clock">02:00</time>
       <div class="blue"><b id="score1">0</b>闪电队<svg><use href="#bolt"/></svg></div>
     </div>
-    <div id="boost0" class="boost">1P <span>冲刺</span><i></i></div>
-    <div id="boost1" class="boost">2P <span>冲刺</span><i></i></div>
+    <div id="boost0" class="boost"><canvas width="20" height="20"></canvas><div><b></b><strong></strong></div><span>冲刺<i></i></span></div>
+    <div id="boost1" class="boost"><canvas width="20" height="20"></canvas><div><b></b><strong></strong></div><span>冲刺<i></i></span></div>
+    <div id="lab" hidden>
+      <div class="lab-title">绝招试踢</div>
+      <nav id="lineup" aria-label="选择试踢球员"></nav>
+      <button data-action="home">返回主菜单</button>
+      <div id="lesson"><b></b><span></span><button data-action="strike">试一脚 <kbd>J</kbd></button></div>
+    </div>
     <button data-action="pause" id="pause" aria-label="暂停比赛">▌▌</button>
     <div id="signal" aria-live="polite" hidden></div>
   </section>
@@ -183,8 +212,8 @@ td kbd{padding:0 .39cqw}
           <tr><th>冲刺</th><td><kbd>L</kbd></td><td><kbd>3</kbd> 或 <kbd>/</kbd></td></tr>
         </tbody>
       </table>
-      <div class="technique"><svg><use href="#flame"/></svg><p><b>火焰射门</b>　带球时按住射门键，蓄满松开。<br>按上、下瞄准门角，冲到禁区附近再射，连门将也能撞飞！</p></div>
-      <p class="aside">单人也可用方向键移动。门将自动扑救和开球，传球后自动换人。</p>
+      <div class="technique"><svg><use href="#flame"/></svg><p><b>个人必杀</b>　按住射门键，蓄满松开。上、下瞄准门角。<br><b>凌空接力</b>　传球后，球到脚前按射门键，接球队员直接出招！</p></div>
+      <p class="aside">单人也能用方向键。开球试试 S + K 传给 9 号，接着按 J 倒挂金钩。</p>
       <button class="back" data-action="back">返 回 <kbd>ESC</kbd></button>
     </section>
     <section id="paused" class="panel" hidden>
@@ -237,7 +266,15 @@ window.Sound = (() => {
     whistle: [6.03, 6.71, 1,    .55],
     dash:    [7.99, 8.33, 1.60, .55],
     tackle:  [7.99, 8.65, 1.25, .75],
-    fire:    [7.99, 8.88, .92,  .93]
+    fire:    [7.99, 8.88, .92,  .93],
+    curve:   [7.99, 8.48, 1.38, .72],
+    meteor:  [0,     .47, 1.04, .65],
+    quake:   [1.985, 2.6, .68,  .85],
+    impact:  [1.985, 2.3, 1.34, .72],
+    bolt:    [7.99, 8.66, 1.72, .86],
+    phantom: [0,     .46, .76,  .59],
+    shark:   [7.99, 8.78, .72,  .83],
+    disk:    [0,     .47, 1.31, .63]
   };
   // A small pool lets a kick overlap the whistle, even from a file: URL.
   const voices = [cues, cues.cloneNode(), cues.cloneNode(), cues.cloneNode()];
@@ -278,6 +315,105 @@ window.Sound = (() => {
 
 </script>
 <script>
+// Shared by matches, the HUD and the hands-on shooting range.
+const ShotBook = (() => {
+  const roster = [
+    {team:0,number:10,player:'阿烈',id:'fire',name:'烈焰重炮',color:'#ff813b',speed:401,charge:.65,
+      tip:'带球冲近球门，正面轰飞门将。离得太远，威力会减弱。'},
+    {team:0,number:7,player:'小岚',id:'curve',name:'回风弯刀',color:'#56f7cd',speed:286,charge:.54,
+      tip:'从边路绕过正面拦截，再兜向远角。按上或下选择落点。'},
+    {team:0,number:9,player:'星仔',id:'meteor',name:'流星倒钩',color:'#ffe558',speed:268,charge:.73,
+      tip:'倒挂金钩越过人墙，门前急坠。最适合接队友的传球。'},
+    {team:0,number:3,player:'大岩',id:'quake',name:'地裂跳弹',color:'#ffbb6b',speed:327,charge:.8,
+      tip:'从后场踢出两次弹跳的岩球，落地震倒对手，最后贴地钻门。'},
+    {team:1,number:10,player:'阿迅',id:'bolt',name:'闪电折线',color:'#70e7ff',speed:372,charge:.57,
+      tip:'两次突然变向，甩开追兵。注意防守球员可以截住转折点。'},
+    {team:1,number:7,player:'影子',id:'phantom',name:'幻影分身',color:'#ce98ff',speed:283,charge:.63,
+      tip:'幻影把门将骗向另一边，真球在最后一刻切向门角。'},
+    {team:1,number:9,player:'阿鲨',id:'shark',name:'鲨鱼破浪',color:'#55bcff',speed:310,charge:.72,
+      tip:'潜入草皮穿过防线，跃出时撞翻对手。起脚时最怕被贴身堵截。'},
+    {team:1,number:3,player:'铁磁',id:'disk',name:'磁暴飞轮',color:'#ff8cda',speed:298,charge:.77,
+      tip:'飞轮先在空中悬停，再加速飞向门角。抓住停顿就能拦截。'}
+  ];
+  const lookup = p => roster.find(s=>s.team===p.team && s.number===p.number);
+
+  function launch(p, aim, line, mid) {
+    const s = p.skill;
+    const dx = line-p.x;
+    const far = p.y < mid ? 1 : p.y > mid ? -1 : (p.team ? 1 : -1);
+    const corner = ['curve','phantom','bolt','disk','shark','quake'].includes(s.id);
+    const side = Math.sign(aim) || far;
+    const dy = mid + (aim || corner ? side * 33 : 0) - p.y;
+    const length = Math.hypot(dx,dy);
+    const flight = Math.max(.53, Math.min(1.7,length/s.speed+.15));
+    return {x:p.x,y:p.y,dx,dy,side,flight,volley:p.volley,
+      width:Math.min(67,length*.32), height:Math.min(1,length/100)};
+  }
+
+  // Move the actual ball. Its height, changing velocity and lateral position govern collisions.
+  function advance(b,dt,pitch) {
+    const path=b.path;
+    const u=b.progress=Math.min(1,b.progress+dt/path.flight);
+    let q=u, bend=0, height=0;
+    const arc=Math.sin(Math.PI*u);
+    switch(b.special) {
+      case 'fire':
+        height=arc*8;
+        break;
+      case 'curve':
+        bend=-arc*(.65+.56*u);
+        height=arc*10;
+        break;
+      case 'meteor':
+        height=60*Math.sin(Math.PI*Math.pow(u,path.volley ? 2.85 : 2.25));
+        break;
+      case 'quake':
+        // Two low flights with distinct landing impacts, then a skid.
+        bend=.48*Math.sin(Math.PI*u*2);
+        height=u<.7 ? 18*Math.abs(Math.sin(Math.PI*2*u/.7)) : 0;
+        break;
+      case 'bolt':
+        bend=u<.23 ? u*2.8 : u<.64 ? .644-(u-.23)*3.2 : -.668*(1-u)/.36;
+        height=6*arc;
+        break;
+      case 'phantom':
+        bend=-.65*arc*arc;
+        height=arc*4;
+        break;
+      case 'shark':
+        if (u>.7) height=22*Math.sin(Math.PI*(u-.7)/.3);
+        bend=.46*Math.sin(u*2*Math.PI);
+        break;
+      case 'disk':
+        q=u<.3 ? u*1.27 : u<.58 ? .381+(u-.3)*.09 : .4062+(u-.58)*.5938/.42;
+        height=10*arc;
+        bend=-.72*arc;
+        break;
+    }
+    // End just behind the goal line. The usual posts/bar check still decides the goal.
+    const x=path.x+path.dx*q+(u===1 ? Math.sign(path.dx)*.5 : 0);
+    const y=Math.min(pitch.bottom-1,Math.max(pitch.top+1,
+      path.y+path.dy*q+path.width*path.side*bend));
+    const z=height*path.height+(path.volley ? 12 : 2)*Math.max(0,1-u*5);
+    b.vx=(x-b.x)/dt; b.vy=(y-b.y)/dt; b.vz=(z-b.z)/dt;
+    b.x=x; b.y=y; b.z=z;
+  }
+
+  function breaksThrough(b,p,keeperRange) {
+    if (!p.keeper) {
+      if (b.special==='quake') return b.z<6;
+      if (b.special==='shark') return b.progress>.7;
+      return b.special==='fire' || (b.special==='disk' && b.progress>.58);
+    }
+    // Only the captain can overpower a squarely positioned keeper at close range.
+    return b.special==='fire' && (b.travel<keeperRange || Math.abs(b.y-p.y)>9);
+  }
+  return {roster,lookup,launch,advance,breaksThrough};
+})();
+if (typeof module!=='undefined') module.exports=ShotBook;
+
+</script>
+<script>
 // One simulation tick is 1/120 s. Feet and ball ground positions use the same pitch coordinates.
 const Pitch = Object.freeze({left:43, right:597, top:83, bottom:333, mid:208, halfGoal:44, bar:24});
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -285,7 +421,9 @@ const distance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
 const direction = team => team === 0 ? 1 : -1;
 const goalX = team => team === 0 ? Pitch.right : Pitch.left;
 const emptyInput = Object.freeze({x:0,y:0});
-const fullPower = .58, dashCooldown = 1.8;
+const Skills = typeof module === 'undefined' ? ShotBook : require('./shots');
+const dashCooldown = 1.8;
+const pace = .86;
 const tick = 1/120;
 const timers = ['down','dash','slide','recover','dive','kick','guard','cooldown'];
 
@@ -295,7 +433,7 @@ class Match {
     this.level = level;
     this.emit = emit;
     this.score = [0,0];
-    this.stats = [0,1].map(() => ({shots:0, saves:0, steals:0, fire:0}));
+    this.stats = [0,1].map(() => ({shots:0, saves:0, steals:0, specials:0, volleys:0}));
     this.time = 120;
     this.elapsed = 0;
     this.kickoff(0);
@@ -313,8 +451,9 @@ class Match {
         const p = {
           team:side, number, keeper:number === 1, x:320 + x*d, y:208 + y*d, facing:d,
           vx:0, vy:0, step:0, down:0, slide:0, kick:0, dive:0, dash:0, cooldown:0,
-          charge:0, guard:0, recover:0, carrying:0, celebrate:false
+          charge:0, guard:0, recover:0, carrying:0, lastShot:-Infinity, celebrate:false
         };
+        p.skill = Skills.lookup(p);
         this.players.push(p);
         return p;
       };
@@ -322,9 +461,10 @@ class Match {
               make(9,-107,76),make(3,-191,0),make(1,-255,0)];
     });
     this.active = this.sides.map(s => s[0]);
+    this.windup = 0;
     this.ball = {x:320,y:208,z:0,vx:0,vy:0,vz:0,angle:0,owner:this.active[team],
-      receiver:null, last:null, shot:false, fire:false, travel:0};
-    this.ball.owner.guard = 1.32;
+      receiver:null, last:null, shot:false, special:null, travel:0};
+    this.ball.owner.guard = 1.54;
   }
 
   // All changes of possession pass through here, including a keeper catching a shot.
@@ -336,9 +476,9 @@ class Match {
       this.emit('block',p);
       p.dive = .23;
     }
-    Object.assign(b,{owner:p,receiver:null,shot:false,fire:false,vx:0,vy:0,vz:0,z:0});
+    Object.assign(b,{owner:p,receiver:null,firstTouch:null,shot:false,special:null,path:null,progress:0,vx:0,vy:0,vz:0,z:0});
     p.carrying = 0;
-    p.guard = .82;
+    p.guard = .99;
     p.charge = p.slide = 0;
     if (!p.keeper) this.active[p.team] = p;
   }
@@ -356,48 +496,57 @@ class Match {
     return target;
   }
 
-  kickBall(p, input, pass = false) {
+  kickBall(p, input, pass = false, volley = false) {
     const b = this.ball, d = direction(p.team);
     const target = pass && this.passTarget(p,input);
     if (pass && !target && !p.keeper) return;
-    const fire = !target && p.charge >= fullPower;
+    const special = !target && p.skill && (volley || p.charge >= p.skill.charge) ? p.skill.id : null;
+    p.specialKick = !!special;
+    p.volley = volley;
     let dx,dy,speed;
     if (target) {
       dx = target.x - p.x; dy = target.y - p.y;
-      speed = Math.max(295,Math.hypot(dx,dy)*1.65);
+      speed = Math.max(258,Math.hypot(dx,dy)*1.48);
       this.active[p.team] = target;
     } else {
       dx = goalX(p.team)-p.x;
       dy = Pitch.mid + Math.sign(input.y)*32 - p.y;
-      speed = fire ? 510 : 308 + p.charge*120;
+      speed = special ? p.skill.speed : 273 + p.charge*90;
+      p.lastShot = this.elapsed;
       this.stats[p.team].shots++;
-      if (fire) this.stats[p.team].fire++;
+      if (special) this.stats[p.team].specials++;
+      if (volley) this.stats[p.team].volleys++;
     }
     const len = Math.max(1,Math.hypot(dx,dy));
     // A lofted throw drops to chest height as it reaches the receiver.
     const lob = target && p.keeper;
     const lift = lob ? 170*len/speed : 29;
     p.facing = Math.sign(dx) || d;
-    p.kick = .21;
+    p.kick = special ? .54 : .24;
     p.charge = p.dash = 0;
     // Launch at the player's feet. The first tick beyond the line still has to pass the posts.
-    Object.assign(b,{owner:null, last:p, receiver:target || null, x:p.x,y:p.y,z:lob ? 11 : target ? 0 : 2,
-      vx:speed*dx/len,vy:speed*dy/len,vz:target ? lift : fire ? 93 : 67,
-      shot:!target,fire,travel:0});
-    this.emit(target ? 'pass' : fire ? 'fire' : 'kick',p);
+    Object.assign(b,{owner:null, last:p, receiver:target || null, x:p.x,y:p.y,z:volley ? 12 : lob ? 11 : target ? 0 : 2,
+      vx:speed*dx/len,vy:speed*dy/len,vz:target ? lift : 67,
+      shot:!target,special,travel:0,progress:0,firstTouch:null,
+      path:special ? Skills.launch(p,input.y,goalX(p.team),Pitch.mid) : null});
+    if (special) {
+      p.vx = p.vy = 0;
+      this.windup = .16;
+    }
+    this.emit(target ? 'pass' : special || 'kick',p);
   }
 
   run(p,x,y,speed) {
     const len = Math.max(1,Math.hypot(x,y));
-    p.vx = x*speed/len;
-    p.vy = y*speed/len;
+    p.vx = x*speed*pace/len;
+    p.vy = y*speed*pace/len;
     if (Math.abs(p.vx) > 3) p.facing = Math.sign(p.vx);
   }
 
   slide(p,x,y) {
     if (p.recover > 0) return;
     this.run(p,x,y,195);
-    p.slide = .23;
+    p.slide = .27;
     p.recover = .76;
   }
 
@@ -406,12 +555,12 @@ class Match {
     this.run(p,input.x,input.y,b.owner === p ? 104 : 119);
     if (p === b.owner) {
       if (input.pass) { this.kickBall(p,input,true); return; }
-      if (input.shoot || input.hold || p.charge) {
+      if (input.shoot || p.charge) {
         p.charge += tick;
         p.facing = direction(p.team);
         p.vx *= .48; p.vy *= .48;
-        if (p.charge >= fullPower && p.charge-tick < fullPower) this.emit('ready',p);
-        if (!input.hold || p.charge >= .98) this.kickBall(p,input);
+        if (p.charge >= p.skill.charge && p.charge-tick < p.skill.charge) this.emit('ready',p);
+        if (!input.hold || p.charge >= p.skill.charge+.38) this.kickBall(p,input);
         return;
       }
     } else if (input.shoot) {
@@ -422,7 +571,7 @@ class Match {
     }
     if (input.dash && p.cooldown <= 0 && !p.recover) {
       this.run(p,input.x || (input.y ? 0 : p.facing),input.y,244);
-      p.dash = .19;
+      p.dash = .22;
       p.cooldown = dashCooldown;
       this.emit('dash',p);
     }
@@ -433,12 +582,19 @@ class Match {
     const line = goalX(1-p.team);
     if (b.owner === p) {
       this.run(p,0,0,0);
-      if (p.carrying > .6) this.kickBall(p,emptyInput,true);
+      if (p.carrying > .72) this.kickBall(p,emptyInput,true);
       return;
     }
     const threat = b.shot && b.vx*d < 0 && b.travel > 62;
     const x = line + d * (threat ? 15 : 20);
-    const aim = threat ? b.y + b.vy*(x-b.x)/b.vx : b.y;
+    // The keeper reads the visible flight. A feint can draw him to the wrong post.
+    let aim = threat ? b.y + b.vy*(x-b.x)/b.vx : b.y;
+    if (threat && b.special && b.special !== 'fire') {
+      aim = b.y;
+      // A keeper commits to a dive just before the final cut.
+      if (b.progress>.76 && ['bolt','quake','shark','disk'].includes(b.special)) aim = p.y;
+      if (b.special === 'phantom' && b.progress < .76) aim = Pitch.mid - b.path.side*34;
+    }
     const y = Pitch.mid + clamp((aim-Pitch.mid)*(threat ? .91 : .47),-34,34);
     const speed = p.team && !this.duel ? [51,68,83][this.level] : 68;
     this.run(p,x-p.x,y-p.y,Math.min(threat ? speed : 49, distance({x,y},p)*12));
@@ -451,17 +607,25 @@ class Match {
     const defender = this.closest(1-p.team,p);
     const pressure = distance(p,defender);
     const level = this.level;
-    if (p.charge || (dx < 122 + level*21 && p.carrying > .16)) {
+    const reach = p.number===3 ? 345 : p.number===10 ? 165 : 202;
+    // Recycle possession after a shot. A backwards pass can set up the defender's long volley.
+    const repeat = this.elapsed-p.lastShot < 8;
+    if (!p.charge && p.carrying > .4 && (pressure < 30 || repeat)) {
+      this.kickBall(p,{x:repeat ? -d : d,y:0},true);
+      if (this.ball.receiver) {
+        if (this.ball.receiver.number === 3) this.ball.firstTouch = {y:0};
+        return;
+      }
+    }
+    if (p.charge || (dx < reach + level*17 && p.carrying > .4)) {
       if (!p.charge) {
-        p.powerShot = pressure > 47 - level*8 && dx > 62;
+        p.powerShot = (pressure > 37 - level*7 || p.guard > p.skill.charge) && dx > 88;
         p.aim = p.y < 208 ? 1 : -1;
       }
       p.charge += tick;
       this.run(p,d,0,39);
-      if (!p.powerShot || p.charge >= fullPower || pressure < 20)
+      if (!p.powerShot || p.charge >= p.skill.charge || (!p.guard && pressure < 20))
         this.kickBall(p,{y:p.aim});
-    } else if (pressure < 34 && p.carrying > .53 && this.passTarget(p,emptyInput)?.x < p.x+23) {
-      this.kickBall(p,emptyInput,true);
     } else {
       const lane = 208 + Math.sin(this.elapsed*1.9)*37;
       this.run(p,d,clamp((lane-p.y)*.017,-.8,.8),[65,83,96][level]);
@@ -525,9 +689,14 @@ class Match {
         if (p === b.owner) p.carrying += tick;
         if (p.down || p.kick || p.dive) {
           p.vx *= .94; p.vy *= .94;
+        } else if (this.drill && !p.keeper) {
+          p.vx = p.vy = 0;
         } else if (p === b.receiver) {
           // The held direction selected this pass. Apply it to the receiver only after contact.
           p.vx = p.vy = p.dash = 0;
+        } else if (p.dash && p === human && p === b.owner && input.shoot) {
+          // Start a shot pressed just before a burst ends without cancelling the burst.
+          p.charge = tick;
         } else if (!p.slide && !p.dash) {
           if (p.keeper) this.goalie(p);
           else if (p === human) this.human(p,input);
@@ -539,6 +708,7 @@ class Match {
         p.y = clamp(y+p.vy*tick,Pitch.top+2,Pitch.bottom-2);
         p.step += Math.hypot(p.x-x,p.y-y);
       }
+      if (!cpu && b.receiver?.team === team && input.shoot) b.firstTouch = {y:input.y};
     }
   }
 
@@ -576,15 +746,25 @@ class Match {
 
   looseBall() {
     const b = this.ball;
-    b.x += b.vx*tick; b.y += b.vy*tick;
-    b.z += b.vz*tick;
-    b.vz -= 355*tick;
-    if (b.z < 0) { b.z = 0; b.vz = b.vz < -32 ? -b.vz*.34 : 0; }
+    if (b.special) {
+      const before = b.progress;
+      Skills.advance(b,tick,Pitch);
+      if (b.special==='quake' && [ .35, .7 ].some(t=>before<t && b.progress>=t)) {
+        this.emit('impact',b);
+        for (const p of this.sides[1-b.last.team]) {
+          if (!p.keeper && !p.down && distance(p,b)<34) this.knock(p,b.vx*.27,b.vy*.27);
+        }
+      }
+    } else {
+      b.x += b.vx*tick; b.y += b.vy*tick;
+      b.z += b.vz*tick;
+      b.vz -= 355*tick;
+      if (b.z < 0) { b.z = 0; b.vz = b.vz < -32 ? -b.vz*.34 : 0; }
+      const friction = b.z > 0 ? .999 : .994;
+      b.vx *= friction; b.vy *= friction;
+    }
     b.angle += b.vx*tick/6;
     b.travel += Math.hypot(b.vx,b.vy)*tick;
-    if (b.travel > 325) b.fire = false;
-    const friction = b.z > 0 ? .999 : .993;
-    b.vx *= friction; b.vy *= friction;
     if (b.x < Pitch.left || b.x > Pitch.right) {
       const team = b.x > Pitch.right ? 0 : 1;
       if (Math.abs(b.y-Pitch.mid) < Pitch.halfGoal-3 && b.z < Pitch.bar-5) {
@@ -595,7 +775,8 @@ class Match {
         for (const p of this.sides[team]) { p.celebrate = true; p.kick = p.down = p.slide = 0; }
         b.x = goalX(team)+direction(team)*13;
         b.z = 0;
-        b.fire = false;
+        b.shot = false;
+        b.special = b.path = null;
         this.emit('goal',b);
         return;
       }
@@ -609,26 +790,32 @@ class Match {
       this.rebound();
     }
     if (b.travel < 11 && !b.receiver) return;
+    if (b.special==='shark' && b.progress>.19 && b.progress<.7) return;
     for (const p of this.players) {
       if (p.down || p.kick) continue;
       if (b.shot && p.team === b.last.team) continue;
+      // A dropping ball can pass above the keeper. He cannot catch it from behind.
+      if (p.keeper && b.shot && (b.x-p.x)*direction(p.team) < 0) continue;
       const radius = p.keeper ? 17 : p === b.receiver ? 16 : 12;
       if (distance(b,p) > radius || b.z > (p.keeper ? 19 : 11)) continue;
       // Keepers can save long power shots if they line up with the ball.
       const closeRange = p.team && !this.duel ? [230,202,181][this.level] : 202;
-      if (b.fire && (!p.keeper || b.travel < closeRange || Math.abs(b.y-p.y) > 9)) {
+      if (b.special && Skills.breaksThrough(b,p,closeRange)) {
         this.knock(p,b.vx*.32,b.vy*.32);
         this.emit('tackle',p);
         continue;
       }
+      const firstTouch = p === b.receiver && b.firstTouch;
       this.take(p);
+      if (firstTouch) this.kickBall(p, firstTouch, false, true);
       break;
     }
   }
 
   rebound() {
     const b = this.ball;
-    b.fire = b.shot = false;
+    b.special = b.path = null;
+    b.shot = false;
     b.receiver = null;
     this.emit('block',b);
   }
@@ -636,6 +823,28 @@ class Match {
   step(inputs = []) {
     if (this.phase === 'end') return;
     this.elapsed += tick;
+    if (this.windup > 0) { this.windup -= tick; return; }
+    if (this.drill) {
+      if (this.phase === 'goal' || this.phase === 'saved') {
+        if ((this.delay -= tick)<=0) this.practice(this.drill);
+        return;
+      }
+      if (this.ball.owner) {
+        const input = inputs[0] || emptyInput;
+        if (!input.shoot) return;
+        const p = this.ball.owner;
+        p.charge = p.skill.charge;
+        this.kickBall(p,input);
+        return;
+      }
+      this.move([]);
+      this.looseBall();
+      if (this.ball.owner) {
+        this.phase = 'saved';
+        this.delay = 1.1;
+      }
+      return;
+    }
     if (this.phase !== 'play') {
       this.delay -= tick;
       if (this.delay > 0) return;
@@ -653,12 +862,44 @@ class Match {
     if (this.time <= 0 && this.phase === 'play') this.finish();
   }
 
+  // Training reuses normal trajectories, goalkeeper decisions and collision resolution.
+  practice(skill) {
+    this.kickoff(skill.team);
+    this.phase = 'play';
+    this.drill = skill;
+    const side = skill.team, d = direction(side);
+    const striker = this.sides[side].find(p=>p.skill===skill);
+    const [blocker,marker,,,keeper] = this.sides[1-side];
+    this.players = [striker,blocker,marker,keeper];
+    this.sides[side] = [striker];
+    this.sides[1-side] = [blocker,marker,keeper];
+    striker.x = 320 - d*28;
+    striker.y = 208;
+    blocker.x = 320 + d*80; blocker.y = 208;
+    marker.x = 320 + d*175; marker.y = 266;
+    // Choose a useful starting position for each demonstration. No special scoring rules.
+    if (skill.id==='fire') {
+      striker.x = 390;
+      blocker.x = 464;
+    } else if (skill.id==='quake') {
+      striker.x = 198;
+      blocker.x = 338; blocker.y = 192;
+      marker.x = 475; marker.y = 198;
+    } else if (skill.id==='shark') {
+      striker.y = 255;
+      blocker.y = 232;
+      marker.x = 93; marker.y = 201;
+    }
+    this.take(striker);
+    this.dribble();
+  }
+
   finish() {
     this.phase = 'end';
     this.emit('whistle',this.ball);
   }
 }
-if (typeof module !== 'undefined') module.exports = {Match,tick,Pitch,fullPower};
+if (typeof module !== 'undefined') module.exports = {Match,tick,Pitch,Skills};
 
 </script>
 <script>
@@ -954,7 +1195,11 @@ window.Sprites = (() => {
   const hair = {
     chestnut:{a:'#3d2034', b:'#733434', c:'#b64e2a', d:'#f88635'},
     blond:{a:'#602337', b:'#b75326', c:'#fc9e28', d:'#ffe361'},
-    russet:{a:'#471937', b:'#952342', c:'#da3640', d:'#ff9555'}
+    russet:{a:'#471937', b:'#952342', c:'#da3640', d:'#ff9555'},
+    jade:{a:'#102435', b:'#16404a', c:'#1d7581', d:'#54cfc9'},
+    violet:{a:'#251945', b:'#533687', c:'#8c64c3', d:'#d9abfc'},
+    steel:{a:'#161e42', b:'#24385a', c:'#456b88', d:'#93bfcd'},
+    surf:{a:'#132645', b:'#004d7b', c:'#038ac4', d:'#47d8fa'}
   };
   const digits = {
     1:['.W','WW','.W','.W','.W'], 3:['WWW','..W','.WW','..W','WWW'],
@@ -993,6 +1238,30 @@ window.Sprites = (() => {
     '.#aaaaba#v#avvwv#..',
     ...spikes.slice(9)
   ];
+  const swept = [
+    '.............####..',
+    '..####.######ccb#..',
+    '.#bccc#ccddcbbbba##',
+    '..#bbccdcbbaaccbb#.',
+    '.##bcbbaacccbbbb#..',
+    '#bbbaabcddcbbaab#..',
+    '.##abccbbbaaabba##.',
+    '.#abbbaaabbbba#a#..',
+    '..#aaaabbbaavva#...',
+    ...spikes.slice(9)
+  ];
+  const crest = [
+    '....####...........',
+    '.....#dc###........',
+    '.....#dcccb###.....',
+    '...##bccbbccc#.....',
+    '..#bbcbbabbbbc##...',
+    '.#bbbbaaaaaababb#..',
+    '.#aabbbaaabbaaa##..',
+    '.#bbbaaabbbaaaab#..',
+    '..#aaaaaaaavvvva#..',
+    ...spikes.slice(9)
+  ];
   const shirt = [
     '...#######...',
     '..#tpuvvwp#..',
@@ -1029,9 +1298,11 @@ window.Sprites = (() => {
 
   function drawPlayer(ctx, p, state, f) {
     const colors = {...base, ...shirts[p.team + (p.keeper ? 2 : 0)]};
-    if (p.number === 3 || (p.team && p.number === 10)) Object.assign(colors, hair.chestnut);
-    if (p.number === 9) Object.assign(colors, p.team ? hair.russet : hair.blond);
-    if (p.number === 7) Object.assign(colors, {u:'#712d36',v:'#a54328',w:'#ce673a',x:'#f19c59',y:'#ffc67e'});
+    if (p.number === 3) Object.assign(colors, p.team ? hair.steel : hair.chestnut);
+    if (p.team && p.number === 10) Object.assign(colors, hair.russet);
+    if (p.number === 9) Object.assign(colors, p.team ? hair.surf : hair.blond);
+    if (p.number === 7) Object.assign(colors, p.team ? hair.violet : hair.jade,
+      {u:'#712d36',v:'#a54328',w:'#ce673a',x:'#f19c59',y:'#ffc67e'});
     function box(x, y, w, h, c) {
       ctx.fillStyle = colors[c];
       ctx.fillRect(x, y, w, h);
@@ -1072,12 +1343,20 @@ window.Sprites = (() => {
       stamp(p.keeper ? glove : hand, fx-2,fy-2);
     }
     function head(x, y) {
-      if (!p.team && p.number === 10 && state !== 'down') {
+      if (!p.team && p.number === 10 && state !== 'down' && state !== 'portrait') {
         stamp(['..#######.','##LWWLLLW#','#WW######.','###...#L#.', '.....#WW#.', '....####..'], x-16,y+7+(f%2));
       }
-      stamp(p.keeper || p.number === 3 ? crop : spikes, x-9,y);
+      const shape = p.number === 7 ? swept : p.number === 9 && p.team ? crest :
+        p.keeper || p.number === 3 ? crop : spikes;
+      stamp(shape, x-9,y);
       if (p.number === 10) {
         stamp(p.team ? ['#qrrssssstttttt#','#srrrrrrrrrrqqq#'] : ['#BLLLLLWWWWWWWW#','#WWWWWWWWWWLLLL#'],x-8,y+7);
+      } else if (p.number === 7) {
+        stamp(p.team ? ['.WW..','LLLWW','..W..'] : ['.LL..','WWWLL','..L..'],x-7,y+6);
+      } else if (p.number === 3) {
+        stamp(p.team ? ['.dLd.','dWLd.','.dd..'] : ['..LW','LLW.','WW..'],x-4,y+14);
+      } else if (p.number === 9 && !p.team) {
+        stamp(['.####.','#rtsr#','#qrrq#','.####.'],x-9,y+5);
       }
       if (state === 'down') {
         stamp(['wwwww','w#w#w','ww#ww','w#w#w'],x-3,y+10);
@@ -1086,10 +1365,11 @@ window.Sprites = (() => {
         stamp(['#####','#WWW#','.prp.'],x,y+14);
       }
     }
+    if (state === 'portrait') return head(0,-9);
 
     let nearLeg = [-4,4,-5,7], farLeg = [4,4,4,7];
     let nearArm = [-6,-2,-6,1], farArm = [7,-3,8,0];
-    let lean = 0, lift = 0, tilt = 0;
+    let lean = 0, lift = 0, tilt = 0, shift = 0;
     switch (state) {
       case 'run':
         lean = 2;
@@ -1105,6 +1385,66 @@ window.Sprites = (() => {
         nearLeg = [6,-1,12,-3]; farLeg = [-2,4,-6,7];
         nearArm = [-9,-5,-13,-7]; farArm = [7,-5,11,-3];
         break;
+      case 'special':
+      case 'volley': {
+        // The ball leaves the boot in the first frames. Follow-through and landing fill the rest.
+        const jump = [4,9,13,15,13,9,4,0][f];
+        const air = state === 'volley';
+        nearArm = [-10,-4,-14,-7];
+        farArm = [9,-4,13,-2];
+        if (p.number === 9 && !p.team) {
+          // Bicycle kick. Scissor the legs, tuck for the inverted frames, then plant both feet.
+          tilt = [-.68,-1.25,-1.77,-2.36,-3.28,-4.54,-5.74,0][f];
+          lift = [4,10,14,18,20,16,6,-2][f] + (air ? 3 : 0);
+          nearLeg = [[6,2,12,2],[7,4,11,10],[6,5,8,12],[4,4,2,11],
+                     [5,2,0,7],[4,1,0,5],[7,3,6,7],[5,3,7,5]][f];
+          farLeg = [[-4,2,-7,-2],[-4,4,-8,1],[-4,6,-9,6],[-4,6,-6,11],
+                    [-5,4,-8,8],[-5,4,-9,4],[-6,3,-8,3],[-5,2,-7,5]][f];
+          nearArm = f < 4 ? [-10,-3,-12,2] : [-8,-1,-4,3];
+          farArm = f < 4 ? [7,-4,10,-8] : [9,-3,10,2];
+          lean = f === 7 ? 3 : 0;
+        } else if (p.number === 7 || (p.team && p.number === 3)) {
+          // A sweeping high roundhouse. The heavy blue defender rolls all the way through.
+          const wheel = p.number === 3;
+          tilt = wheel ? [.12,.54,1.48,2.5,3.47,4.65,5.67,0][f] :
+            [-.12,-.36,-.59,-.4,-.18,.18,.3,0][f];
+          lift = wheel ? [5,11,16,20,20,14,5,0][f] : (air ? jump : Math.ceil(jump*.52));
+          nearLeg = [[7,1,13,4],[8,0,15,-1],[6,-1,13,-5],[5,-3,10,-8],
+                     [1,-3,5,-4],[-5,1,-10,-1],[-6,3,-10,4],[-5,3,-6,7]][f];
+          farLeg = f < 5 ? [-2,3,-5,7] : [5,3,5,7];
+          lean = f < 5 ? -2 : 2;
+          if (f >= 4) nearArm = [-6,-2,-1,-5];
+          if (air) lift += 3;
+        } else if (p.number === 3) {
+          // Stamp down hard, sink into the planted knee, then spring upright.
+          lift = (air ? jump : [5,4,0,-3,-3,-2,-1,0][f]);
+          lean = [-2,0,3,4,4,3,2,0][f];
+          nearLeg = [[7,-2,10,3],[7,0,12,5],[7,3,11,7],[6,1,9,4],
+                     [6,1,9,4],[5,3,8,5],[5,4,6,6],[4,4,5,7]][f];
+          farLeg = [-5,2,-8,Math.min(7,7+lift)];
+          nearArm = f < 3 ? [-8,-8,-10,-14] : [-8,-4,-9,1];
+          farArm = f < 3 ? [8,-8,11,-13] : [10,-3,13,1];
+        } else if (p.number === 9) {
+          // Surf through the strike in a diving sideways volley.
+          lift = [7,10,12,13,10,6,1,0][f] + (air ? 3 : 0);
+          tilt = [-.58,-.93,-1.23,-1.4,-1.13,-.64,-.31,0][f];
+          nearLeg = f < 5 ? [5,7,8,13] : [5,3,9,7];
+          farLeg = f < 5 ? [-4,5,-7,10] : [-5,3,-6,7];
+          nearArm = [-8,-2,-11,3];
+          farArm = [9,-5,12,-10];
+        } else {
+          // Power drive. Blue's captain lunges forward, red's captain leans into a high kick.
+          const high = !p.team;
+          lift = air ? jump : [1,2,3,4,3,2,0,0][f];
+          shift = high ? 0 : [0,3,5,6,5,4,2,0][f];
+          lean = high ? [-2,-3,-3,-3,-2,0,1,0][f] : [1,3,4,4,3,2,1,0][f];
+          const toe = high ? [4,-2,-6,-8,-6,-3,2,7] : [5,2,0,-1,0,2,4,7];
+          nearLeg = [f < 6 ? 7 : 5, Math.round(toe[f]/2), [13,15,14,13,12,10,8,5][f],toe[f]];
+          farLeg = f < 6 ? [-4,3,-7,7] : [-4,4,-4,7];
+          if (!high) farArm = [9,-2,7,-6];
+        }
+        break;
+      }
       case 'charge':
         lean = 3; lift = f-2;
         nearLeg = [-5,2,-9,4]; farLeg = [7,2,6,5];
@@ -1121,12 +1461,14 @@ window.Sprites = (() => {
         nearLeg = [-5,3,-7,6]; farLeg = [5,3,7,6];
         break;
       case 'dive':
-        lift = 5; lean = 1; tilt = Math.PI/2;
+        lift = 5; lean = 1; tilt = Math.PI/2; shift = -6;
         nearArm = [-8,-11,-9,-25]; farArm = [12,-11,12,-25];
         nearLeg = [-4,6,-8,10]; farLeg = [5,6,4,12];
         break;
       case 'down':
-        tilt = -Math.PI/2;
+        tilt = [-.25,-.9,-1.45,-1.92,-1.7,-Math.PI/2][f];
+        lift = [3,8,11,8,3,0][f];
+        shift = [0,2,4,6,6,6][f];
         nearArm = [-6,-2,-6,0]; farArm = [6,-2,4,1];
         nearLeg = [-4,5,-5,8]; farLeg = [6,5,6,9];
         break;
@@ -1136,8 +1478,6 @@ window.Sprites = (() => {
           nearArm = [-8,-5,-10,-7]; farArm = [8,-5,11,-7];
         }
     }
-    ctx.translate(tilt ? -6*Math.sign(tilt) : 0, -9-lift);
-    if (tilt) ctx.rotate(tilt);
     leg(1,farLeg);
     leg(-1,nearLeg);
     stamp(shorts,-6,-1);
@@ -1152,35 +1492,65 @@ window.Sprites = (() => {
     }
     arm(-1,nearArm);
     head(lean+Math.sign(lean),-24);
+    return {lift,shift,tilt};
   }
 
   function pose(p,t) {
-    if (p.down > 0) return ['down',0];
+    if (p.down > 0) return ['down',Math.max(0,Math.min(5,Math.floor((.72-p.down)*15)))];
     if (p.slide > 0) return ['slide',0];
     if (p.dive > 0) return ['dive',0];
-    if (p.kick > 0) return ['kick',0];
+    if (p.kick > 0) {
+      if (p.specialKick) return [p.volley ? 'volley' : 'special',Math.min(7,Math.max(0,Math.floor((1-p.kick/.54)*8)))];
+      return ['kick',0];
+    }
     if (p.celebrate) return ['cheer',Math.floor(t*10)%4];
     if (p.charge > 0) return ['charge',Math.floor(t*18)%2];
     if (Math.hypot(p.vx,p.vy) > 4) return ['run',Math.floor(p.step/4)%8];
     return ['idle',Math.floor(t*2+p.number/2)%2];
   }
 
-  // Rasterize only the poses that are used. The pitch renderer supplies shadows and effects.
+  // Rotate the finished pixels, not hundreds of individual rectangles with antialiased seams.
   const frames = new Map();
-  function player(ctx,p,t) {
-    const [state,f] = pose(p,t);
-    const key = [p.team,p.keeper,p.number,p.facing,state,f].join('/');
+  const layer = document.createElement('canvas');
+  layer.width = layer.height = 64;
+  const brush = layer.getContext('2d');
+  function sprite(p,state,f) {
+    const facing = p.facing || (p.team ? -1 : 1);
+    const key = [p.team,!!p.keeper,p.number,facing,state,f].join('/');
     let frame = frames.get(key);
     if (!frame) {
       frame = document.createElement('canvas');
-      frame.width = 56; frame.height = 42;
+      const icon = state === 'portrait';
+      frame.width = frame.height = icon ? 20 : 72;
       const pen = frame.getContext('2d');
-      pen.translate(28,40);
-      if (p.facing < 0) pen.scale(-1,1);
-      drawPlayer(pen,p,state,f);
+      pen.translate(frame.width/2,icon ? 10 : 60);
+      if (facing < 0) pen.scale(-1,1);
+      if (icon) drawPlayer(pen,p,state,f);
+      else {
+        brush.clearRect(0,0,64,64);
+        brush.save();
+        brush.translate(32,32);
+        const {lift,shift,tilt} = drawPlayer(brush,p,state,f);
+        brush.restore();
+        pen.translate(shift,-9-lift);
+        if (tilt) pen.rotate(tilt);
+        pen.imageSmoothingEnabled = false;
+        pen.drawImage(layer,-32,-32);
+      }
       frames.set(key,frame);
     }
-    ctx.drawImage(frame,Math.round(p.x)-28,Math.round(p.y)-40);
+    return frame;
+  }
+  function player(ctx,p,t) {
+    const frame = sprite(p,...pose(p,t));
+    ctx.drawImage(frame,Math.round(p.x)-36,Math.round(p.y)-60);
+  }
+  function portrait(ctx,p,x,y,scale=1) {
+    const size = Math.round(20*scale);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(sprite(p,'portrait',0),Math.round(x-size/2),Math.round(y-size/2),size,size);
+    ctx.restore();
   }
 
   // Rotate panels inside the fixed light and shaded rim.
@@ -1200,7 +1570,289 @@ window.Sprites = (() => {
       }
     }
   }
-  return {player,ball};
+  return {player,ball,portrait};
+})();
+
+</script>
+<script>
+// Render the shot's recorded positions. No collision or ball state is changed here.
+window.ShotArt = (() => {
+  'use strict';
+  const white = '#fffdea', ink = '#13183d';
+  const colors = {
+    '#':ink, W:white, Y:'#ffe622', O:'#ff9413', R:'#ec3312',
+    C:'#55f5fc', B:'#2194f5', D:'#2e4aaf', N:'#1f226b',
+    A:'#b94e36', M:'#752839', F:'#ffcc81', G:'#f47046'
+  };
+  const star = [
+    '.........##.........',
+    '........#WW#........',
+    '........#WY#........',
+    '.......#WYYY#.......',
+    '.......#WYYY#.......',
+    '......#WYYYYY#......',
+    '.#####WYYYYYYO#####.',
+    '#WWWWYYYYYYYYYYWWWW#',
+    '#WYYYY#YYYYYY#YYYYO#',
+    '.#OYYY##YYYY##YYYO#.',
+    '..#OYY##YYYY##YYO#..',
+    '...#OYYYYYYYYYYO#...',
+    '....#OYYYYYYYYO#....',
+    '....#YYYYYYYYYY#....',
+    '...#OYYYYOOYYYYO#...',
+    '...#YYYOO##OOYYO#...',
+    '...#YOO##..##OOO#...',
+    '..#OO##......##OO#..',
+    '..###..........###..'
+  ];
+  const rock = [
+    '......######.....',
+    '....##FFGGAA##...',
+    '..##FFGAAYYAAA#..',
+    '.#FFGAAAYOAGGGA#.',
+    '.#FGGGAAAYAGGGA#.',
+    '#GGAAAAMMYYAAMMA#',
+    '#AAMMAAAYOAYAAAA#',
+    '#AAAAMMYOAAMYYMM#',
+    '#GGGAYYAMMMMAAYY#',
+    '#AAYYOAAMGGAAMMM#',
+    '.#YAAAMGGGGGAMM#.',
+    '.#AAAMAGGYAAMMM#.',
+    '..#MMAAAYMMMAA#..',
+    '...##AAYMAAM##...',
+    '.....#######.....'
+  ];
+  const fin = [
+    '.#####..........',
+    '..#WCC##........',
+    '...#WCBB##......',
+    '...#WCBBBB#.....',
+    '....#CBBBBD#....',
+    '....#CBBBDDD#...',
+    '....#BBBDDDDD#..',
+    '...#BBBDDDDDD#..',
+    '...#DDDDDDDDDD#.',
+    '..#DDDDDDDDDDDD#'
+  ];
+  const shark = [
+    '..........####............',
+    '...........#CC##..........',
+    '...........#CBBB###.......',
+    '##.......##CBBBBBBB####...',
+    '#B##...##CCCBBBBBBBBBCC##.',
+    '.#BB###CBBBBBBB#BBBBBBBBC#',
+    '..#BCBBBBBBBBBBMW##BBB#BB#',
+    '...#CCBBBBBDDDD##WWDDD###.',
+    '...#CBBDDDDDDDDD######WW#.',
+    '..#DBDDDDDWWWWW#WWWW#W##..',
+    '.#BD##DWWWWWWW#MRW#R#R#...',
+    '#DD#..##WW#DW#MRRRRRR#....',
+    '###.....##DD#WWRWRWRWW#...',
+    '.........#D##WWWWWWWWWW#..',
+    '.........##..##########...'
+  ];
+
+  function dot(c,x,y,color,w=1,h=w) {
+    c.fillStyle=color;
+    c.fillRect(Math.round(x),Math.round(y),w,h);
+  }
+
+  function stamp(c,rows,x,y,dir=1) {
+    const left = rows[0].length >> 1, top = rows.length >> 1;
+    rows.forEach((row,j)=>{
+      for (let i=0;i<row.length;i++) if (row[i]!=='.')
+        dot(c,x+dir*(i-left),y+j-top,colors[row[i]]);
+    });
+  }
+
+  function spark(c,x,y,color,r) {
+    dot(c,x-r,y,color,r*2+1,1);
+    dot(c,x,y-r,color,1,r*2+1);
+    dot(c,x,y,white);
+  }
+
+  // Pixel-step sampling keeps a fast ball's trail unbroken at low frame rates.
+  function path(b,trail) {
+    const points=[];
+    let x=b.x, y=b.y-6-b.z, d=0;
+    for (let i=trail.length-1;i>=0 && d<78;i--) {
+      const p=trail[i], dx=p.x-x, dy=p.y-6-p.z-y;
+      const len=Math.hypot(dx,dy);
+      if (len<.5) continue;
+      const steps=Math.ceil(len);
+      for (let j=0;j<steps && d<78;j++) {
+        points.push({x:x+dx*j/steps,y:y+dy*j/steps,d,nx:-dy/len,ny:dx/len});
+        d+=len/steps;
+      }
+      x=p.x; y=p.y-6-p.z;
+    }
+    return points;
+  }
+
+  function streak(c,p,color,offset,r=0) {
+    dot(c,p.x+p.nx*offset-r,p.y+p.ny*offset-r,color,2*r+1);
+  }
+
+  function ring(c,x,y,rx,ry,color,angle=0,length=Math.PI*2,thick=1) {
+    for(let a=angle;a<angle+length;a+=.055)
+      dot(c,x+Math.cos(a)*rx,y+Math.sin(a)*ry,color,thick);
+  }
+
+  function draw(c,b,t,trail=[]) {
+    const x=Math.round(b.x), y=Math.round(b.y-6-b.z), dir=Math.sign(b.vx)||b.last?.facing||1;
+    const points=path(b,trail), frame=Math.floor(t*22);
+    c.save();
+    function ball(border) {
+      ring(c,x-1,y-1,7,7,border,0,2*Math.PI,2);
+      Sprites.ball(c,x,y,b.angle);
+    }
+    switch(b.special) {
+      case 'fire':
+        for (const p of points) {
+          const wave = Math.sin(p.d*.48+frame);
+          if(p.d>6 && p.d<46) for(const sign of [-1,1])
+            streak(c,p,'#f1460e',sign*(8+wave*1.5),Math.round(2.5-p.d/20));
+          if (Math.floor(p.d+frame*4)%17===0)
+            streak(c,p,'#ffec47',Math.cos(p.d)*13,1);
+        }
+        for (const [color,length,r] of [['#e63709',70,9],['#ff9812',58,7],['#fff02a',42,6],['#ffffdc',28,4]]) {
+          for (const p of points) {
+            if (p.d>length) break;
+            if(p.d>=r) streak(c,p,color,Math.sin(p.d*.29+frame)*p.d/21,Math.round(r*(1-p.d/length)));
+          }
+        }
+        ring(c,x-1,y-1,8,8,'#f4450e',0,2*Math.PI,3);
+        ball('#ffec47');
+        break;
+      case 'curve':
+        for (const p of points) {
+          streak(c,p,'#0281a8',0,Math.round(3*(1-p.d/78)));
+          for (const sign of [-1,1])
+            streak(c,p,sign===1?'#8bffff':white,sign*(2+Math.sin(p.d*.15+frame*.5)*5));
+        }
+        for(let i=0;i<3;i++) {
+          const a=t*18+i*2.1;
+          ring(c,x-1,y-1,13,12,'#045b9c',a,1.58,3);
+          ring(c,x,y,13,12,'#6ffef2',a,1.79,2);
+          ring(c,x,y,12,11,white,a+.4,1.2,2);
+          dot(c,x+Math.cos(a)*15,y+Math.sin(a)*15,'#cffdff',2);
+        }
+        ball('#76fff3');
+        break;
+      case 'meteor':
+        for (const p of points) {
+          streak(c,p,'#ff890e',0,Math.round((1-p.d/78)*4));
+          for(const sign of [-1,1])
+            streak(c,p,'#fff748',sign*(7-p.d/14));
+        }
+        for (const p of points) {
+          streak(c,p,white,0,1);
+          if(Math.floor(p.d+frame*3)%20===0)
+            spark(c,p.x+p.nx*11*Math.sin(p.d),p.y+p.ny*11*Math.sin(p.d),'#fff141',2);
+        }
+        stamp(c,star,x,y);
+        break;
+      case 'quake':
+        for (const p of points) {
+          streak(c,p,'#ad4021',0,Math.round(2-p.d/40));
+          streak(c,p,'#ffae36',-2,1);
+          if (Math.floor(p.d+frame*2)%11===0) {
+            const v=Math.sin(p.d)*9;
+            dot(c,p.x+p.nx*v,p.y+p.ny*v,'#6b3223',4,3);
+            dot(c,p.x+p.nx*v,p.y+p.ny*v,'#ffbd6a',3,1);
+          }
+        }
+        if (b.z<5) {
+          for(const sign of [-1,1]) for(let i=0;i<6;i++) {
+            const f=(frame+i*3)%9;
+            dot(c,x+sign*(4+i*2+f),b.y-f-i%2*3,'#ffc758',3,2);
+          }
+        }
+        stamp(c,rock,x,y);
+        break;
+      case 'bolt':
+        for (const [color,r] of [['#381c9a',3],['#1b9cff',2],['#fff540',1],[white,0]]) {
+          for (const p of points) {
+            const z=Math.abs((p.d+frame*4)%22-11)-5.5;
+            streak(c,p,color,z*Math.min(1,p.d/10),r);
+          }
+        }
+        for (const p of points) {
+          if(p.d<12 || p.d>70) continue;
+          const f=(p.d+frame*2)%28;
+          if(f<12) streak(c,p,'#fff99d',(f<6?f:12-f)*2+3);
+        }
+        for (let i=0;i<4;i++) {
+          const a=frame*.6+i*Math.PI/2;
+          for(let j=0;j<8;j++) {
+            const u=a+(j<4 ? .12 : -.1);
+            dot(c,x+Math.cos(u)*(7+j),y+Math.sin(u)*(7+j),'#fbff66',2);
+          }
+        }
+        ball('#fff542');
+        break;
+      case 'phantom': {
+        const spread=Math.sin(Math.PI*b.progress)*23;
+        for(const sign of [-1,1]) {
+          c.globalAlpha=.63;
+          for (const p of points) {
+            const h=sign*spread*(1-p.d/100);
+            dot(c,p.x-dir*6-1,p.y+h-1,'#8145df',3);
+          }
+          if (spread>7) {
+            const sx=x-dir*6, sy=y+sign*spread;
+            ring(c,sx-1,sy-1,7,7,'#eca9ff',0,Math.PI*2,2);
+            Sprites.ball(c,sx,sy,-b.angle);
+          }
+        }
+        c.globalAlpha=1;
+        for(const p of points)
+          streak(c,p,'#eabaff',Math.sin(p.d*.2+frame)*2,1);
+        ball('#ffafff');
+        break;
+      }
+      case 'shark': {
+        const submerged=b.progress>=.19 && b.progress<.7;
+        for (const p of points) streak(c,p,'#165094',0,3);
+        for (const p of points) {
+          const h=Math.sin(p.d*.32+frame)*2;
+          streak(c,p,'#3fe8ff',h,1);
+          if ((p.d+frame)%9<3) streak(c,p,white,h-3,1);
+          if ((p.d+frame)%11<2) streak(c,p,'#c7ffff',h+4,1);
+        }
+        if (submerged) {
+          stamp(c,fin,x,b.y-6,dir);
+          for(let i=0;i<15;i++) {
+            const f=(frame+i*5)%12;
+            dot(c,x-dir*(i*2-8),b.y-(i%3===0?f:0)-2, i%2?white:'#62dfff',3,2);
+          }
+        } else if (b.progress>=.7) stamp(c,shark,x,y,dir);
+        else ball('#78efff');
+        break;
+      }
+      case 'disk':
+        for (const p of points) {
+          const h=(1-p.d/78)*6;
+          streak(c,p,'#fa2364',h,1);
+          streak(c,p,'#ff9aea',-h,1);
+          streak(c,p,white,0);
+        }
+        for (let i=0;i<3;i++) {
+          const a=i*2.1+t*25;
+          ring(c,x,y,16,9,'#ff91ef',a,1.29,2);
+        }
+        ring(c,x-1,y-2,12,5,ink,0,Math.PI*2,3);
+        ball('#ff48a4');
+        ring(c,x-1,y,12,4,'#ff2377',0,Math.PI,3);
+        ring(c,x,y,12,4,'#ffc4ff',0,Math.PI);
+        spark(c,x+Math.cos(t*28)*12,y+3,'#ffdaff',2);
+        break;
+      default:
+        Sprites.ball(c,x,y,b.angle);
+    }
+    c.restore();
+  }
+  return {draw};
 })();
 
 </script>
@@ -1212,6 +1864,7 @@ class PitchView {
     this.ctx.imageSmoothingEnabled = false;
     this.labels = [0,1].map(i => document.getElementById('score'+i));
     this.boosts = [0,1].map(i => document.querySelector('#boost'+i+' i'));
+    this.shoot = document.querySelector('#lesson button');
     this.signal = document.getElementById('signal');
     this.clock = document.getElementById('clock');
     this.motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1221,13 +1874,17 @@ class PitchView {
     this.particles = [];
     this.shake = this.lastTime = 0;
     this.banner = null;
+    this.trail = [];
+    this.displayed = [];
   }
   effect(name,p) {
     const confetti = name === 'goal';
-    const count = {fire:25,goal:160,block:12,tackle:11,dash:6,kick:6,ready:8}[name];
+    const special = p.skill?.id === name;
+    const count = special ? 26 : {impact:16,goal:160,block:12,tackle:11,dash:6,kick:6,ready:8}[name];
     if (!count) return;
-    if (this.motion && ['fire','tackle','goal'].includes(name)) this.shake = name === 'tackle' ? .1 : .16;
+    if (this.motion && (special || ['impact','tackle','goal'].includes(name))) this.shake = name === 'tackle' ? .1 : .16;
     const colors = confetti ? ['#fff13b','#ff5372','#00cffa','#76fe9b','#fff','#f984ff'] :
+      special ? [p.skill.color,'#fff',p.skill.color,'#ffe135'] :
       name === 'dash' ? ['#94e67a','#e4ffbf','#137743'] : ['#ff8b1a','#ffff62','#fff','#ffe135'];
     for (let i=0;i<count;i++) {
       this.particles.push({
@@ -1246,18 +1903,36 @@ class PitchView {
       this.clock.textContent = [Math.floor(secs/60),secs%60].map(v=>String(v).padStart(2,'0')).join(':');
       this.clock.classList.toggle('urgent',secs <= 15);
     }
-    m.active.forEach((p,i)=>{
+    if (!m.drill) m.active.forEach((p,i)=>{
       const bar = this.boosts[i], ready = Math.round(100*(1-p.cooldown/dashCooldown))+'%';
       if (bar.style.getPropertyValue('--ready') !== ready) bar.style.setProperty('--ready',ready);
+      if (this.displayed[i] === p.skill) return;
+      this.displayed[i] = p.skill;
+      const panel=bar.closest('.boost'), g=panel.querySelector('canvas').getContext('2d');
+      g.clearRect(0,0,20,20);
+      Sprites.portrait(g,p.skill,10,10);
+      panel.querySelector('b').textContent = (i ? m.duel ? '2P' : 'CPU' : '1P')+' · '+p.number+' '+p.skill.player;
+      const skill = panel.querySelector('strong');
+      skill.style.color = p.skill.color;
+      skill.textContent = p.skill.name;
     });
-    const banner = m.phase === 'play' && m.ball.fire ? 'fire' : m.phase;
+    const banner = m.phase === 'play' && m.ball.special ? m.ball.special : m.phase;
     if (this.banner === banner) return;
     this.banner = banner;
+    if (m.drill) this.shoot.disabled = banner !== 'play';
     this.labels.forEach((el,i)=>el.textContent = m.score[i]);
-    this.signal.className = banner;
-    this.signal.hidden = !['goal','ready','fire'].includes(banner);
-    if (banner === 'fire') {
-      this.signal.textContent = '烈焰爆射 !';
+    this.signal.className = m.ball.special ? 'special '+banner : banner;
+    this.signal.hidden = !m.ball.special && !['goal','ready','saved'].includes(banner);
+    if (m.ball.special) {
+      const p=m.ball.last;
+      const tag=document.createElement('span'),icon=document.createElement('canvas');
+      icon.width=icon.height=20;
+      Sprites.portrait(icon.getContext('2d'),p.skill,10,10);
+      tag.textContent=p.volley ? '凌空接力' : p.number+' 号 '+p.skill.player;
+      this.signal.style.setProperty('--accent',p.skill.color);
+      this.signal.replaceChildren(icon,tag,p.skill.name+' !');
+    } else if (banner === 'saved') {
+      this.signal.textContent = m.ball.owner.keeper ? '门将扑住了！' : '被拦下了！';
     } else if (banner === 'goal') {
       const subtitle = document.createElement('small');
       subtitle.textContent = m.lastGoal ? '闪电队得分' : '烈焰队得分';
@@ -1268,7 +1943,7 @@ class PitchView {
   }
 
   mark(p,isHuman,t) {
-    const x = Math.round(p.x), y = Math.round(p.y)-36, ctx = this.ctx;
+    const x = Math.round(p.x), y = Math.round(p.y)-(p.specialKick && p.kick ? 49 : 36), ctx = this.ctx;
     if (isHuman) {
       const top = y - 15 - Math.round(Math.sin(t*7));
       ctx.fillStyle = '#09132a';
@@ -1283,13 +1958,13 @@ class PitchView {
       ctx.fillText(p.team ? '2P' : '1P',x,top+9);
     }
     if (p.charge) {
-      const full = p.charge >= fullPower;
+      const full = p.charge >= p.skill.charge;
       ctx.fillStyle='#10152d';
       ctx.fillRect(x-15,y-3,30,6);
-      ctx.fillStyle=full && Math.floor(t*16)%2 ? '#fff8c9' : '#ff5b10';
-      ctx.fillRect(x-14,y-2,Math.ceil(Math.min(1,p.charge/fullPower)*28),4);
+      ctx.fillStyle=full && Math.floor(t*16)%2 ? '#fff8c9' : p.skill.color;
+      ctx.fillRect(x-14,y-2,Math.ceil(Math.min(1,p.charge/p.skill.charge)*28),4);
       ctx.fillStyle='#ffeb4a';
-      ctx.fillRect(x-14,y-2,Math.ceil(Math.min(1,p.charge/fullPower)*28),1);
+      ctx.fillRect(x-14,y-2,Math.ceil(Math.min(1,p.charge/p.skill.charge)*28),1);
       if (full) {
         for(let i=0;i<8;i++){
           const a=t*6+i*Math.PI/4;
@@ -1301,42 +1976,20 @@ class PitchView {
 
   football(b,t) {
     const x = Math.round(b.x), y = Math.round(b.y-6-b.z), ctx = this.ctx;
+    if (b.special) {
+      while(this.trail.length && this.trail[0].time<t-.25) this.trail.shift();
+      ShotArt.draw(ctx,b,t,this.trail);
+      this.trail.push({x:b.x,y:b.y,z:b.z,time:t});
+      return;
+    }
+    this.trail.length=0;
     if (b.shot) {
-      const speed = Math.hypot(b.vx,b.vy) || 1;
+      const len = Math.min(17,Math.hypot(b.vx,b.vy)/14);
       ctx.save();
       ctx.translate(x,y);
       ctx.rotate(Math.atan2(b.vy,b.vx));
-      if (b.fire) {
-        // Offset thin side jets from the white-hot core. The trailing edge flickers in steps.
-        const wave = Math.floor(t*24);
-        for (const side of [-1,1]) {
-          for (let i=8;i<53;i+=4) {
-            const j = Math.round(Math.sin(wave+i*.39)*2);
-            const h = Math.max(0,Math.floor((44-i)/7)+j);
-            ctx.fillStyle = '#eb300a';
-            ctx.fillRect(-i-5,side*(7+j)-h,6,h*2);
-            ctx.fillStyle = '#ff9812';
-            ctx.fillRect(-i-4,side*(6+j)-1,6,h > 1 ? 3 : 1);
-            ctx.fillStyle = '#ffeb4f';
-            if ((i+wave)%7<2) ctx.fillRect(-i-11,side*(12+j),4,1);
-          }
-        }
-        for (const [color,length,r] of [['#e63709',62,10],['#ff9510',51,8],['#fff02a',40,7],['#ffffdc',24,5]]) {
-          ctx.fillStyle=color;
-          for (let i=0;i<length;i+=2) {
-            const w = Math.ceil(r*(1-i/length));
-            const dy = Math.round(Math.sin(i*.29-wave)*i/21);
-            ctx.fillRect(-i,dy-w,3,w*2);
-          }
-        }
-        ctx.fillStyle='#ffec47';
-        ctx.beginPath();
-        ctx.arc(0,0,8,0,Math.PI*2);
-        ctx.fill();
-      } else {
-        ctx.fillStyle='#e6ffff91';
-        ctx.fillRect(-Math.min(17,speed/14),-2,Math.min(17,speed/14),4);
-      }
+      ctx.fillStyle='#e6ffff91';
+      ctx.fillRect(-len,-2,len,4);
       ctx.restore();
     }
     Sprites.ball(ctx,x,y,b.angle);
@@ -1354,8 +2007,9 @@ class PitchView {
     }
     Stadium.draw(ctx,t);
     const players = m.players.slice().sort((a,b)=>a.y-b.y);
+    const controlled = p => m.drill ? p.skill===m.drill : m.active[p.team] === p && (m.duel || p.team === 0);
     for (const p of [...players,b]) {
-      const human = m.active[p.team] === p && (m.duel || p.team === 0);
+      const human = controlled(p);
       const x = Math.round(p.x), y = Math.round(p.y);
       ctx.fillStyle = '#0c513f80';
       ctx.beginPath();
@@ -1379,10 +2033,17 @@ class PitchView {
       }
       Sprites.player(ctx,p,t);
     }
+    if (b.receiver && !m.drill && controlled(b.receiver)) {
+      ctx.strokeStyle=b.firstTouch ? '#fff892' : '#fff';
+      ctx.lineWidth=1;
+      ctx.beginPath();
+      ctx.ellipse(Math.round(b.receiver.x),Math.round(b.receiver.y),18+Math.sin(t*13)*2,7,0,0,2*Math.PI);
+      ctx.stroke();
+    }
     this.football(b,t);
     Stadium.front(ctx,t);
-    if (m.phase !== 'goal') {
-      for(const p of m.active) this.mark(p,m.duel || p.team===0,t);
+    if (!m.drill && m.phase !== 'goal') {
+      for(const p of m.active) this.mark(p,controlled(p),t);
     }
     this.particles = this.particles.filter(p=>{
       p.life-=dt;
@@ -1451,10 +2112,12 @@ class PitchView {
     for (const id of ['help','result','paused']) $(id).hidden = id !== next;
     Sound.music(next === 'play');
     pick(selected);
-    if (next === 'play') {
+    if (next === 'play' && match.drill) {
+      hints([['← →','换人'],['↑ ↓','瞄准'],['J','试踢'],['ESC','返回']]);
+    } else if (next === 'play') {
       hints(match.duel ?
         [['1P','WASD + J K L'],['2P','方向键 + 1 2 3'],['ESC','暂停']] :
-        [['WASD','移动'],['J','射门 / 铲球 · 长按蓄力'],['K','传球 / 换人'],['L','冲刺'],['ESC','暂停']]);
+        [['WASD','移动'],['J','射门 / 铲球 · 长按必杀'],['K','传球 / 换人'],['K J','凌空接力'],['L','冲刺'],['ESC','暂停']]);
     } else if (next === 'help') {
       hints([['ESC','返回']]);
     } else {
@@ -1464,14 +2127,42 @@ class PitchView {
     }
   }
 
-  function start(duel) {
+  const lineup = $('lineup');
+  for(const skill of Skills.roster) {
+    const button = document.createElement('button'), portrait = document.createElement('canvas');
+    portrait.width = portrait.height = 20;
+    Sprites.portrait(portrait.getContext('2d'),skill,10,10);
+    button.className = skill.team ? 'blue' : 'red';
+    button.title = skill.player+' · '+skill.name;
+    button.setAttribute('aria-label',button.title);
+    button.append(portrait,skill.number+' '+skill.player);
+    lineup.append(button);
+  }
+
+  function chooseSkill(index) {
+    const skills = Skills.roster;
+    const skill = skills[(index+skills.length)%skills.length];
+    match.practice(skill);
+    view.reset();
+    clearInput();
+    Array.from(lineup.children).forEach((item,i)=>item.setAttribute('aria-pressed',String(skills[i]===skill)));
+    const title = $('lesson').querySelector('b');
+    title.style.color = skill.color;
+    title.textContent = skill.name;
+    $('lesson').querySelector('span').textContent = skill.tip;
+    view.draw(match);
+  }
+
+  function start(duel,practice = false) {
     view.reset();
     match = new Match(duel,level,(name,p)=>{
       if (name === 'goal') clearInput();
       Sound.play(name);
       view.effect(name,p);
     });
-    $('boost1').hidden = !duel;
+    $('lab').hidden = !practice;
+    $('field').classList.toggle('practice',practice);
+    if (practice) chooseSkill(0);
     show('play');
     view.draw(match);
   }
@@ -1480,7 +2171,7 @@ class PitchView {
     const [r,b] = match.score;
     $('verdict').textContent = r === b ? '平分秋色' : r > b ? '烈焰队获胜！' : '闪电队获胜！';
     $('finalScore').textContent = r+' : '+b;
-    const fields = {shots:'射门',fire:'火焰射门',steals:'抢断',saves:'扑救'};
+    const fields = {shots:'射门',specials:'必杀',volleys:'凌空接力',steals:'抢断',saves:'扑救'};
     $('report').replaceChildren(...Object.entries(fields).map(([key,label])=>{
       const row = document.createElement('div');
       const scores = match.stats.map(stats=>{
@@ -1528,16 +2219,18 @@ class PitchView {
     Sound.play('choose');
     switch (action) {
       case 'solo': start(false); break;
+      case 'practice': start(false,true); break;
+      case 'strike': pressed.add('KeyJ'); break;
       case 'duel': start(true); break;
       case 'pause': show('paused'); break;
       case 'resume': show('play'); break;
       case 'help': show('help'); break;
-      case 'back': show(match ? 'paused' : 'home',match ? 1 : 2); break;
-      case 'restart': start(match.duel); break;
+      case 'back': show(match ? 'paused' : 'home',match ? 1 : 3); break;
+      case 'restart': start(match.duel,!!match.drill); break;
       case 'home': {
-        const duel = match.duel;
+        const selected = match.drill ? 2 : match.duel ? 1 : 0;
         match = null;
-        show('home',duel ? 1 : 0);
+        show('home',selected);
         break;
       }
     }
@@ -1547,7 +2240,10 @@ class PitchView {
     const button = e.target.closest('button');
     if (!button) return;
     button.blur();
-    act(button.dataset.action);
+    if (button.parentElement === lineup) {
+      chooseSkill(Array.from(lineup.children).indexOf(button));
+      Sound.play('move');
+    } else act(button.dataset.action);
   });
   game.addEventListener('pointermove',e=>{
     const button = e.target.closest('.choices button');
@@ -1577,6 +2273,15 @@ class PitchView {
     if (key === 'KeyF') return act('screen');
     document.activeElement?.blur();
     if (screen === 'play') {
+      if (match.drill) {
+        if (key==='Escape') return act('home');
+        if (['KeyA','KeyD','ArrowLeft','ArrowRight','KeyK'].includes(key)) {
+          chooseSkill(Skills.roster.indexOf(match.drill)+(['KeyA','ArrowLeft'].includes(key) ? -1 : 1));
+          Sound.play('move');
+          return;
+        }
+        if (enter) return act('strike');
+      }
       if (key === 'Escape' || key === 'KeyP') return act('pause');
       if (match.phase === 'goal') return;
       held.add(key);
@@ -1609,11 +2314,13 @@ class PitchView {
 
   const has = (...keys) => keys.some(k=>held.has(k));
   const tap = (...keys) => keys.some(k=>pressed.has(k));
+  // A direction pressed and released between frames still steers the accompanying pass.
+  const directionKey = key => held.has(key) || pressed.has(key);
   function inputs() {
-    const arrowsX = +has('ArrowRight')-has('ArrowLeft'), arrowsY = +has('ArrowDown')-has('ArrowUp');
+    const arrowsX = +directionKey('ArrowRight')-directionKey('ArrowLeft'), arrowsY = +directionKey('ArrowDown')-directionKey('ArrowUp');
     const red = {
-      x:(+has('KeyD')-has('KeyA')) || (match.duel ? 0 : arrowsX),
-      y:(+has('KeyS')-has('KeyW')) || (match.duel ? 0 : arrowsY),
+      x:(+directionKey('KeyD')-directionKey('KeyA')) || (match.duel ? 0 : arrowsX),
+      y:(+directionKey('KeyS')-directionKey('KeyW')) || (match.duel ? 0 : arrowsY),
       shoot:tap('KeyJ','Space'), hold:has('KeyJ','Space'), pass:tap('KeyK'), dash:tap('KeyL')
     };
     if (!match.duel) return [red];
@@ -1625,8 +2332,12 @@ class PitchView {
     if (screen === 'play') {
       pending += Math.min(.1,(now-previousTime)/1000);
       while (pending >= tick) {
-        match.step(inputs());
-        pressed.clear();
+        // Keep taps made during the special's hit stop until the first playable tick.
+        if (match.windup > 0) match.step();
+        else {
+          match.step(inputs());
+          pressed.clear();
+        }
         pending -= tick;
       }
       view.draw(match);
