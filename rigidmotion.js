@@ -256,9 +256,12 @@
       if(!state.reportChoices.length){message('先选出你认为能保证只做刚体搬动的记录。',true);return;}
       if(!state.reportBReason){message('还要完成对记录B的诊断。',true);return;}
       if(![state.lengthAnswer,state.angleAnswer,state.scaleLengthAnswer,state.scaleAreaAnswer].every(value=>String(value).trim())){message('把对应长度、角度、缩放后的长度和面积倍数补完整。',true);return;}
+      if(!L.transferMeasures){message('课程更新还没加载完整，请联网刷新后再检查。这次输入未计入作答。',true);return;}
+      const measures=L.transferMeasures(state);
+      if(!Object.values(measures).every(Number.isFinite)){message('请核对数字和单位。边长用厘米，角度用度，面积填倍数。也可以只写数字，这次输入未计入作答。',true);return;}
       const why=validReason(state.transferReason,state.transferUnsure);if(!why){message('留一句判断依据；暂时说不清也可以如实勾选。',true);return;}
       const graded=L.gradeTransfer(state),correct=Object.values(graded).every(Boolean);
-      const answer='满足刚体搬动：'+state.reportChoices.join('、')+'；B诊断：'+(L.reportBReasons.find(item=>item.id===state.reportBReason)?.text||state.reportBReason)+'；A′B′='+state.lengthAnswer+'cm；对应角='+state.angleAnswer+'°；放大边长='+state.scaleLengthAnswer+'cm；面积倍数='+state.scaleAreaAnswer;
+      const answer='满足刚体搬动：'+state.reportChoices.join('、')+'；B诊断：'+(L.reportBReasons.find(item=>item.id===state.reportBReason)?.text||state.reportBReason)+'；A′B′='+measures.length+'cm；对应角='+measures.angle+'°；放大边长='+measures.scaleLength+'cm；面积倍数='+measures.scaleArea;
       log.submit(2,answer,correct,why);state.transferAttempted=true;save();
       if(!correct){log.help(2,'自动反馈：工程质检');render();return;}
       log.note(2,'结构化质检全部正确；开放解释保留原话，未自动判断语义质量。');

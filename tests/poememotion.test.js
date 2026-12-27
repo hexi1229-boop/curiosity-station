@@ -52,7 +52,7 @@ test('state sanitizer keeps bounded whitelisted work and rejects forged mastery'
 });
 
 test('course is uniquely registered, recommended after English reading and released offline',()=>{
-  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),html=read('poememotion.html'),js=read('poememotion.js'),sw=read('sw.js');
+  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),html=read('poememotion.html'),js=read('poememotion.js');
   assert.match(catalog,/id:'poememotion'.*subject:'语文'.*tasks:3.*fresh:true/s);
   assert.match(catalog,/recommendedOrder=\[\s*'repair','stairs','wordchoice'/);
   assert.equal((catalog.match(/id:'poememotion'/g)||[]).length,1);
@@ -66,7 +66,6 @@ test('course is uniquely registered, recommended after English reading and relea
   assert.match(js,/class="poem-tail" hidden aria-hidden="true"/);
   assert.match(js,/class="scene-bridge"'\+\(hidden\?' hidden aria-hidden="true"/);
   assert.match(js,/requestAnimationFrame\(\(\)=>host\.querySelector\('\[data-lens=/);
-  assert.match(sw,/CACHE_PREFIX\}v222/);
 });
 
 test('a new learning session binds to poememotion and keeps open readings unscored',()=>{

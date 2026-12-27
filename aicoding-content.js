@@ -1,6 +1,7 @@
 /* Pure course contract and deterministic teaching simulator for AI coding. */
 (function(root){
   'use strict';
+  const inUnit=typeof module!=='undefined'&&module.exports?require('./answer-units.js'):root.answerInUnit||(value=>String(value??'').trim());
 
   const id='aicoding';
   const title='AI 写的代码，为什么还不能直接发射？';
@@ -125,8 +126,12 @@
     if(operator==='less-equal')return battery<=needed?'abort':'execute';
     return battery===needed?'abort':'execute';
   }
+  function readEnergy(value){
+    const text=inUnit(value,'格');
+    return /^\+?\d+(?:\.\d+)?$/.test(text)?Number(text):NaN;
+  }
   function gradeTransfer(value){
-    const routeEnergy=Number(value?.routeEnergy),neededEnergy=Number(value?.neededEnergy);
+    const routeEnergy=readEnergy(value?.routeEnergy),neededEnergy=readEnergy(value?.neededEnergy);
     const predictions=value?.predictions&&typeof value.predictions==='object'?value.predictions:{};
     const operator=['less','less-equal','equal'].includes(value?.operator)?value.operator:'';
     return {
@@ -162,6 +167,6 @@
     };
   }
 
-  root.AICodingLesson={id,title,tasks,requirementIds,required,coldChoices,scenarioIds,scenarios,baseProgram,fixedProgram,transferCases,transferCaseIds,sanitizeProgram,sameProgram,runRover,runSuite,gradeCold,gradeRover,transferOutcome,gradeTransfer,sanitizeState,pointKey,hasReason};
+  root.AICodingLesson={id,title,tasks,requirementIds,required,coldChoices,scenarioIds,scenarios,baseProgram,fixedProgram,transferCases,transferCaseIds,sanitizeProgram,sameProgram,runRover,runSuite,gradeCold,gradeRover,transferOutcome,readEnergy,gradeTransfer,sanitizeState,pointKey,hasReason};
   if(typeof module!=='undefined'&&module.exports)module.exports=root.AICodingLesson;
 })(typeof window!=='undefined'?window:globalThis);

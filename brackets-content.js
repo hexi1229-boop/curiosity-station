@@ -74,8 +74,6 @@
   function evaluateLinear(expression,x){return validLinear(expression)&&Number.isFinite(x)?expression.x*x+expression.constant:NaN;}
   function gradeLab(state){
     return {
-      gates:sameSet(state?.gateActions,gateActions),
-      samples:Array.isArray(state?.sampleValues)&&new Set(state.sampleValues).size>=2,
       expandedX:integer(state?.expandedX)===-6,
       expandedConstant:integer(state?.expandedConstant)===8,
       finalX:integer(state?.finalX)===-1,

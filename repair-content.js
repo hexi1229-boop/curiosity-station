@@ -1,6 +1,7 @@
 /* Teaching material and fresh transfer tasks. No student answer sheets or personal data. */
 (function(root){
  'use strict';
+  const inUnit=typeof module!=='undefined'&&module.exports?require('./answer-units.js'):root.answerInUnit||(value=>String(value??'').trim());
  const lessons=[
   {id:'target',subject:'数学',title:'求出了 c，答完了吗？',focus:'先认清目标，再决定除法的方向。',source:'已知 a×b＝1/4，a×b×c＝1/5，求 1/c。',body:'<p>先把 a×b 看成同一个整体，就得到 <strong>1/4 × c＝1/5</strong>。所以 c＝1/5 ÷ 1/4＝4/5。</p><div class="relation"><span>1/4</span><span>乘 4/5 →<br>← 乘 5/4</span><span>1/5</span></div><p>从 1/4 到 1/5，量变小，乘的数是 4/5；反过来恢复原量，要乘 5/4。<strong>c 与 1/c 是两个不同的目标。</strong></p><p class="answer-line">本题：1/c＝5/4。也可直接算 (a×b) ÷ (a×b×c)＝(1/4)÷(1/5)＝5/4。</p><p>最后把答案放回问题里读一遍：“我现在写的是 c，还是 1/c？”不是每道题都要先求 c，直接找到所求量的关系也可以。</p>',takeaway:'算出的数，要能说出它是谁。'},
   {id:'work',subject:'数学',title:'7/8 是几天，还是完成了多少？',focus:'把工作量、每天完成量和时间分开。',source:'杨阿姨单独做需6天，洪阿姨单独做需8天。合作3天后，剩下的由洪阿姨单独做，还需几天？',body:'<p>把整批童装看成单位“1”。杨每天完成全部的 1/6，洪每天完成全部的 1/8；合作每天完成 7/24。</p><ol class="steps"><li>合作3天：3×(1/6＋1/8)＝7/8。<b>这是已完成的工作量占比，不能写“天”。</b></li><li>还剩：1－7/8＝1/8。这仍是工作量占比。</li><li>洪每天完成1/8，剩下的也是1/8，所以还需 (1/8)÷(1/8)＝1天。</li></ol><p class="answer-line">工作量 ÷ 每天完成的工作量＝所需天数。本题问“还需”，答案是1天；从开工到完工一共4天，是另一个量。</p><div id="work-model"></div><p>下面的24件只是帮助看见关系的假设，不是题目给定的实际总件数。</p>',takeaway:'每个中间数都带着含义，不能一路都写“天”。'},
@@ -173,11 +174,29 @@
   if(cursor<text.length)tokens.push({text:text.slice(cursor)});return tokens;
  }
  function workModel(day){if(!Number.isInteger(day)||day<0||day>3)throw Error('模型只显示合作的0至3天');return {day,total:24,yangPerDay:4,hongPerDay:3,done:7*day,left:24-7*day,fraction:[7*day,24]};}
- function fraction(value){const s=String(value).trim().replace(/倍$/,'').trim(),mixed=/^(\d+)\s*(?:又|\s)\s*(\d+)\s*\/\s*(\d+)$/.exec(s),simple=/^(\d+)\s*\/\s*(\d+)$/.exec(s);if(mixed&&+mixed[3]>0)return +mixed[1]+mixed[2]/mixed[3];if(simple&&+simple[2]>0)return simple[1]/simple[2];if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);return null;}
- function numberValue(s){return /^\d+(?:\.\d+)?$/.test(s)?Number(s):null;}
+ function fraction(value,unit){
+  const text=inUnit(value,unit);
+  const m=/^(?:(\d+)(?:\s*又\s*|\s+))?(\d+)\s*\/\s*(\d+)$/.exec(text);
+  if(!m)return null;
+  const whole=BigInt(m[1]||0),part=BigInt(m[2]),denominator=BigInt(m[3]);
+  if(!denominator||(m[1]&&part>=denominator))return null;
+  return [whole*denominator+part,denominator];
+ }
+ function numberValue(value,unit){
+  const text=inUnit(value,unit);
+  return /^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)&&Number.isFinite(Number(text))?Number(text):null;
+ }
  function grade(q,value){
-  if(q.kind==='pair')return Array.isArray(value)&&value.length===q.expected.length&&q.expected.every((n,i)=>numberValue(value[i])===n);
-  if(q.kind==='open')return null;if(q.kind==='choice')return Number.isInteger(value)&&value===q.expected;if(q.kind==='fraction'){const n=fraction(value);return n!==null&&Math.abs(n-q.expected[0]/q.expected[1])<1e-8;}if(q.kind==='number'){const s=String(value).trim().replace(/(?:小时|天|时|h)$/i,'').trim();return numberValue(s)===q.expected;}return [q.expected,...(q.accepted||[])].includes(String(value).trim());}
+  if(q.kind==='pair')return Array.isArray(value)&&value.length===q.expected.length&&q.expected.every((n,i)=>numberValue(value[i],q.unit)===n);
+  if(q.kind==='open')return null;
+  if(q.kind==='choice')return Number.isInteger(value)&&value===q.expected;
+  if(q.kind==='fraction'){
+   const ratio=fraction(value,q.unit);
+   return ratio!==null&&ratio[0]*BigInt(q.expected[1])===ratio[1]*BigInt(q.expected[0]);
+  }
+  if(q.kind==='number')return numberValue(value,q.unit)===q.expected;
+  return [q.expected,...(q.accepted||[])].includes(String(value).trim());
+ }
  function carryRecords(records,questions){return questions.map((q,i)=>{const r=records[i],context=[q.context,q.source,q.task].filter(Boolean).join(' ');return r?.title===q.title&&r.context===context?JSON.parse(JSON.stringify(r)):null;});}
- root.RepairLesson={lessons,rounds,readingNotes,readingTokens,workModel,warehousePlan,directionModel,directionDiagram,numberValue,grade,carryRecords};if(typeof module!=='undefined'&&module.exports)module.exports=root.RepairLesson;
+ root.RepairLesson={lessons,rounds,readingNotes,readingTokens,workModel,warehousePlan,directionModel,directionDiagram,numberValue,fraction,grade,carryRecords};if(typeof module!=='undefined'&&module.exports)module.exports=root.RepairLesson;
 })(typeof window!=='undefined'?window:globalThis);

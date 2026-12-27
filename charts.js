@@ -110,7 +110,7 @@ const questions=[
   {skill:'用证据写结论',title:'多出的 4 公里，对一次任务有用吗？',context:'旧款续航 80 公里，新款 84 公里。这次任务全程 82 公里，中途不能充电。只按这些教学数据比较续航，其他条件相同。',type:'writing'}
 ];
 let feedbackLog=LearningFeedback.create('两张图都没造假，为什么结论相反？',[{title:'读图判断',context:'同一组 80 和 84 公里的数据，两张图给出的印象不同。'},...questions.slice(1)]);
-function saveCharts() {feedbackLog.point({charts:{records,selectedFirst,firstLocked,questionIndex,seenStarts:[...seenStarts],axis:Number($('#axis-start').value),panel:document.querySelector('[data-panel].current')?.dataset.panel||'judge'}});}
+function saveCharts() {feedbackLog.point({charts:{records,selectedFirst,firstLocked,questionIndex,seenStarts:[...seenStarts],axis:Number($('#axis-start').value),panel:document.querySelector('[data-panel].current')?.dataset.panel||'observe'}});}
 const box=$('#chart-question');
 function feedback(message, error=false) {
   $('#question-feedback').textContent=message;
@@ -201,7 +201,7 @@ if(savedCharts) {
   $('#start-lab').disabled=selectedFirst===null;
   if(firstLocked){$('[data-panel="lab"]').disabled=false;$('#start-lab').textContent='回到坐标轴实验 →';$('#first-feedback').textContent='上次的首次判断已恢复，继续检查证据。';}
   changeStart(savedCharts.axis);
-  const panel=savedCharts.panel;
+  const panel=savedCharts.panel==='judge'?'observe':savedCharts.panel;
   // Restore navigation without counting a new help event.
   document.querySelectorAll('.rocket-panel').forEach(el=>el.hidden=el.id!==panel);
   document.querySelectorAll('[data-panel]').forEach(button=>{const current=button.dataset.panel===panel;button.classList.toggle('current',current);if(current)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});

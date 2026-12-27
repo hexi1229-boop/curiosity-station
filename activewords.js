@@ -64,7 +64,7 @@
       stuck:'“卡住”要把整个词块一起取出；不要只留下 stuck。',
       try:'“试一试”需要 give / gave、a 和 try 共同出现，中间可以换成具体办法。',
       figure:'找到原因或办法时，out 也是整个词块的一部分。',
-      better:'比较效果时，需要把 work / worked 和 better 连在一起。'
+      better:'比较效果时试试 work better 或 worked much better。'
     };
     const wrong=L.chunks.filter(chunk=>!result?.[chunk.id]);
     return wrong.length?'<div class="activewords-feedback" role="status" aria-live="polite" aria-label="需要修订的词块">'+wrong.map(chunk=>'<p><b>'+esc(chunk.function)+'：</b>'+esc(notes[chunk.id])+'</p>').join('')+'</div>':'';
@@ -88,18 +88,17 @@
   }
   function renderBaseline(){
     const body='<p class="activewords-lead">先别找词表。看三格记录，直接对队友说：发生了什么？团队怎样解决？</p>'+storyStrip()+
-      '<p class="english-prompt" lang="en">Tell your teammate what happened and what the team changed.</p><div class="persuade-reason"><label for="baseline-text">先大声说，再补记你刚才实际说出的英语</label><textarea id="baseline-text" rows="4" maxlength="1200" placeholder="不必写得漂亮；保留现在真正能调出的英语。">'+esc(state.baselineText)+'</textarea><label class="spoken-check"><input id="baseline-spoken" type="checkbox" '+(state.baselineSpoken?'checked':'')+'>我先开口说了，再补记文字</label><label class="reason-unsure"><input id="baseline-unsure" type="checkbox" '+(state.baselineUnsure?'checked':'')+'>我暂时想不起来，先如实记录</label></div>';
+      '<p class="english-prompt" lang="en">Tell your teammate what happened and what the team changed.</p><div class="persuade-reason"><label for="baseline-text">先大声说，愿意的话再补记英语原话</label><textarea id="baseline-text" rows="4" maxlength="1200" placeholder="不必写得漂亮；保留现在真正能调出的英语。">'+esc(state.baselineText)+'</textarea><label class="spoken-check"><input id="baseline-spoken" type="checkbox" '+(state.baselineSpoken?'checked':'')+'>我已经用英语讲了一遍</label><label class="reason-unsure"><input id="baseline-unsure" type="checkbox" '+(state.baselineUnsure?'checked':'')+'>我暂时想不起来，先如实记录</label></div>';
     host.innerHTML=base('现场一 · 封存首答','眼熟的表达，没有词表还能自己出现吗？',body,'<button class="primary" id="baseline-submit">封存这次提取 →</button>');
     bindField('baseline-text',value=>{state.baselineText=value;if(value.trim()){state.baselineUnsure=false;const unsure=host.querySelector('#baseline-unsure');if(unsure)unsure.checked=false;}save();});
-    host.querySelector('#baseline-spoken').onchange=event=>{state.baselineSpoken=event.target.checked;save();};
+    host.querySelector('#baseline-spoken').onchange=event=>{state.baselineSpoken=event.target.checked;if(state.baselineSpoken){state.baselineUnsure=false;host.querySelector('#baseline-unsure').checked=false;}save();};
     host.querySelector('#baseline-unsure').onchange=event=>{state.baselineUnsure=event.target.checked;if(event.target.checked){state.baselineSpoken=false;host.querySelector('#baseline-spoken').checked=false;}save();};
     host.querySelector('#baseline-submit').onclick=()=>{
       const answer=state.baselineText.trim();
-      if(!answer&&!state.baselineUnsure){message('先留下实际说出的英语；暂时想不起来也可以如实勾选。',true);return;}
-      if(answer&&!state.baselineSpoken){message('这一步要先开口。说完后再勾选并保存文字。',true);return;}
-      if(answer&&!L.meaningfulEnglish(answer,3)){message('再补成一个能表达完整意思的英语短句，或如实记录暂时想不起来。',true);return;}
-      log.submit(0,answer||'暂时想不起来',null,answer||'暂时想不起来');
-      log.note(0,state.baselineSpoken?'孩子自报先口头表达，再补记文字':'孩子如实记录暂时无法主动提取；本站未录音核验');
+      if(!state.baselineSpoken&&!state.baselineUnsure){message('说过后勾选确认，暂时想不起来也可以如实记录。',true);return;}
+      const first=answer||(state.baselineSpoken?'自报已口述，未留文字':'暂时想不起来');
+      log.submit(0,first,null,first);
+      log.note(0,state.baselineSpoken?'孩子自报已口头表达，未录音核验':'孩子自报暂时想不起来');
       state.phase0='saved';save();render(true);
     };
   }
@@ -148,26 +147,35 @@
     host.querySelector('#recall-oral-done').onclick=()=>{state.recallOral=true;save();log.note(1,'孩子自报完成一次不看词表的口头复述；本站未录音核验');log.finish(1,'有首字母支架完成提取，并自报脱稿复述');render(true);};
     host.querySelector('#recall-oral-skip').onclick=()=>{state.recallOral=false;save();log.note(1,'当前未自报完成口头复述，只保留文字提取证据');log.finish(1,'完成文字提取；未自报口头复述');render(true);};
   }
+  // These two scenes capture self-reports. Only the earlier, guided recall has a target answer.
+  function saveRetelling(index,answer,spoken){
+    if(!answer&&!spoken){message('先开口说给队友听，说完后勾选确认。文字可留空。',true);return false;}
+    const entry=answer||'自报已口述，未留文字';
+    if(log.records[index].attempts.at(-1)?.answer!==entry)log.submit(index,entry,null,entry);
+    if(!spoken){message('第一次补记已保留。用英语讲过后，请勾选确认。',true);return false;}
+    return true;
+  }
+  function finishRetelling(index,answer){
+    const found=L.extractChunks(answer);
+    const terms=L.chunks.filter(c=>found.includes(c.id)).map(c=>c.base);
+    if(L.meaningfulEnglish(answer,1))log.note(index,terms.length?'文字中可能用到的词块（仅供回看） '+terms.join(' / '):'未匹配到示例词块，其他说法也可以表达同一意思');
+    const helped=log.records[index].helps.some(help=>help.phase!=='完成后回看');
+    log.finish(index,'孩子自报已口述，未录音或自动判分。'+(helped?'使用过提示':'未打开提示'));
+    render(true);
+  }
   function renderSportOral(){
-    const body='<p class="activewords-lead">场景换成球场，资料也换成比分牌和教练便笺。这里没有首字母和填写格：先说2—4句，再补记实际说出的内容。</p><section class="scoreboard"><b>8 : 11</b><p>连续两次长传被截，队伍落后3分。</p><b>11 : 11</b><p>改用短传配合后，连得3分。</p></section><section class="coach-note"><b>教练便笺</b><p>先试一次短传；观察对手为什么总能提前扑向左侧。</p><p>队员发现：对手看到持球队员抬手，就会提前移动。</p></section><div class="persuade-reason"><label for="sport-text">球场过程</label><textarea id="sport-text" rows="5" maxlength="1200" placeholder="说清遇到的问题、尝试和结果；不必照搬示例。">'+esc(state.sportText)+'</textarea><label class="spoken-check"><input id="sport-spoken" type="checkbox" '+(state.sportSpoken?'checked':'')+'>我先开口说了，再补记文字</label></div><details class="persuade-help" data-help="过去时小提示"><summary>只需要一个时态提示</summary><p>讲刚才发生的事，可以用 <span lang="en">got / gave / figured / worked</span>。本课不会因为轻微时态错误否定词块提取。</p></details>'+fullChunkHelp('真正卡住时查看四张词块卡');
+    const body='<p class="activewords-lead">场景换成球场，资料也换成比分牌和教练便笺。用自己的话讲给队友听。想想他能不能听懂长传出了什么问题、队里换了什么办法、比分怎么变了。</p><section class="scoreboard"><b>8 : 11</b><p>连续两次长传被截，队伍落后3分。</p><b>11 : 11</b><p>改用短传配合后，连得3分。</p></section><section class="coach-note"><b>教练便笺</b><p>先试一次短传；观察对手为什么总能提前扑向左侧。</p><p>队员发现：对手看到持球队员抬手，就会提前移动。</p></section><div class="persuade-reason"><label for="sport-text">球场过程（可选，补记你说过的英语）</label><textarea id="sport-text" rows="5" maxlength="1200" placeholder="说清遇到的问题、尝试和结果；不必照搬示例。">'+esc(state.sportText)+'</textarea><label class="spoken-check"><input id="sport-spoken" type="checkbox" '+(state.sportSpoken?'checked':'')+'>我已用英语讲过这次配合，队友能听到问题、尝试和结果</label></div><details class="persuade-help" data-help="过去时小提示"><summary>只需要一个时态提示</summary><p>讲刚才发生的事，可以用 <span lang="en">got / gave / figured / worked</span>。本课不会因为轻微时态错误否定词块提取。</p></details>'+fullChunkHelp('真正卡住时查看四张词块卡');
     host.innerHTML=base('现场三 · 逐步撤架','不用词表，把球场过程重新组织出来',body,'<button class="primary" id="sport-oral-submit">保存球场表达 →</button>');
     bindField('sport-text',value=>{state.sportText=value;save();});
     host.querySelector('#sport-spoken').onchange=event=>{state.sportSpoken=event.target.checked;save();};
     host.querySelector('#sport-oral-submit').onclick=()=>{
-      const answer=state.sportText.trim(),used=L.extractChunks(answer);
-      if(!L.meaningfulEnglish(answer,7)){message('请留下刚才说出的2—4句英语，让问题、尝试或结果至少出现两部分。',true);return;}
-      const last=log.records[2].attempts[log.records[2].attempts.length-1];
-      if(last?.answer!==answer)log.submit(2,answer,null,answer);
-      if(!state.sportSpoken){message('先把意思说给队友听，再勾选；已经写下的第一次表达会保留。',true);return;}
-      if(new Set(used).size<2){message('补记的实际表达中还只能识别到'+new Set(used).size+'个完整词块；至少让两个词块回到句子里。',true);return;}
-      log.note(2,'孩子自报完成球场口头表达；文字中可识别词块：'+used.join('、'));
-      const helped=log.records[2].helps.some(help=>help.phase!=='完成后回看');
-      log.finish(2,(helped?'使用过词块或时态提示；':'未打开提示；')+'补记正文中含至少两个完整词块');render(true);
+      const answer=state.sportText.trim();
+      if(saveRetelling(2,answer,state.sportSpoken))finishRetelling(2,answer);
     };
     bindHelp(2);
   }
   function renderTransfer(){
-    const body='<p class="activewords-lead">最后一次，情境和资料形式都变了。先读聊天记录，再直接解释“发生了什么、怎样解决”。</p><section class="chat-log" aria-label="月球车维修聊天记录"><div class="chat-line"><time>09:10 · TEST FIELD</time>Rover 2 stopped in loose sand.</div><div class="chat-line"><time>09:13 · KAI</time>I lowered the tire pressure and tried again, but the rover still stopped at the same shadow.</div><div class="chat-line"><time>09:16 · MEI</time>The log showed that the left sensor was reading the shadow as a rock.</div><div class="chat-line"><time>09:18 · TEAM</time>We recalibrated the sensor and tried the route again.</div><div class="chat-line"><time>09:20 · RESULT</time>Rover 2 crossed the field in 38 seconds — 12 seconds faster.</div></section><p class="english-prompt" lang="en">Explain what happened and how the problem was solved.</p><div class="persuade-reason"><label for="transfer-text">先口头说20—40秒，再留下刚才实际说出的英语</label><textarea id="transfer-text" rows="6" maxlength="1200" placeholder="没有完整句架；按自己认为清楚的顺序组织。">'+esc(state.transferText)+'</textarea><label class="spoken-check"><input id="transfer-spoken" type="checkbox" '+(state.transferSpoken?'checked':'')+'>我先开口说了，再补记文字</label></div><h3>只补记你刚才实际用过的词块</h3><div class="transfer-chunks">'+state.transferChunks.map((value,i)=>'<label for="transfer-chunk-'+i+'">词块 '+(i+1)+'（可留空）<input id="transfer-chunk-'+i+'" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(value)+'"></label>').join('')+'</div><div class="activewords-checks"><label><input type="checkbox" data-transfer-check="problem" '+(state.transferChecks.includes('problem')?'checked':'')+'>我说到了遇到的阻碍和尝试</label><label><input type="checkbox" data-transfer-check="finding" '+(state.transferChecks.includes('finding')?'checked':'')+'>我说到了团队发现的原因与调整</label><label><input type="checkbox" data-transfer-check="result" '+(state.transferChecks.includes('result')?'checked':'')+'>我用结果比较说明了是否改善</label></div>'+fullChunkHelp('真正卡住时，再打开词块提示');
+    const body='<p class="activewords-lead">最后一次，情境和资料形式都变了。先读聊天记录，再直接解释“发生了什么、怎样解决”。</p><section class="chat-log" aria-label="月球车维修聊天记录"><div class="chat-line"><time>09:10 · TEST FIELD</time>Rover 2 stopped in loose sand.</div><div class="chat-line"><time>09:13 · KAI</time>I lowered the tire pressure and tried again, but the rover still stopped at the same shadow.</div><div class="chat-line"><time>09:16 · MEI</time>The log showed that the left sensor was reading the shadow as a rock.</div><div class="chat-line"><time>09:18 · TEAM</time>We recalibrated the sensor and tried the route again.</div><div class="chat-line"><time>09:20 · RESULT</time>Rover 2 crossed the field in 38 seconds — 12 seconds faster.</div></section><p class="english-prompt" lang="en">Explain what happened and how the problem was solved.</p><div class="persuade-reason"><label for="transfer-text">先口头说20—40秒，可补记英语原话</label><textarea id="transfer-text" rows="6" maxlength="1200" placeholder="没有完整句架；按自己认为清楚的顺序组织。">'+esc(state.transferText)+'</textarea><label class="spoken-check"><input id="transfer-spoken" type="checkbox" '+(state.transferSpoken?'checked':'')+'>我已经用英语讲了一遍</label></div><h3>你还记得刚才用了哪些词块吗？（选填）</h3><div class="transfer-chunks">'+state.transferChunks.map((value,i)=>'<label for="transfer-chunk-'+i+'">词块 '+(i+1)+'（可留空）<input id="transfer-chunk-'+i+'" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(value)+'"></label>').join('')+'</div><div class="activewords-checks"><label><input type="checkbox" data-transfer-check="problem" '+(state.transferChecks.includes('problem')?'checked':'')+'>我说到了遇到的阻碍和尝试</label><label><input type="checkbox" data-transfer-check="finding" '+(state.transferChecks.includes('finding')?'checked':'')+'>我说到了团队发现的原因与调整</label><label><input type="checkbox" data-transfer-check="result" '+(state.transferChecks.includes('result')?'checked':'')+'>我用结果比较说明了是否改善</label></div>'+fullChunkHelp('真正卡住时，再打开词块提示');
     host.innerHTML=base('现场四 · 独立迁移','聊天记录里没有词表，你能主动调出几个？',body,'<button class="primary" id="transfer-submit">封存这次独立表达 →</button>');
     bindField('transfer-text',value=>{state.transferText=value;save();});
     host.querySelector('#transfer-spoken').onchange=event=>{state.transferSpoken=event.target.checked;save();};
@@ -175,19 +183,12 @@
     host.querySelectorAll('[data-transfer-check]').forEach(input=>input.onchange=()=>{state.transferChecks=[...host.querySelectorAll('[data-transfer-check]:checked')].map(item=>item.dataset.transferCheck);save();});
     host.querySelector('#transfer-submit').onclick=()=>{
       const answer=state.transferText.trim();
-      const used=new Set(L.extractChunks(answer));
-      const noted=new Set(L.extractChunks(state.transferChunks.join(' ')));
-      if(!L.meaningfulEnglish(answer,8)){message('请留下刚才说出的英语，让队友能听懂问题、办法和结果。',true);return;}
-      const last=log.records[3].attempts[log.records[3].attempts.length-1];
-      if(last?.answer!==answer)log.submit(3,answer,null,answer);
-      if(!state.transferSpoken){message('先真正说一次，再勾选并留下文字；网页不会调用麦克风。',true);return;}
-      if(used.size<3){message('补记的实际表达中还只能识别到'+used.size+'个完整词块；先自己再想一次，需要时再打开提示。',true);return;}
-      if(!['problem','finding','result'].every(value=>state.transferChecks.includes(value))){message('回看聊天记录，确认阻碍、发现和结果三部分都已经说到。',true);return;}
-      log.note(3,'补记正文中识别到'+used.size+'个不同词块；另行自报词块栏识别到'+noted.size+'个，未用于抬高通过数');
-      log.note(3,'开放英语未按关键词自动判断语义质量');
-      log.note(3,'孩子自报完成20—40秒口头表达；本站未录音核验');
-      const helped=log.records[3].helps.some(help=>help.phase!=='完成后回看');
-      log.finish(3,'新情境中自报口头表达；补记正文含至少3个词块；'+(helped?'使用过完整词块提示':'未打开完整词块提示'));render(true);
+      if(!saveRetelling(3,answer,state.transferSpoken))return;
+      if(state.transferChecks.length!==3){message('回看聊天记录，确认阻碍、发现和结果三部分都已经说到。',true);return;}
+      const notes=state.transferChunks.map(value=>value.trim()).filter(Boolean);
+      if(notes.length)log.note(3,'孩子自己记下的词块 '+notes.join(' / '));
+      log.note(3,'孩子自查已讲到阻碍、发现和结果');
+      finishRetelling(3,answer);
     };
     bindHelp(3);
   }
@@ -195,7 +196,7 @@
     if(sources)sources.hidden=false;
     const first=log.records[0].first?.answer||'未留下文字';
     const lastRecord=log.records[3],last=lastRecord.attempts[lastRecord.attempts.length-1]?.explanation||'未留下文字';
-    const body='<p class="activewords-lead">从机器人首答到月球车迁移，你做的不是再看一遍，而是反复把完整表达从意思里叫出来。</p><div class="baseline-capture"><b>第一次没有词表时</b><p lang="en">'+esc(first)+'</p></div><div class="baseline-capture"><b>最后一次换情境时</b><p lang="en">'+esc(last)+'</p></div><div class="word-ribbon">'+L.chunks.map(chunk=>'<span lang="en">'+esc(chunk.base)+'</span>').join('')+'</div><ul class="takeaway"><li><b>整块提取：</b>不要只记 stuck 或 out，把常用组合当成一个把手。</li><li><b>先说再看：</b>主动尝试之后，提示才能告诉你真正缺在哪一环。</li><li><b>换情境再取：</b>从游戏到球场再到月球车，才能检查是否只记住了例句。</li></ul><p>今天的记录只能说明你在本次页面中留下了哪些文字、打开了什么提示，并自报完成口头表达；它不能证明发音、流利度或隔天仍能独立调用。</p><div class="activewords-next"><b>下一站：</b>数学G4将研究“图形搬家以后，哪些量一定不变”。</div><div class="parallel-actions"><a class="primary" href="records.html">查看本次学习记录</a><button class="secondary" id="activewords-restart">重新练一轮（保留旧记录）</button><a class="secondary" href="courses.html?group=school&amp;subject=英语">返回英语课程</a></div>';
+    const body='<p class="activewords-lead">回想你刚才说的话。只列词块，队友还不知道谁卡住了、试了什么、结果如何。你能把这三件事连起来讲吗？</p><div class="baseline-capture"><b>第一次没有词表时</b><p lang="en">'+esc(first)+'</p></div><div class="baseline-capture"><b>最后一次换情境时</b><p lang="en">'+esc(last)+'</p></div><div class="word-ribbon">'+L.chunks.map(chunk=>'<span lang="en">'+esc(chunk.base)+'</span>').join('')+'</div><ul class="takeaway"><li><b>整块提取：</b>不要只记 stuck 或 out，把常用组合当成一个把手。</li><li><b>先说再看：</b>主动尝试之后，提示才能告诉你真正缺在哪一环。</li><li><b>换情境再取：</b>从游戏到球场再到月球车，才能检查是否只记住了例句。</li></ul><p>词块匹配只供回看。其他说法也可能很贴切，匹配到词块也不代表句子完整。网页不核验口语内容、发音或流利度。</p><div class="activewords-next"><b>下一站：</b>数学G4将研究“图形搬家以后，哪些量一定不变”。</div><div class="parallel-actions"><a class="primary" href="records.html">查看本次学习记录</a><button class="secondary" id="activewords-restart">重新练一轮（保留旧记录）</button><a class="secondary" href="courses.html?group=school&amp;subject=英语">返回英语课程</a></div>';
     host.innerHTML=base('E03 · 本次先收好','会认只是入口，能在新情境里调出才算真正用过',body)+log.html();
     host.querySelector('#activewords-restart').onclick=()=>{log=F.create(L.title,L.tasks,true);state={...defaults,recallInputs:blankInputs(),transferChunks:['','','',''],transferChecks:[]};save();if(sources)sources.hidden=true;render(true);};
   }

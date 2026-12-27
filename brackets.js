@@ -62,17 +62,15 @@
     }:{
       title:'负号门：－(x－4)',expression:'(－1)(x－4)',door:'×(－1)',tokens:[['negative-x','x','－x'],['negative-minus4','－4','＋4']]
     };
-    return '<section class="gate-lab"><h3>'+spec.title+'</h3><p>'+(positive?'把两整组 (x＋3) 展开，看括号外的2作用到哪里。':'先把括号前单独的负号写成乘数－1，再逐项观察。')+'</p><div class="gate-expression">'+spec.expression+'</div><div class="gate-machine"><div class="gate-source">'+spec.tokens.map(token=>'<div class="gate-token">'+token[1]+'</div>').join('')+'</div><div class="gate-door">'+spec.door+'</div><div class="gate-results">'+spec.tokens.map(token=>'<div class="gate-result '+(state.gateActions.includes(token[0])?'passed':'')+'" data-result="'+token[0]+'">'+(state.gateActions.includes(token[0])?token[2]:'等待')+'</div>').join('')+'</div></div><div class="gate-actions">'+spec.tokens.map(token=>'<button type="button" data-gate="'+token[0]+'" '+(state.gateActions.includes(token[0])?'disabled':'')+'>'+(state.gateActions.includes(token[0])?'已处理 '+token[1]:'让 '+token[1]+' 经过门')+'</button>').join('')+'</div></section>';
+    return '<section class="gate-lab"><h3>'+spec.title+'</h3><p>'+(positive?'点一下带符号的项，看括号外的 2 作用到哪里。':'先把括号前单独的负号写成乘数－1，再逐项观察。')+'</p><div class="gate-expression">'+spec.expression+'</div><div class="gate-machine"><div class="gate-source">'+spec.tokens.map(token=>'<div class="gate-token">'+token[1]+'</div>').join('')+'</div><div class="gate-door">'+spec.door+'</div><div class="gate-results">'+spec.tokens.map(token=>'<div class="gate-result '+(state.gateActions.includes(token[0])?'passed':'')+'" data-result="'+token[0]+'">'+(state.gateActions.includes(token[0])?token[2]:'等待')+'</div>').join('')+'</div></div><div class="gate-actions">'+spec.tokens.map(token=>'<button type="button" data-gate="'+token[0]+'" '+(state.gateActions.includes(token[0])?'disabled':'')+'>'+(state.gateActions.includes(token[0])?'已处理 '+token[1]:'让 '+token[1]+' 经过门')+'</button>').join('')+'</div></section>';
   }
   function sampleMarkup(){
     const x=state.sampleValue,original=2*(x+3),expanded=2*x+6,missed=2*x+3;
-    return '<section class="sample-check"><div class="sample-check-head"><h3>改变 x，检查“漏掉一项”会怎样</h3><output>x＝'+x+'</output></div><input id="sample-value" type="range" min="1" max="6" step="1" value="'+x+'" aria-label="改变x的检查值"><div class="sample-readout"><div>原式 2(x＋3)<b>'+original+'</b></div><div>完整展开 2x＋6<b>'+expanded+'</b></div><div>漏乘后的 2x＋3<b>'+missed+'</b></div></div><p>已改变 <b id="sample-count">'+new Set(state.sampleValues).size+' / 2</b> 个不同取值。数值不一致能推翻错误改写；一般结论仍要靠分配律。</p></section>';
+    return '<section class="sample-check"><div class="sample-check-head"><h3>试着改变 x，检查“漏掉一项”会怎样</h3><output>x＝'+x+'</output></div><input id="sample-value" type="range" min="1" max="6" step="1" value="'+x+'" aria-label="改变x的检查值"><div class="sample-readout"><div>原式 2(x＋3)<b>'+original+'</b></div><div>完整展开 2x＋6<b>'+expanded+'</b></div><div>漏乘后的 2x＋3<b>'+missed+'</b></div></div><p>已试过 <b id="sample-count">'+state.sampleValues.length+'</b> 个不同取值。这里可以自由试，数值不一致能推翻错误改写；一般结论仍要靠分配律。</p></section>';
   }
   function labFeedback(){
     if(!state.labAttempted)return '';
     const result=L.gradeLab(state),notes=[];
-    if(!result.gates)notes.push('两扇门里的四个带符号项都要亲手处理一次。');
-    if(!result.samples)notes.push('把 x 调到至少两个不同取值，比较原式、完整展开和漏乘式。');
     if(!result.expandedX)notes.push('－2乘3x，得到－6x；先只看这一项的系数。');
     if(!result.expandedConstant)notes.push('括号里的常数项是－4，所以 (－2)×(－4)＝＋8。');
     if(!result.finalX)notes.push('展开后有－6x与＋5x，它们合并为－x，系数是－1。');
@@ -96,18 +94,18 @@
     slider.oninput=()=>{
       state.sampleValue=Number(slider.value);state.sampleValues=L.uniqueAllowed([...state.sampleValues,state.sampleValue],[1,2,3,4,5,6]);save();
       const x=state.sampleValue,boxes=host.querySelectorAll('.sample-readout b');
-      host.querySelector('.sample-check output').textContent='x＝'+x;boxes[0].textContent=2*(x+3);boxes[1].textContent=2*x+6;boxes[2].textContent=2*x+3;host.querySelector('#sample-count').textContent=new Set(state.sampleValues).size+' / 2';
+      host.querySelector('.sample-check output').textContent='x＝'+x;boxes[0].textContent=2*(x+3);boxes[1].textContent=2*x+6;boxes[2].textContent=2*x+3;host.querySelector('#sample-count').textContent=state.sampleValues.length;
     };
     for(const [id,key] of [['expanded-x','expandedX'],['expanded-constant','expandedConstant'],['final-x','finalX'],['final-constant','finalConstant']])host.querySelector('#'+id).oninput=event=>{state[key]=event.target.value.slice(0,20);save();};
     bindReason('lab','labReason','labUnsure');bindHelp(1);
     host.querySelector('#lab-submit').onclick=()=>{
       if(![state.expandedX,state.expandedConstant,state.finalX,state.finalConstant].every(value=>String(value).trim())){message('四个系数或常数都要先填写。',true);return;}
       const why=answerText(state.labReason,state.labUnsure);if(!why){message('留一句展开依据；暂时说不清也可以如实勾选。',true);return;}
-      const result=L.gradeLab(state),correct=Object.values(result).every(Boolean);
-      log.submit(1,'门操作：'+state.gateActions.join('、')+'；展开后x系数：'+state.expandedX+'，常数：'+state.expandedConstant+'；合并后x系数：'+state.finalX+'，常数：'+state.finalConstant,correct,why);
+      const result=L.gradeLab(state),correct=result.expandedX&&result.expandedConstant&&result.finalX&&result.finalConstant;
+      log.submit(1,'展开后x系数：'+state.expandedX+'，常数：'+state.expandedConstant+'；合并后x系数：'+state.finalX+'，常数：'+state.finalConstant,correct,why);
       state.labAttempted=true;save();
       if(!correct){log.help(1,'自动反馈：作用范围、符号或同类项');render();return;}
-      log.note(1,'数值检查操作过的x：'+state.sampleValues.join('、')+'。数值只作检查，一般理由使用分配律。');
+      log.note(1,'示例已操作 '+state.gateActions.length+' 项，试过的 x 值为 '+(state.sampleValues.join('、')||'无')+'。只核对四个数，解释留待回看。');
       log.finish(1,(log.records[1].helps.some(help=>help.phase!=='完成后回看')?'使用过提示或自动反馈；':'未打开提示；')+'完成一层括号撤架');render(true);
     };
   }

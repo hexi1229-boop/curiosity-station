@@ -2,8 +2,13 @@
 (function(){
   const host=document.querySelector('#prime-task'),L=window.PrimesLesson,F=window.LearningFeedback,W=window.PrimeWaves;if(!host||!L||!F||!W)return;
   const esc=F.esc;let log=F.create(L.title,L.tasks),state=L.sanitize(log.checkpoint.primes),view=state.page===4?4:Math.min(state.page,log.index),timer=null;
-  // Preserve pre-release drafts while matching the existing scalar/array backup contract.
-  if(log.records[0].draft.classification&& !Array.isArray(log.records[0].draft.classification)&&typeof log.records[0].draft.classification==='object')log.draft(0,{classification:L.classificationDraft(state)});
+  // An older draft may have been written just before its checkpoint.
+  const legacy=log.records[0].draft?.classification;
+  if(legacy&&typeof legacy==='object'&&!Array.isArray(legacy)){
+    state.classification=L.sanitize({classification:{...state.classification,...legacy}}).classification;
+    log.point({primes:state});
+    log.draft(0,{classification:L.classificationDraft(state)});
+  }
   const save=()=>{state.page=view;log.point({primes:state});};
   function stop(){if(timer)clearInterval(timer);timer=null;const b=host.querySelector('#wave-play');if(b)b.textContent='逐道加波';}
   window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});

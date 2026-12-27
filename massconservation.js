@@ -135,8 +135,11 @@
     if(!log.records[1].done){setFeedback('copper-feedback','先完成独立原子账，再把守恒放进系统边界。','retry');return;}
     if(state.boundarySeen.length<2){setFeedback('copper-feedback','先分别观察密闭收集与敞口逸出。','retry');return;}
     if(!state.copperBoundary||!state.copperFlow||!state.copperOxygenMass||!state.copperRule){setFeedback('copper-feedback','系统边界、流向、质量差和结论都要选好。','retry');return;}
+    if(!L.copperMass){setFeedback('copper-feedback','课程更新还没加载完整，请联网刷新后再检查。这次输入未计入作答。','retry');return;}
+    const mass=L.copperMass(state.copperOxygenMass);
+    if(!Number.isFinite(mass)){setFeedback('copper-feedback','请填写数字，单位是克，可以省略。这次输入未计入作答。','retry');return;}
     const why=reasonValue('copper');if(!why){setFeedback('copper-feedback','留一句边界解释；暂时说不清也可以如实勾选。','retry');return;}
-    const result=L.gradeCopper(state);log.submit(2,`边界：${choiceText(L.copperBoundaries,state.copperBoundary)}；流向：${choiceText(L.copperFlows,state.copperFlow)}；氧气：${state.copperOxygenMass}克`,result.correct,why+'；'+choiceText(L.rules,state.copperRule));state.copperAttempted=true;save();
+    const result=L.gradeCopper(state);log.submit(2,`边界：${choiceText(L.copperBoundaries,state.copperBoundary)}；流向：${choiceText(L.copperFlows,state.copperFlow)}；氧气：${mass}克`,result.correct,why+'；'+choiceText(L.rules,state.copperRule));state.copperAttempted=true;save();
     if(!result.correct)log.help(2,'自动反馈：把质量差连到跨边界的氧气');else{log.note(2,'已把样品增重解释为氧气进入所称系统，而非凭空增加质量。');log.finish(2,state.copperUnsure?'结构判断通过；解释待练':'能用边界与流向完成质量账');}renderAll();
   });
 

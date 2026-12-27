@@ -1,6 +1,7 @@
 /* Original teaching models aligned to the 2022 chemistry curriculum standard; no real experiment is instructed. */
 (function(root){
   'use strict';
+  const inUnit=typeof module!=='undefined'&&module.exports?require('./answer-units.js'):root.answerInUnit||(value=>String(value??'').trim());
   const lesson={
     id:'massconservation',
     title:'反应前后，究竟是什么不能凭空少掉？',
@@ -96,8 +97,9 @@
     choice:state?.atomChoice==='balanced',
     get correct(){return this.guide&&this.choice;}
   });
+  lesson.copperMass=value=>lesson.numericValue(inUnit(value,'克'));
   lesson.gradeCopper=state=>{
-    const mass=lesson.numericValue(state?.copperOxygenMass);
+    const mass=lesson.copperMass(state?.copperOxygenMass);
     const parts={
       guide:sameSet(state?.boundarySeen,['closed','open']),
       boundary:state?.copperBoundary==='copper-oxygen',

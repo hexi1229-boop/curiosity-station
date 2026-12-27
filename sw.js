@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v222`;
+const CACHE = `${CACHE_PREFIX}v223`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -18,6 +18,7 @@ const CORE_FILES = [
   'yinghua-time.js',
   'learning-feedback.js',
   'learning-backup.js',
+  'answer-units.js',
   'records.js',
   'app.webmanifest',
   'assets/icon.svg',
@@ -152,8 +153,9 @@ async function currentOrNetwork(request) {
   try {
     const response = await fetch(new Request(request, {cache: 'reload'}));
     if (canStore(response)) {
-      const copy = response.clone();
-      await (await caches.open(CACHE)).put(key, copy);
+      // A full cache must not swap a newer script for an older, incompatible one.
+      try { await (await caches.open(CACHE)).put(key, response.clone()); }
+      catch (_) { /* The online response is still usable. */ }
       return response;
     }
     return current || response;

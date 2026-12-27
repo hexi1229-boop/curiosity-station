@@ -121,13 +121,13 @@
   if(!log.records[index].first&&!log.records[index].notes.some(n=>n.startsWith('本题开始前')))log.note(index,titles.length?'本题开始前，本专题页面展示过对应讲解：'+titles.join('；')+'。展示记录不是学会证明。':'本题开始前没有本专题对应讲解的展示记录；不代表从未学过或没有外部帮助。');
  }
  function answerValue(q){
-  if(q.kind==='pair')return [...panel.querySelectorAll('.answer-pair input')].map(field=>field.value.trim().normalize('NFKC'));
+  if(q.kind==='pair')return [...panel.querySelectorAll('.answer-pair input')].map(field=>field.value.trim());
   if(q.kind==='choice'){const checked=panel.querySelector('input[name="exam-choice"]:checked');return checked?Number(checked.value):null;}return panel.querySelector('#exam-answer').value.trim();}
  function renderQuestion(){
   const index=practiceIndex===null?log.index:practiceIndex;if(index>=round.questions.length){renderReport();return;}if(practiceIndex!==null)log.point({practiceIndex,lessonIndex:L.lessons.findIndex(l=>l.id===round.questions[index].sources[0])});if(log.records[index].done){renderReport(index);return;}noteTeaching(index);log.point({examStarted:true,practiceIndex,mode:'exam'});const q=round.questions[index],record=log.records[index],draft=record.draft;
   const options=q.kind==='pair'
    ? `<div class="answer-pair">${q.labels.map((label,i)=>`<label class="answer-input">${esc(label)}<input type="text" inputmode="decimal" maxlength="12" autocomplete="off" required value="${esc(draft.answer?.[i]||'')}">${esc(q.unit)}</label>`).join('')}</div>`
-   : q.kind==='choice'?`<div class="exam-options">${q.options.map((text,i)=>`<label><input type="radio" name="exam-choice" value="${i}" ${draft.choice===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${esc(text)}</span></label>`).join('')}</div>`:q.kind==='open'?`<label class="reason-label" for="exam-answer">先留自己的回答；可以使用键盘语音输入。</label><textarea id="exam-answer" maxlength="1000" rows="4">${esc(draft.answer||'')}</textarea>`:`<label class="reason-label" for="exam-answer">${q.kind==='fraction'?'分数用 / 输入，例如3/2。':q.kind==='character'?'填一个汉字；手写准确性需要另看纸笔。':'填数字，单位已在输入框旁。'}</label><div class="answer-input"><input id="exam-answer" type="text" inputmode="${q.kind==='number'?'decimal':'text'}" maxlength="60" autocomplete="off" value="${esc(draft.answer||'')}"><span>${esc(q.unit||'')}</span></div>`;
+   : q.kind==='choice'?`<div class="exam-options">${q.options.map((text,i)=>`<label><input type="radio" name="exam-choice" value="${i}" ${draft.choice===i?'checked':''}><span>${String.fromCharCode(65+i)}. ${esc(text)}</span></label>`).join('')}</div>`:q.kind==='open'?`<label class="reason-label" for="exam-answer">先留自己的回答；可以使用键盘语音输入。</label><textarea id="exam-answer" maxlength="1000" rows="4">${esc(draft.answer||'')}</textarea>`:`<label class="reason-label" for="exam-answer">${q.kind==='fraction'?'分数用 / 输入，例如3/2。':q.kind==='character'?'填一个汉字；手写准确性需要另看纸笔。':q.unit?'可只填数字，也可以带上题目指定的单位。':'只填数字。'}</label><div class="answer-input"><input id="exam-answer" type="text" inputmode="${q.kind==='number'?'decimal':'text'}" maxlength="60" autocomplete="off" value="${esc(draft.answer||'')}"><span>${esc(q.unit||'')}</span></div>`;
   const table=q.table?`<table><thead><tr>${q.table[0].map(cell=>`<th scope="col">${esc(cell)}</th>`).join('')}</tr></thead><tbody>${q.table.slice(1).map(row=>`<tr>${row.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'';
   const studyAction=round.studyTabLabel?`回看${round.studyTabLabel}（会记录）`:'回看讲解（会记录）';
   panel.innerHTML=`<section class="exam-card"><div class="exam-progress"><span>${practiceIndex===null?esc(label(round))+' · 第 '+(index+1)+' / '+round.questions.length+' 题':'本次选择 · 一道变式'}</span><button class="text-button" id="exam-to-study">${esc(studyAction)}</button></div><h2>${esc(q.title)}</h2><p class="exam-context">${esc(q.context)}</p>${table}${q.diagram||''}<p class="exam-task">${esc(q.task)}</p>${options}<label class="reason-label" for="exam-reason">${q.reasonRequired?'关键依据（必填，可写一行算式或使用语音输入）':q.kind==='open'?'补充说明（可选）':'留一句自己的理由（可选，可写算式或语音输入）'}</label><textarea id="exam-reason" maxlength="500" rows="2" ${q.reasonRequired?'required aria-required="true"':''}>${esc(draft.reason||'')}</textarea><details class="exam-help"><summary>需要一点提示（会记录）</summary><p>${esc(q.hint)}</p></details><p class="small-note">想不出也能先记下来；“暂时不会”会保留为首答，不会被后来的订正覆盖。${round.kind==='exam'?'整卷交卷后才显示参考。':'提交后才显示本题参考。'}</p><p id="exam-message" class="exam-message" role="status"></p><div class="exam-actions"><button class="secondary" id="unsure-answer">暂时不会，记下再继续</button><button class="primary" id="commit-answer">${practiceIndex!==null?'保留首答，查看本题反馈':index===round.questions.length-1?'交卷，查看反馈':'保留本题，下一题'}</button></div></section>`;
@@ -138,18 +138,26 @@
   panel.querySelector('#exam-to-study').onclick=()=>{saveDraft();setMode('study');renderLesson(L.lessons.findIndex(l=>l.id===q.sources[0]),true);};
   function commit(unsure){
    const value=answerValue(q);
+   if(!unsure&&['number','fraction','pair'].includes(q.kind)&&(!L.numberValue||!L.fraction)){
+    panel.querySelector('#exam-message').textContent='课程更新还没加载完整，请联网刷新后再检查。这次输入未计入作答。';return;
+   }
    if(!unsure&&q.kind==='pair'){
-    const invalid=value.findIndex(v=>L.numberValue(v)===null);
+    const invalid=value.findIndex(v=>L.numberValue(v,q.unit)===null);
     if(invalid>=0){
      panel.querySelector('#exam-message').textContent='请在“'+q.labels[invalid]+'”一栏填数字，单位已标好。';
      panel.querySelectorAll('.answer-pair input')[invalid].focus();return;
     }
    }
+   if(!unsure&&((q.kind==='number'&&L.numberValue(value,q.unit)===null)||(q.kind==='fraction'&&L.fraction(value,q.unit)===null))){
+    const format=q.kind==='fraction'?'用 / 写分数，分母不能为 0':'填写数字';
+    panel.querySelector('#exam-message').textContent='请'+format+'。'+(q.unit?'单位是“'+q.unit+'”，可以省略。':'这题不带单位。')+'这次输入未计入作答。';
+    panel.querySelector('#exam-answer').focus();return;
+   }
    if(!unsure&&(value===null||value==='')){panel.querySelector('#exam-message').textContent='先选一个答案或留一句话；也可以用“暂时不会”保留这次尝试。';return;}if(!unsure&&q.reasonRequired&&!reason.value.trim()){panel.querySelector('#exam-message').textContent='再留一行关键算式或一句理由，才能判断这次是不是自己想通了。';reason.focus();return;}
    let answer=String(value);
    if(unsure)answer='暂时不会';
    else if(q.kind==='choice')answer=`${String.fromCharCode(65+value)}. ${q.options[value]}`;
-   else if(q.kind==='pair')answer=q.labels.map((label,i)=>label+' '+value[i]+' '+q.unit).join('，');
+   else if(q.kind==='pair')answer=q.labels.map((label,i)=>label+' '+L.numberValue(value[i],q.unit)+' '+q.unit).join('，');
    const result=unsure?(q.kind==='open'?null:false):L.grade(q,value);
    log.submit(index,answer,result,reason.value);log.finish(index);log.point({mode:practiceIndex!==null||index===round.questions.length-1?'report':'exam'});if(practiceIndex!==null)renderReport(index);else renderQuestion();focusPanel(panel);
   }

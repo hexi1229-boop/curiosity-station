@@ -45,6 +45,8 @@
   function plan(id){return L.plans.find(item=>item.id===id);}
   function branch(){return L.branches[state.initialPlan]||L.branches.field;}
   function message(value,error=false){const box=host.querySelector('.persuade-message');if(box){box.textContent=value;box.dataset.error=String(error);}}
+  // The transcript is a note. Check only that it contains English, not how long it is.
+  const hasEnglish=value=>L.meaningfulEnglish(value,1);
   function comparableQuestion(value){return String(value||'').toLowerCase().replace(/[^a-z]+/g,' ').trim();}
   function progress(){
     const index=log.index;
@@ -105,7 +107,7 @@
       if(!state.initialPlan){message('先选一个当前更愿意采用的方案。',true);return;}
       const answer=state.initialReply.trim();
       if(!answer&&!state.initialUnsure){message('先留下刚才说的英文；暂时说不出也可以如实勾选。',true);return;}
-      if(answer&&!L.meaningfulEnglish(answer,5)){message('再补成一个完整意思：至少说清选择和一个理由。',true);return;}
+      if(answer&&!hasEnglish(answer)){message('用英语留下你的选择和理由，或勾选暂时说不出。',true);return;}
       const first=plan(state.initialPlan).short+'；'+(answer||'暂时说不出英文');
       log.submit(0,first,null,answer||'暂时说不出英文');
       log.note(0,state.initialSpoken?'孩子自报先口头表达，再补记文字':'未自报先口头表达；本站只保存文字，无法确认是否已经开口');
@@ -122,7 +124,7 @@
     bindText('revised','revisedReply');
     host.querySelector('#revised-submit').onclick=()=>{
       const answer=state.revisedReply.trim();
-      if(!L.meaningfulEnglish(answer,6)){message('请用英文说清“选哪个＋哪条事实重要”，至少一个完整短句。',true);return;}
+      if(!hasEnglish(answer)){message('请用英文说清“选哪个＋哪条事实重要”，至少一个完整短句。',true);return;}
       if(answer!==log.records[0].attempts.at(-1)?.explanation)log.submit(0,plan(state.initialPlan).short+'；'+answer,null,answer);
       state.phase0='oral';save();render(true);
     };
@@ -179,7 +181,7 @@
     host.querySelector('#guided-response-submit').onclick=()=>{
       if(!state.guidedMove){message('先明确你是改变、调整，还是有理由地坚持。',true);return;}
       const answer=state.guidedReply.trim();
-      if(!L.meaningfulEnglish(answer,8)){message('再说具体一点：回应队友的一条事实，再给决定。',true);return;}
+      if(!hasEnglish(answer)){message('请用英语回应队友的一条事实，再给决定。',true);return;}
       log.submit(1,L.moves.find(move=>move.id===state.guidedMove).label+'；'+answer,null,answer);
       log.note(1,'关键问题：'+current.questions[current.keyQuestion]+'；得到回答：'+current.answer);
       state.phase1='oral';save();render(true);
@@ -197,25 +199,26 @@
   }
   function renderTransferQuestion(){
     const body='<p class="persuade-lead">场景和资料形式都变了。科技展上，队友先发来一条消息；组织者只给了一张规则表。</p><div class="transfer-layout"><section class="chat-card"><span>TEAMMATE</span><p lang="en">'+esc(L.transfer.teammate)+'</p></section><table><caption>Science fair rules</caption><tbody>'+L.transfer.ruleRows.map(row=>'<tr><th>'+esc(row[0])+'</th><td>'+esc(row[1])+'</td></tr>').join('')+'</tbody></table></div>'+transferPlans(false)+
-      '<p class="persuade-lead"><b>先别决定。</b>规则已经给出时长和网络风险，还缺少哪条会真正改变选择的信息？自己写一个英文问题，再说明它想查哪类信息。</p>'+reason('transfer-question','Your question',state.transferQuestion,null,'自己组织问句；这里不提供完整句架。')+
+      '<p class="persuade-lead"><b>先别决定。</b>规则已经给出时长和网络风险，还缺少哪条会真正改变选择的信息？自己写一个英文问题，再说明它想查哪类信息。网页根据你选的目的给出回应，问句请自己核对。</p>'+reason('transfer-question','Your question',state.transferQuestion,null,'自己组织问句；这里不提供完整句架。')+
       '<div class="intent-grid">'+L.transfer.questionIntents.map(intent=>'<button type="button" data-intent="'+intent.id+'" aria-pressed="'+String(state.transferIntent===intent.id)+'">'+esc(intent.label)+'</button>').join('')+'</div><details class="persuade-help" data-help="查看迁移词汇卡"><summary>只看词汇，不看整句</summary><p lang="en">allow · offline · firm limit · without Wi-Fi</p></details>';
     host.innerHTML=base('独立迁移 · 聊天＋规则表','问什么，答案才会影响选择？',body,'<button class="primary" id="transfer-question-submit">把问题交给组织者 →</button>');
     bindText('transfer-question','transferQuestion');
     host.querySelectorAll('[data-intent]').forEach(button=>button.onclick=()=>{state.transferIntent=button.dataset.intent;host.querySelectorAll('[data-intent]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));save();});
     host.querySelector('#transfer-question-submit').onclick=()=>{
       const question=state.transferQuestion.trim();
-      if(!L.looksLikeQuestion(question)){message('请写一个能听出在提问的英文短句，问清可能改变选择的信息。',true);return;}
+      if(!hasEnglish(question)){message('用英文写下你想问组织者的问题。',true);return;}
       if(!state.transferIntent){message('再标出这个问题想查哪类信息，方便自己检查是否问到关键。',true);return;}
-      if(state.transferRejectedQuestion&&comparableQuestion(question)===comparableQuestion(state.transferRejectedQuestion)){
-        message('不能只换信息标签：请把英文问句也改成真正询问缺失信息的问题。',true);return;
-      }
       const relevant=state.transferIntent==='offline';
       const intent=L.transfer.questionIntents.find(item=>item.id===state.transferIntent);
       log.submit(2,'My question: '+question+'；目的：'+intent.label,null,question);
       if(!relevant){
         state.transferRejectedQuestion=question;save();
         log.note(2,'孩子选择的澄清目的：'+intent.label+'；页面只依据这项结构化选择提示它未补上关键缺口，未自动判断英文问句内容');
-        message(state.transferIntent==='time'?'5分钟已经写在规则表里；重复确认仍没有问到“是否允许离线视频”。首问已保留，请改写英文问句。':'窗帘颜色不会改变演示方案。首问已保留，请改写英文问句，找出资料里真正缺少的信息。',true);return;
+        const hint=state.transferIntent==='time'?'规则表里已有五分钟的限制。':'窗帘颜色不影响演示方案。';
+        message(hint+'首问已保留。对照原话和所选目的，看看哪一处需要修改。',true);return;
+      }
+      if(state.transferRejectedQuestion&&comparableQuestion(question)===comparableQuestion(state.transferRejectedQuestion)){
+        log.note(2,'这次只改了目的，问句是否与目的相符请对照原话核对。');
       }
       log.note(2,'最终澄清问题：'+question+'；孩子自选目的：'+intent.label+'；页面未自动判断英文语义或质量');
       state.transferRejectedQuestion='';state.phase2='decision';save();render(true);
@@ -235,7 +238,7 @@
       if(!state.transferPlan){message('先明确最后采用哪个方案。',true);return;}
       const item=L.transfer.plans.find(option=>option.id===state.transferPlan);
       const answer=state.transferReply.trim();
-      if(!L.meaningfulEnglish(answer,10)){message('再补完整：回应队友，再用时长或Wi-Fi事实说明决定。',true);return;}
+      if(!hasEnglish(answer)){message('请用英语回应队友，再用时长或 Wi-Fi 条件说明决定。',true);return;}
       if(state.transferChecks.length!==3){message('先按三项清单回看自己的原话；缺哪一项就只补哪一项。',true);return;}
       if(!L.transfer.validPlans.includes(state.transferPlan)){
         log.submit(2,'Final plan: '+item.name+'；'+answer,null,answer);

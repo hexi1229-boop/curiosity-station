@@ -128,6 +128,7 @@
   }
 
   function renderTransfer(){
+    const threshold=L.readEnergy?.(state.neededEnergy);
     const record=log.records[2],grade=L.gradeTransfer({modelChoice:state.modelChoice,routeEnergy:state.routeEnergy,neededEnergy:state.neededEnergy,predictions:state.predictions,operator:state.transferOperator,reason:state.transferReason}),verified=record.attempts.at(-1)?.correct===true&&coreTrue(grade),attempted=record.attempts.length>0,operatorSymbol={less:'&lt;','less-equal':'≤',equal:'='}[state.transferOperator]||'[ 选择比较 ]';
     const codeModel=verified?'路线耗电 = 1 + 2 + 1':`路线指标 = ${esc(modelLabels[state.modelChoice]||'[ 先选择 ]')} = ${esc(state.routeEnergy||'[ 待计算 ]')}`,codeNeed=verified?'所需电量 = 路线耗电 + 2':`启动门槛 = ${esc(state.neededEnergy||'[ 待计算 ]')}`;
     host.innerHTML=`<section class="ai-card"><p class="ai-kicker">03 / TRANSFER</p><h2 tabindex="-1">地图不见了，只剩一张沙暴能耗表。</h2><p>救援失联探测器：普通地面每格耗电 1，沙暴地面每格耗电 2；抵达后必须保留 2 格。这里没有上一关的“预计步数”，你要自己决定程序该比较什么。</p>
@@ -139,7 +140,7 @@
       <div class="operator-row" role="group" aria-label="选择比较规则"><button type="button" data-operator="less" aria-pressed="${state.transferOperator==='less'}">当前电量 &lt; 所需电量</button><button type="button" data-operator="less-equal" aria-pressed="${state.transferOperator==='less-equal'}">当前电量 ≤ 所需电量</button><button type="button" data-operator="equal" aria-pressed="${state.transferOperator==='equal'}">当前电量 = 所需电量</button></div>
       <div class="ai-reason"><label for="transfer-reason">为什么“步数更少”不一定“耗电更少”？</label><textarea id="transfer-reason" maxlength="900" placeholder="把地形、每格能耗和总量连起来说。">${esc(state.transferReason==='暂时说不清'?'':state.transferReason)}</textarea><label class="ai-unsure"><input type="checkbox" id="transfer-unsure" ${state.transferReason==='暂时说不清'?'checked':''}>我暂时说不清，先如实记下</label></div>
       ${attempted?`<details class="ai-hints" data-help="沙暴能耗提示"><summary>第一次尝试后仍卡住？逐步看提示</summary><p>程序要比较的是整条路线的总耗电：1 + 2 + 1。再把任务结束时必须留下的 2 格算进启动门槛；随后检查电量 5、6、7 三个相邻输入。</p></details>`:''}
-      ${attempted?`<div class="transfer-results">${L.transferCaseIds.map(id=>{const item=L.transferCases[id],actual=L.transferOutcome(item.battery,Number(state.neededEnergy),state.transferOperator),pass=actual===item.expected;return `<div class="transfer-result ${pass?'pass':'fail'}"><b>电量 ${item.battery} · ${pass?'符合预期':'与要求冲突'}</b><br>程序会${actual==='abort'?'安全停止':'执行救援'}；任务要求${item.expected==='abort'?'停止':'执行'}。</div>`;}).join('')}</div>`:''}
+      ${attempted&&Number.isFinite(threshold)?`<div class="transfer-results">${L.transferCaseIds.map(id=>{const item=L.transferCases[id],actual=L.transferOutcome(item.battery,threshold,state.transferOperator),pass=actual===item.expected;return `<div class="transfer-result ${pass?'pass':'fail'}"><b>电量 ${item.battery} · ${pass?'符合预期':'与要求冲突'}</b><br>程序会${actual==='abort'?'安全停止':'执行救援'}；任务要求${item.expected==='abort'?'停止':'执行'}。</div>`;}).join('')}</div>`:''}
       <div class="ai-actions">${verified?'<button type="button" class="primary" id="finish-ai">收好任务复盘</button>':'<button type="button" class="primary" id="verify-transfer">运行三张测试卡</button>'}</div><div id="transfer-status" role="status">${attempted&&!verified?'<p class="ai-status error">首次方案已经保留。检查能耗总量、临界值和比较符号是否说的是同一条规则。</p>':''}</div>
       ${verified?'<details class="ai-hints" data-help="主任务后加速挑战"><summary>可选加速挑战：更短就更省电吗？</summary><p>路线甲走 3 格：沙暴、沙暴、普通，耗电 5；路线乙走 4 格普通地面，耗电 4。代码比较的应是能耗总量，不是只数格子。</p></details>':''}</section>`;
     host.querySelectorAll('[data-model]').forEach(button=>button.onclick=()=>{state.modelChoice=button.dataset.model;save();host.querySelectorAll('[data-model]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));});
@@ -155,6 +156,8 @@
     state.routeEnergy=$('#route-energy').value;state.neededEnergy=$('#needed-energy').value;state.transferReason=reasonValue($('#transfer-reason').value,$('#transfer-unsure').checked);
     const status=$('#transfer-status');
     if(!state.modelChoice||!state.routeEnergy||!state.neededEnergy||L.transferCaseIds.some(id=>!state.predictions[id])||!state.transferOperator||!state.transferReason){status.innerHTML='<p class="ai-status error">先选路线模型、填写两个数、预测三种结果、选择比较规则并留下原因。</p>';return;}
+    if(!L.readEnergy){status.textContent='课程更新还没加载完整，请联网刷新后再检查。这次输入未计入作答。';return;}
+    if(![state.routeEnergy,state.neededEnergy].every(v=>Number.isFinite(L.readEnergy(v)))){status.innerHTML='<p class="ai-status error">两栏都填数字，电量单位“格”可以省略。这次输入未计入作答。</p>';return;}
     const grade=L.gradeTransfer({modelChoice:state.modelChoice,routeEnergy:state.routeEnergy,neededEnergy:state.neededEnergy,predictions:state.predictions,operator:state.transferOperator,reason:state.transferReason}),correct=coreTrue(grade);
     const summary=`路线模型：${modelLabels[state.modelChoice]}；数值 ${state.routeEnergy}；启动至少 ${state.neededEnergy}；预测 ${L.transferCaseIds.map(id=>`${id}:${state.predictions[id]}`).join('、')}；规则 ${state.transferOperator}`;
     log.submit(2,summary,correct,state.transferReason);if(!correct)log.help(2,'自动反馈：沙暴边界测试未全部通过');save();renderTransfer();

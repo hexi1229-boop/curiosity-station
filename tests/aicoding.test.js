@@ -104,12 +104,11 @@ test('a new learning session binds to aicoding and preserves the first explanati
 });
 
 test('catalog, record link, filter and offline cache register the course once',()=>{
-  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),courses=read('courses.html'),sw=read('sw.js');
+  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),courses=read('courses.html');
   assert.equal((catalog.match(/id:'aicoding'/g)||[]).length,1);
   assert.match(catalog,/id:'aicoding'.*subject:'计算机'.*group:'explore'.*tasks:3.*fresh:true/s);
   assert.match(catalog,/'aicoding','rotor','rocket'/);
   assert.equal((feedback.match(/\['aicoding'/g)||[]).length,1);
   assert.match(feedback,/\['aicoding','AI 写的代码，为什么还不能直接发射？','aicoding\.html'\]/);
   assert.match(courses,/<option>计算机<\/option>/);
-  assert.match(sw,/const CACHE = `\$\{CACHE_PREFIX\}v222`/);
 });

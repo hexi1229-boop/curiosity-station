@@ -10,7 +10,7 @@
     {title:'没有词表时，先说一次',context:'机器人第一次试跑失败，团队调整后成功。先保留自己能主动调出的英语。'},
     {title:'看过示例后，盖住再取',context:'把四个完整词块放进阻碍、尝试、发现和结果，再遮住英文主动提取。'},
     {title:'撤掉词表，换到球场',context:'从比分牌和教练便笺中重组一次问题解决过程。'},
-    {title:'新档案里独立调用',context:'阅读月球车聊天记录，先口头说明，再留下实际调用的词块。'}
+    {title:'新档案里独立调用',context:'阅读月球车聊天记录，先口头说明，再自查信息，可补记实际调用的词块。'}
   ];
   function normalize(value){
     return String(value||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z'\s]/g,' ').replace(/\s+/g,' ').trim();
@@ -18,7 +18,9 @@
   const pronounObject="(?:it|this|that|them|these|those|something)";
   const nounPhrase="(?:(?:the|a|an|my|your|his|her|our|their|another|one|some|each|every|this|that|these|those)\\s+[a-z']+(?:\\s+[a-z']+){0,3})";
   const objectPhrase="(?:"+pronounObject+"|"+nounPhrase+")";
-  const tryPattern=new RegExp("\\b(?:give|gives|gave|giving)\\s+"+objectPhrase+"\\s+a\\s+try\\b");
+  // Bare plurals and activities can also be the object, e.g. short passes, running.
+  const bareObject="(?:[a-z']+\\s+){0,2}[a-z']+(?:s|ing)";
+  const tryPattern=new RegExp("\\b(?:give|gives|gave|giving)\\s+(?:"+objectPhrase+"|"+bareObject+")\\s+a\\s+try\\b");
   const figureBeforePattern=new RegExp("\\b(?:figure|figures|figured|figuring)\\s+"+objectPhrase+"\\s+out\\b");
   const figureAfterPattern=new RegExp("\\b(?:figure|figures|figured|figuring)\\s+out\\s+(?:(?:what|why|how|whether|where|when|who)\\s+[a-z']+(?:\\s+[a-z']+){0,4}|something|"+nounPhrase+")\\b");
   function hasChunk(value,id){
@@ -26,7 +28,7 @@
     if(id==='stuck')return /\b(?:get|gets|got|getting)\s+stuck\b/.test(text);
     if(id==='try')return tryPattern.test(text);
     if(id==='figure')return figureBeforePattern.test(text)||figureAfterPattern.test(text);
-    if(id==='better')return /\b(?:work|works|worked|working)\s+better\b/.test(text);
+    if(id==='better')return /\b(?:work|works|worked|working)\s+(?:(?:much|even|far|a lot|a little)\s+)?better\b/.test(text);
     return false;
   }
   function identifyChunk(value){

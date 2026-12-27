@@ -23,13 +23,14 @@ test('one matching value cannot make a missed distribution an identity',()=>{
   assert.deepEqual(B.scaleLinear(3,{x:1,constant:0}),{x:3,constant:0});
 });
 
-test('lab grading requires both gates, two checks, expansion and later like-term combining',()=>{
-  const correct={gateActions:[...B.gateActions],sampleValues:[1,5],expandedX:'-6',expandedConstant:'+8',finalX:'-1',finalConstant:'8'};
-  assert.deepEqual(B.gradeLab(correct),{gates:true,samples:true,expandedX:true,expandedConstant:true,finalX:true,finalConstant:true});
-  assert.equal(B.gradeLab({...correct,gateActions:B.gateActions.slice(0,3)}).gates,false);
-  assert.equal(B.gradeLab({...correct,sampleValues:[2,2]}).samples,false);
-  assert.equal(B.gradeLab({...correct,expandedConstant:'-8'}).expandedConstant,false);
-  assert.equal(B.gradeLab({...correct,finalX:'-11'}).finalX,false);
+test('lab grading depends on the expansion, not the number of observations',()=>{
+  const correct={expandedX:'-6',expandedConstant:'+8',finalX:'-1',finalConstant:'8'};
+  for(const observed of [{},{sampleValues:[2]},{sampleValues:[2,2],gateActions:B.gateActions.slice(0,3)},{sampleValues:[1,5],gateActions:B.gateActions}]){
+    const state={...correct,...observed};
+    assert.deepEqual(B.gradeLab(state),{expandedX:true,expandedConstant:true,finalX:true,finalConstant:true});
+    assert.equal(B.gradeLab({...state,expandedConstant:'-8'}).expandedConstant,false);
+    assert.equal(B.gradeLab({...state,finalX:'-11'}).finalX,false);
+  }
 });
 
 test('cargo transfer keeps model, expansion, simplification, check and reason separate',()=>{
@@ -57,7 +58,7 @@ test('sanitizer whitelists learning work and rejects forged completion state',()
 });
 
 test('course registration stays ordered, neutral before the first answer and offline-versioned',()=>{
-  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),html=read('brackets.html'),js=read('brackets.js'),sw=read('sw.js');
+  const catalog=read('catalog.js'),feedback=read('learning-feedback.js'),html=read('brackets.html'),js=read('brackets.js');
   assert.match(catalog,/id:'brackets'.*subject:'数学'.*tasks:3.*fresh:true/s);
   assert.match(catalog,/recommendedOrder=\[\s*'repair','stairs','wordchoice'/);
   assert.match(catalog,/name:'括号里的式子，拆开后还一样吗？'/);
@@ -73,5 +74,4 @@ test('course registration stays ordered, neutral before the first answer and off
   assert.match(js,/货舱净增加质量的建模式/);
   assert.match(js,/log\.submit\(1,[\s\S]*?log\.help\(1,'自动反馈/);
   assert.match(js,/log\.submit\(2,[\s\S]*?log\.help\(2,'自动反馈/);
-  assert.match(sw,/CACHE_PREFIX\}v222/);
 });

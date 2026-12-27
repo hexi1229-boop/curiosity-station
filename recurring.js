@@ -35,9 +35,21 @@
  ];return `<section class="rd-card"><p class="rd-eyebrow">04 / 自己来处理</p><h2 tabindex="-1">这一次，由你选入手办法</h2><p>下面不预标移位次数或解法。可选一两张，余下的改天再看；口述或纸算都可以。先说自己的办法，再按需打开对应参考。</p><div class="rd-choices">${cards.map((c,i)=>`<article class="rd-paper"><h3>${c[0]}</h3><p>${c[1]}</p>${detail('transfer-'+i,'展开这张的核对思路',c[2])}</article>`).join('')}</div>${note(3)}${finish(3)}</section>`;}
  function updateLab(){if(s.page!==1&&s.page!==2)return;const m=model(),i=index(),[a,b]=s.pairs[i],v=L.compare(m,a,b);host.querySelectorAll('[data-model]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.model)===s.mixed)));
  for(let r=0;r<2;r++){const k=s.pairs[i][r],row=host.querySelector('#rd-row-'+r);host.querySelector('#rd-shift-'+r).value=k;host.querySelector('#rd-label-'+r).textContent=multiplier(k)+' =';row.style.transform=`translateX(${-32*k}px)`;const source=m.whole+L.digits(m,18);let first=-1;while(first<k-1&&source[first+1]==='0')first++;row.querySelectorAll('[data-digit]').forEach(el=>el.style.opacity=Number(el.dataset.digit)<first?'0':s.cancel[i]&&Number(el.dataset.digit)>=k?'.4':'1');}
- const message=host.querySelector('#rd-status');message.classList.toggle('good',v.usable);let why=v.usable?'小数部分完全相同，且上行倍数更大。两行相减可以留下整数关系。':!v.informative?'请让上行倍数大于下行。两行相同只能得到0＝0；不会求出x。':'小数部分还不一样，不能把它直接消掉。移位后重复的起点也要对齐。';message.innerHTML=`<p class="rd-trail">${multiplier(a)}＝${L.expansion(m,a).text}<br>${multiplier(b)}＝${L.expansion(m,b).text}</p><p>${why}</p>`;
+ const message=host.querySelector('#rd-status');message.classList.toggle('good',v.usable);
+ const why=!v.informative?'两行倍数相同，相减只会得到0＝0。试试换一行的倍数。'
+  :!v.aligned?'小数部分还不一样，不能把它直接消掉。移位后重复的起点也要对齐。'
+  :v.coefficient<0n?'小数部分完全相同，可以相减。上行倍数小，减完两边都是负数。想用正数，也可以用下行减上行。'
+  :'小数部分完全相同。两行相减可以留下整数关系。';
+ message.innerHTML=`<p class="rd-trail">${multiplier(a)}＝${L.expansion(m,a).text}<br>${multiplier(b)}＝${L.expansion(m,b).text}</p><p>${why}</p>`;
  host.querySelector('#rd-diagram').classList.toggle('rd-cancelled',s.cancel[i]);host.querySelector('#rd-diagram').setAttribute('aria-label',`${multiplier(a)}等于${L.expansion(m,a).text}；${multiplier(b)}等于${L.expansion(m,b).text}。${why}`);
- const proof=host.querySelector('#rd-proof');if(s.cancel[i]&&v.usable){const q=L.rational(m),n=v.integerDifference,d=v.coefficient;proof.innerHTML=`<h3>同一条尾巴，用R表示</h3><p class="rd-eq">${multiplier(a)} ＝ ${v.top.integer}＋R<br>${multiplier(b)} ＝ ${v.bottom.integer}＋R</p><p>小数部分R完全相同。等式两边一起相减：</p><p class="rd-eq">(${v.top.power}−${v.bottom.power})x ＝ ${v.top.integer}−${v.bottom.integer}<br>${d}x ＝ ${n}<br>x ＝ ${frac(n,d)}${n===q.n&&d===q.d?'':' ＝ '+frac(q.n,q.d)}</p>${divisionTable(m)}`;}else proof.innerHTML='';host.querySelector('#rd-play').textContent=timer?'暂停推演':matchMedia('(prefers-reduced-motion: reduce)').matches?'直接显示推演结果':'播放推演';
+ const proof=host.querySelector('#rd-proof');
+ if(s.cancel[i]&&v.usable){
+  const q=L.rational(m),reverse=v.coefficient<0n;
+  const n=reverse?-v.integerDifference:v.integerDifference,d=reverse?-v.coefficient:v.coefficient;
+  const signs=reverse?`<br>−${d}x ＝ −${n}</p><p>等式两边同时乘以 −1，等号仍然成立。</p><p class="rd-eq">`:'<br>';
+  proof.innerHTML=`<h3>同一条尾巴，用R表示</h3><p class="rd-eq">${multiplier(a)} ＝ ${v.top.integer}＋R<br>${multiplier(b)} ＝ ${v.bottom.integer}＋R</p><p>小数部分R完全相同。用上行减下行，等号两边都按这个顺序。</p><p class="rd-eq">(${v.top.power}−${v.bottom.power})x ＝ ${v.top.integer}−${v.bottom.integer}${signs}${d}x ＝ ${n}<br>x ＝ ${frac(n,d)}${n===q.n&&d===q.d?'':' ＝ '+frac(q.n,q.d)}</p>${divisionTable(m)}`;
+ }else proof.innerHTML='';
+ host.querySelector('#rd-play').textContent=timer?'暂停推演':matchMedia('(prefers-reduced-motion: reduce)').matches?'直接显示推演结果':'播放推演';
  }
  function stop(){if(timer){clearTimeout(timer);timer=null;}const b=host.querySelector('#rd-play');if(b)b.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?'直接显示推演结果':'播放推演';}
  function subtract(){const i=index();if(L.compare(model(),...s.pairs[i]).usable){s.cancel[i]=true;log.help(s.page,'查看对齐相减与除法回验');save();}updateLab();}

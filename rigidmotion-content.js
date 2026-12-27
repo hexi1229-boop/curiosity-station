@@ -1,6 +1,7 @@
 /* Geometry thinking G4: invariants under distance-preserving motions. */
 (function(root){
   'use strict';
+  const inUnit=typeof module!=='undefined'&&module.exports?require('./answer-units.js'):root.answerInUnit||(value=>String(value??'').trim());
 
   const id='rigidmotion';
   const title='图形搬家后，什么一定不变？';
@@ -120,25 +121,36 @@
       orientationSame:orientation(before)===orientation(after)
     };
   }
+  function readMeasure(value,unit){
+    const text=inUnit(value,unit);
+    return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)?Number(text):NaN;
+  }
+  function transferMeasures(state){
+    return {
+      length:readMeasure(state?.lengthAnswer,'厘米'),
+      angle:readMeasure(state?.angleAnswer,'度'),
+      scaleLength:readMeasure(state?.scaleLengthAnswer,'厘米'),
+      scaleArea:readMeasure(state?.scaleAreaAnswer,'倍')
+    };
+  }
   function numericEquals(value,expected,tolerance=1e-7){
-    const text=String(value??'').trim();
-    if(!text)return false;
-    const number=Number(text);
+    const number=typeof value==='number'?value:readMeasure(value);
     return Number.isFinite(number)&&Math.abs(number-expected)<=tolerance;
   }
   function gradeTransfer(state){
+    const measures=transferMeasures(state);
     return {
       reports:sameSet(state?.reportChoices,transferAnswer),
       reportB:state?.reportBReason==='common-angle',
-      length:numericEquals(state?.lengthAnswer,7.2),
-      angle:numericEquals(state?.angleAnswer,64),
-      scaleLength:numericEquals(state?.scaleLengthAnswer,10.8),
-      scaleArea:numericEquals(state?.scaleAreaAnswer,2.25)
+      length:numericEquals(measures.length,7.2),
+      angle:numericEquals(measures.angle,64),
+      scaleLength:numericEquals(measures.scaleLength,10.8),
+      scaleArea:numericEquals(measures.scaleArea,2.25)
     };
   }
   function textPresent(value){return typeof value==='string'&&value.trim().length>0;}
 
-  const api={id,title,tasks,invariantOptions,invariantAnswer,shape,translationPresets,rotationCenters,rotationAngles,reflectionAxes,transferReports,transferAnswer,reportBReasons,sources,translatePoint,rotatePoint,reflectPoint,distance,polygonPerimeter,polygonArea,orientation,angleAt,sameSet,allPairDistances,approxEqual,arraysApproxEqual,invariants,numericEquals,gradeTransfer,textPresent};
+  const api={id,title,tasks,invariantOptions,invariantAnswer,shape,translationPresets,rotationCenters,rotationAngles,reflectionAxes,transferReports,transferAnswer,reportBReasons,sources,translatePoint,rotatePoint,reflectPoint,distance,polygonPerimeter,polygonArea,orientation,angleAt,sameSet,allPairDistances,approxEqual,arraysApproxEqual,invariants,numericEquals,transferMeasures,gradeTransfer,textPresent};
   root.RigidMotionLesson=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

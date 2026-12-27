@@ -8,10 +8,32 @@
  function storage(){host.querySelectorAll('.mc-storage').forEach(el=>el.textContent=F.storageError?'本机保存未成功，仍可继续；需要保留的内容请先截图。':'');}
  function saved(){log.point({[L.id]:s});storage();}
  function shellSvg(body,label,view='0 0 800 320'){return `<svg class="mc-diagram" viewBox="${view}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mc-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke"/></marker></defs>${body}</svg>`;}
- function armDiagram(a,b,angle,force,concept=false){const x=240,y=170,k=230,left=x-a*k,right=x+b*k,rad=angle*Math.PI/180,ux=Math.sin(rad),uy=Math.cos(rad),dx=b*k,foot=[right-dx*ux*ux,y-dx*ux*uy],arm=M.lever({a,b,angle,force}).arm;
+ function armDiagram(a,b,angle,force,concept=false){
+  const x=260,y=202,k=220,left=x-a*k,right=x+b*k,rad=angle*Math.PI/180;
+  const ux=Math.sin(rad),uy=angle===90?0:Math.cos(rad);
+  // Project O onto the force line. Its visible part must extend beyond that point.
+  const projection=(right-x)*ux,fx=right-projection*ux,fy=y-projection*uy;
+  const extension=Math.max(85,projection+18),arm=M.lever({a,b,angle,force}).arm;
   const line=(x1,y1,x2,y2,c,w=3,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
-  let square='';if(arm>0){const vx=(x-foot[0])/(arm*k),vy=(y-foot[1])/(arm*k);square=`<path d="M${foot[0]+ux*12} ${foot[1]+uy*12}l${vx*12} ${vy*12}l${-ux*12} ${-uy*12}" fill="none" stroke="#2c746a" stroke-width="2"/>`;}
-  return shellSvg(`<path d="M70 ${y}H665" stroke="#c2bcae" stroke-width="12"/><path d="M${x} ${y}l-15 30h30Z" fill="#718a91"/>${line(left,y-85,left,y+85,'#bd8c54',1.5,'stroke-dasharray="6 5"')}${line(right-ux*115,y-uy*115,right+ux*100,y+uy*100,'#4e8a82',1.5,'stroke-dasharray="6 5"')}${line(left,y,left,y+70,'#a86a30',4,'marker-end="url(#mc-arr)"')}${force>0||concept?line(right,y,right+ux*85,y+uy*85,'#277c70',4,'marker-end="url(#mc-arr)"'):''}${line(x,y,left,y,'#ac742c',4)}${line(x,y,...foot,'#287a6f',4)}${square}<circle cx="${x}" cy="${y}" r="5" fill="#243f3d"/><text x="${x-12}" y="${y+50}">O</text><text x="${left-5}" y="${y+102}" text-anchor="middle">${concept?'阻力 F₂':'120 N'}</text><text x="${Math.min(725,right+ux*85+15)}" y="${y+uy*85+32}" text-anchor="middle">${concept?'动力 F₁':fmt(force)+' N'}</text><text x="${(x+left)/2}" y="${y-14}" text-anchor="middle" fill="#956126">${concept?'l₂':fmt(a)+' m'}</text><text x="${(x+foot[0])/2+15}" y="${(y+foot[1])/2-15}" fill="#206b61">${concept?'垂直力臂 l₁':fmt(arm)+' m'}</text><text x="430" y="28">${concept?'先延长作用线，再从 O 作垂线':'水平侧视图 · 按标注读数'}</text>`,'杠杆侧视图，虚线是力的作用线，彩色线是垂直力臂');
+  const square=arm>0?`<path d="M${fx+ux*12} ${fy+uy*12}l${-uy*12} ${ux*12}l${-ux*12} ${-uy*12}" fill="none" stroke="#2c746a" stroke-width="2"/>`:'';
+  return shellSvg(`
+    <path d="M70 ${y}H665" stroke="#c2bcae" stroke-width="12"/>
+    <path d="M${x} ${y}l-15 30h30Z" fill="#718a91"/>
+    ${line(left,y-85,left,y+85,'#bd8c54',1.5,'stroke-dasharray="6 5"')}
+    ${line(right-ux*extension,y-uy*extension,right+ux*100,y+uy*100,'#4e8a82',1.5,'stroke-dasharray="6 5"')}
+    ${line(left,y,left,y+70,'#a86a30',4,'marker-end="url(#mc-arr)"')}
+    ${force>0||concept?line(right,y,right+ux*85,y+uy*85,'#277c70',4,'marker-end="url(#mc-arr)"'):''}
+    ${line(x,y,left,y,'#ac742c',4)}${line(x,y,fx,fy,'#287a6f',4)}${square}
+    <circle cx="${x}" cy="${y}" r="5" fill="#243f3d"/>
+    <text x="${x-8}" y="${y+52}">O</text>
+    <text x="${left-5}" y="${y+108}" text-anchor="middle">${concept?'阻力 F₂':'120 N'}</text>
+    <text x="${right+ux*85+15}" y="${y+uy*85+34}" text-anchor="middle">${concept?'动力 F₁':fmt(force)+' N'}</text>
+    <path d="M${left-10} ${y-32} L${(x+left)/2} ${y-5}" fill="none" stroke="#ab7737"/>
+    <text x="${left-10}" y="${y-40}" text-anchor="end" fill="#956126">${concept?'l₂':fmt(a)+' m'}</text>
+    <path d="M${x} 86 L${(x+fx)/2-4*ux} ${(y+fy)/2-5}" fill="none" stroke="#498879"/>
+    <text x="${x}" y="75" text-anchor="middle" fill="#206b61">${concept?'垂直力臂 l₁':fmt(arm)+' m'}</text>
+    <text x="400" y="30" text-anchor="middle">${concept?'先延长作用线，再从 O 作垂线':'水平侧视图 · 按标注读数'}</text>`,
+    '杠杆侧视图，虚线是力的作用线，彩色线是垂直力臂','0 0 800 350');
  }
  function transferFig(){return shellSvg(`<path d="M100 45H700" stroke="#577776" stroke-width="8"/><path d="M240 45V100M560 45V100" stroke="#577776" stroke-width="9"/><circle cx="240" cy="100" r="32" fill="#d8e9e0" stroke="#496e68" stroke-width="3"/><circle cx="560" cy="100" r="32" fill="#d8e9e0" stroke="#496e68" stroke-width="3"/><circle cx="240" cy="100" r="5"/><circle cx="560" cy="100" r="5"/><path d="M208 230V100A32 32 0 0 1 240 68H560A32 32 0 0 1 592 100V250" fill="none" stroke="#b77426" stroke-width="4"/><rect x="168" y="230" width="80" height="45" fill="#eac89a" stroke="#866747"/><text x="208" y="260" text-anchor="middle">箱子</text><text x="625" y="260">手拉处</text><text x="400" y="27" text-anchor="middle">天花板</text>`,'两轮轴均固定在天花板，一根绳连接箱子与自由端');}
  function forceFig(){return shellSvg(`<text x="200" y="27" text-anchor="middle">定滑轮：只研究箱子</text><text x="600" y="27" text-anchor="middle">动滑轮：研究箱子＋组件</text><rect x="133" y="150" width="134" height="96" rx="15" fill="none" stroke="#83978b" stroke-dasharray="6 5"/><rect x="155" y="170" width="90" height="60" fill="#e8c690" stroke="#8f7048"/><text x="200" y="206" text-anchor="middle">箱子</text><path d="M200 170V90" stroke="#287a6d" stroke-width="4" marker-end="url(#mc-arr)"/><text x="225" y="120">T＝200 N</text><path d="M200 230V310" stroke="#b67b31" stroke-width="4" marker-end="url(#mc-arr)"/><text x="225" y="300">G＝200 N</text><rect x="530" y="78" width="140" height="177" rx="18" fill="none" stroke="#83978b" stroke-dasharray="6 5"/><circle cx="600" cy="125" r="42" fill="#d6e7dd" stroke="#486c60"/><circle cx="600" cy="125" r="4"/><path d="M600 125V185" stroke="#526c62" stroke-width="3"/><rect x="560" y="185" width="80" height="60" fill="#e8c690" stroke="#8f7048"/><text x="600" y="220" text-anchor="middle">箱子</text><path d="M558 125V85" stroke="#287a6d" stroke-width="4" marker-end="url(#mc-arr)"/><path d="M642 125V85" stroke="#287a6d" stroke-width="4" marker-end="url(#mc-arr)"/><text x="510" y="66" text-anchor="middle">T＝100 N</text><text x="690" y="66" text-anchor="middle">T＝100 N</text><path d="M600 245V325" stroke="#b67b31" stroke-width="4" marker-end="url(#mc-arr)"/><text x="620" y="312">G总＝200 N</text><text x="400" y="363" text-anchor="middle">本图忽略组件重；虚线圈出研究对象，箭头只画它受到的外力。</text>`,'定滑轮箱子的一个向上拉力，与动滑轮整体的两个向上拉力','0 0 800 390');}
