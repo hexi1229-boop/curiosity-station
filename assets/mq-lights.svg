@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 214" font-family="system-ui, PingFang SC, sans-serif" font-size="16" text-anchor="middle" fill="#193d35">
+  <title>十分钟内，丙晚开工一分钟，先帮甲六分钟，后帮乙三分钟</title>
+  <text x="36" y="23">分钟</text>
+  <g font-weight="600">
+    <text x="78" y="23">0</text><text x="119" y="23">1</text><text x="365" y="23">7</text><text x="488" y="23">10</text>
+  </g>
+  <path d="M78 30V38M119 30V38M160 33V38M201 33V38M242 33V38M283 33V38M324 33V38M365 30V38M406 33V38M447 33V38M488 30V38M78 38H488" fill="none" stroke="#487669" stroke-width="1.5"/>
+  <g stroke-width="1" stroke="#5c8c7e" stroke-dasharray="4 3">
+    <path d="M119 38V159M365 38V159"/>
+  </g>
+  <text x="36" y="68">甲</text><text x="36" y="111">乙</text><text x="36" y="154">丙</text>
+  <rect x="78" y="45" width="410" height="34" rx="5" fill="#246451"/>
+  <rect x="78" y="88" width="410" height="34" rx="5" fill="#305979"/>
+  <text x="283" y="68" fill="white">全程铺 30 米</text><text x="283" y="111" fill="white">全程铺 40 米</text>
+  <rect x="78" y="131" width="41" height="34" rx="4" fill="#fffefa" stroke="#b0732c" stroke-dasharray="4 3"/>
+  <rect x="119" y="131" width="246" height="34" rx="4" fill="#a5d7c2"/>
+  <rect x="365" y="131" width="123" height="34" rx="4" fill="#b8d5eb"/>
+  <text x="98.5" y="154" fill="#824615">待工</text><text x="242" y="154">帮甲铺 12 米</text><text x="426.5" y="154">帮乙铺 6 米</text>
+  <path d="M119 172v6h369v-6" fill="none" stroke="#487669" stroke-width="1.5"/>
+  <text x="303.5" y="201" font-weight="600">丙工作 6＋3＝9 分钟</text>
+</svg>

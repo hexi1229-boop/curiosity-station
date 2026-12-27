@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 150" font-family="system-ui, PingFang SC, sans-serif" font-size="17" text-anchor="middle">
+  <title>甲乙两店的望远镜促销海报</title>
+  <g fill="#193d35">
+    <rect x="2" y="3" width="248" height="144" rx="15" fill="#e8f3eb" stroke="#9abbab"/>
+    <text x="126" y="33">甲店</text>
+    <text x="126" y="73" font-size="23" font-weight="700">望远镜打八折</text>
+    <path d="M18 95H234" stroke="#77a290" stroke-dasharray="5 4"/>
+    <text x="126" y="128">另收运费 15 元</text>
+  </g>
+  <g fill="#6b4015">
+    <rect x="270" y="3" width="248" height="144" rx="15" fill="#fff3d9" stroke="#ceae74"/>
+    <text x="394" y="33">乙店</text>
+    <text x="394" y="73" font-size="23" font-weight="700">满 180 元减 22 元</text>
+    <path d="M286 95H502" stroke="#b48e4e" stroke-dasharray="5 4"/>
+    <text x="394" y="128">包邮</text>
+  </g>
+</svg>

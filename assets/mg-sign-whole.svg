@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 217" font-family="system-ui,sans-serif" text-anchor="middle" fill="#1b4a3d" font-size="16">
+  <title>补回三角形标牌的顶角</title>
+  <path d="M158.746 95 220 22 271.115 95Z" stroke="#a96a24" stroke-width="2" stroke-dasharray="6 4" fill="#fdf3df"/>
+  <path d="M158.746 95h19a19 19 0 0 0-6.787-14.555Z M271.115 95h-19a19 19 0 0 1 8.102-15.564Z M220 22l-14.141 16.853a22 22 0 0 0 26.76 1.168Z" fill="#f6d79d" stroke="#b87424" stroke-width="1.2"/>
+  <g fill="#844910" font-weight="600">
+    <text x="194" y="85">50°</text><text x="236" y="85">55°</text>
+    <text x="216" y="64">75°</text>
+  </g>
+  <path d="M73.997 196 158.746 95H271.115L341.836 196Z" fill="#e2f0e5" stroke="#285d50" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M158.746 95h24a24 24 0 0 1-39.427 18.385Z M271.115 95h-24a24 24 0 0 0 37.766 19.66Z" fill="#a3d9bd" stroke="#285d50" stroke-width="1.5"/>
+  <path d="M158.746 95H271.115" stroke="#b6721d" stroke-width="3.5"/>
+  <g font-weight="600"><text x="177" y="142">130°</text><text x="251" y="142">125°</text></g>
+  <circle cx="103" cy="181" r="4" fill="white" stroke="#9ebcae"/>
+  <circle cx="314" cy="181" r="4" fill="white" stroke="#9ebcae"/>
+</svg>

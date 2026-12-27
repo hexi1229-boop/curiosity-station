@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 209" font-family="system-ui,sans-serif" text-anchor="middle" fill="#1b4a3d" font-size="16">
+  <title>沿一条对角线切开八边形，两块各有四条外边和一条切口</title>
+  <path d="M220 17 330 43 365 111 306 183 220 197Z" fill="#ffedcd"/>
+  <path d="M220 17 123 33 75 90 114 161 220 197Z" fill="#d6eee1"/>
+  <path d="M220 17 330 43 365 111 306 183 220 197 114 161 75 90 123 33Z" stroke="#29594e" fill="none" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M220 17V197" stroke="#a55717" stroke-width="2.6" stroke-dasharray="6 5"/>
+  <g font-weight="600">
+    <text x="175" y="46">1</text><text x="119" y="77">2</text><text x="116" y="126">3</text><text x="166" y="164">4</text>
+    <text x="268" y="51">1</text><text x="323" y="86">2</text><text x="308" y="146">3</text><text x="261" y="173">4</text>
+  </g>
+  <g stroke="#a55717" stroke-width="2" fill="#fffbf5"><circle cx="220" cy="17" r="5"/><circle cx="220" cy="197" r="5"/></g>
+  <rect x="188" y="90" width="64" height="32" rx="9" fill="#fffaf1"/><text x="220" y="112" fill="#87470b">切口</text>
+</svg>

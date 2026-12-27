@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 202" font-family="system-ui, PingFang SC, sans-serif" font-size="16" text-anchor="middle" fill="#193d35">
+  <title>从原片的四等份中先后剪去两份</title>
+  <defs>
+    <g id="clip">
+      <rect width="90" height="38" rx="5" fill="#216353"/>
+      <path d="M5 5h80M5 33h80" stroke="#b8e4cf" stroke-width="3" stroke-dasharray="5 5"/>
+      <text x="45" y="25" fill="white">1 份</text>
+    </g>
+    <g id="cut">
+      <rect x="1" y="1" width="88" height="36" rx="5" fill="#fff1d8" stroke="#ae7024" stroke-dasharray="5 3"/>
+      <text x="45" y="25" fill="#7e4415">剪掉</text>
+    </g>
+  </defs>
+  <text x="55" y="32">原片</text>
+  <g transform="translate(116 7)"><use href="#clip"/><use href="#clip" x="96"/><use href="#clip" x="192"/><use href="#clip" x="288"/></g>
+  <text x="55" y="86">第一次剪</text>
+  <g transform="translate(116 61)"><use href="#clip"/><use href="#clip" x="96"/><use href="#clip" x="192"/><use href="#cut" x="288"/></g>
+  <text x="55" y="140">第二次剪</text>
+  <g transform="translate(116 115)"><use href="#clip"/><use href="#clip" x="96"/><use href="#cut" x="192"/></g>
+  <path d="M116 159v7h186v-7" stroke="#487669" stroke-width="1.5" fill="none"/>
+  <text x="209" y="188" font-weight="600">留下 15 分钟</text>
+  <text x="403" y="188">另加片头 2 分钟</text>
+</svg>

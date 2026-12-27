@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 204" font-family="system-ui,sans-serif" font-size="16" fill="#1d453e" text-anchor="middle">
+  <title>两次测量都是 60°，管道却有两种走向</title>
+  <rect x="4" y="4" width="211" height="196" rx="16" fill="#edf5ee"/>
+  <rect x="225" y="4" width="211" height="196" rx="16" fill="#fbf0dc"/>
+  <path d="M51 137h24a24 24 0 0 0-12-20.785Z M121 137h24a24 24 0 0 0-12-20.785Z M272 137h24a24 24 0 0 0-12-20.785Z M389 137h-24a24 24 0 0 1 12-20.785Z" fill="#f5cd84" stroke="#ad6a20" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M18 137H201 M239 137H422" stroke="#596c67" stroke-width="2"/>
+    <path d="M41 154.321 115 26.149 M111 154.321 185 26.149 M262 154.321 339 20.953 M399 154.321 322 20.953" stroke="#286d5f" stroke-width="3.5"/>
+  </g>
+  <g font-weight="600" font-size="15" fill="#854b0d">
+    <text x="87" y="121">60°</text><text x="157" y="121">60°</text>
+    <text x="307" y="121">60°</text><text x="354" y="121">60°</text>
+  </g>
+  <text x="110" y="186">同向倾斜，平行</text><text x="330" y="186">向内倾斜，相交</text>
+</svg>

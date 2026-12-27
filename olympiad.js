@@ -21,7 +21,7 @@
     // Do not serve an older attempt from a course that has since been restarted.
     const latest=new Map();
     for(const s of history){
-      if(!Array.isArray(cards[s.courseId])||!s.records?.length)continue;
+      if(!cards[s.courseId]?.[1]||!s.records?.length)continue;
       if(!latest.has(s.courseId)||s.updatedAt>latest.get(s.courseId).updatedAt)latest.set(s.courseId,s);
     }
     const choices=[];
@@ -34,9 +34,12 @@
         if(!done||!timer?.valid(run)||run.stopped!=null||timer.position(run,now).phase!=='review')continue;
       }
       // Opening the page or looking at a hint alone does not schedule a review.
-      const anchor=Math.max(first.shown,done?time(s.completedAt):0);
+      // The repair hub also offers single questions. Language answers cannot trigger math.
+      const visit=['repair','repair-direction-01'].includes(s.courseId)&&s.checkpoint?.mathVisit;
+      const individual=visit&&s.records[visit.index]?.done&&time(visit.at);
+      const anchor=Math.max(first.shown,done?time(s.completedAt):0,individual||0);
       if(!anchor||day(anchor)>=today||day(anchor)<day(earliest))continue;
-      const last=s.records.at(-1),needs=first.self==='unsure'||first.hint||first.route==='read'||
+      const last=individual?s.records[visit.index]:s.records.at(-1),needs=first.self==='unsure'||first.hint||first.route==='read'||
         last.first?.correct===false||last.first?.helped||String(last.first?.answer).startsWith('暂时不确定')||/仍需|有疑问|没想|不确定/.test(last.self);
       choices.push({session:s,anchor,needs:!!needs});
     }
@@ -62,6 +65,59 @@
     const b=el('button','om-action '+cls,text);
     b.type='button';b.onclick=fn;return b;
   }
+  // A temporary drawing layer, kept with the problem until the dialog closes.
+  // SVG coordinates follow the same background through changes of orientation.
+  function workspace(task){
+    const section=el('div','om-workspace'),surface=el('div','om-surface');
+    if(task.sketch){
+      const image=el('img','om-material');
+      image.src=task.sketch;image.alt=task.alt;
+      image.onerror=()=>{image.replaceWith(el('p','om-alt',task.alt));};
+      surface.append(image);
+    }
+    section.append(surface);
+    if(!task.draw)return section;
+    const ns='http://www.w3.org/2000/svg',ink=document.createElementNS(ns,'svg');
+    ink.setAttribute('viewBox','0 0 1000 1000');ink.setAttribute('preserveAspectRatio','none');
+    ink.setAttribute('aria-hidden','true');surface.append(ink);
+    let active=null;
+    const startText=task.sketch?'在图上画':'打开草稿纸';
+    const pen=button(startText,()=>{
+      const enabled=surface.classList.toggle('om-drawing');
+      surface.hidden=false;pen.setAttribute('aria-pressed',String(enabled));
+      pen.textContent=enabled?'收笔，继续滚动':startText;
+      active=null;
+    },'om-pen');
+    pen.setAttribute('aria-pressed','false');
+    const undo=button('撤销',()=>{ink.lastElementChild?.remove();active=null;undo.disabled=!ink.childElementCount;},'om-plain');
+    undo.disabled=true;
+    if(!task.sketch){surface.classList.add('om-paper');surface.hidden=true;}
+    const tools=el('div','om-row');
+    tools.append(pen,undo,el('span','','选做 · 关窗后笔迹清空'));
+    section.append(tools);
+    function point(e){
+      const r=ink.getBoundingClientRect();
+      const p=ink.createSVGPoint();
+      p.x=(e.clientX-r.left)*1000/r.width;p.y=(e.clientY-r.top)*1000/r.height;
+      return p;
+    }
+    ink.onpointerdown=e=>{
+      if(active||e.button!==0||!surface.classList.contains('om-drawing'))return;
+      ink.setPointerCapture(e.pointerId);
+      const line=document.createElementNS(ns,'polyline'),p=point(e);
+      line.points.appendItem(p);line.points.appendItem(p);
+      ink.append(line);
+      active={id:e.pointerId,line};undo.disabled=false;
+    };
+    ink.onpointermove=e=>{
+      if(active?.id!==e.pointerId)return;
+      const points=active.line.points;
+      if(points.length>=3000)return;
+      points.appendItem(point(e));
+    };
+    ink.onlostpointercapture=ink.onpointercancel=ink.onpointerup=e=>{if(active?.id===e.pointerId)active=null;};
+    return section;
+  }
   function present(id,log,key,onClose){
     if(document.querySelector('.om-dialog'))return;
     const later=key==='later',task=cards[id][later?1:0],state=attempt(log,key);
@@ -76,7 +132,9 @@
     const scene=el('p','om-scene',task.scene);
     const work=el('div','om-work'),notice=el('p','om-notice');
     notice.setAttribute('role','status');
-    box.append(head,title,scene,work,notice);
+    box.append(head,title,scene);
+    if(task.sketch||task.draw)box.append(workspace(task));
+    box.append(work,notice);
     function save(){
       const part={now:attempt(log,'now'),later:attempt(log,'later'),[key]:{...state}};
       log.point({olympiad:part});
@@ -145,20 +203,21 @@
   }
 
   function mount(log,id,container){
-    if(!cards[id])return;
+    if(!container)document.querySelector('.om-bar')?.remove();
+    const now=cards[id]?.[0],revisit=attempt(log,'later').shown;
+    if(!cards[id]||(!now&&!revisit))return;
     const bar=el('aside','om-bar');
-    const go=button('',()=>present(id,log,'now',update),'om-open');
-    function update(){
-      go.textContent=attempt(log,'now').shown?'回看这次思路 ↗':'独立试一题 →';
+    bar.append(el('span','',now?'换个场景 · 选做，口答就好':'上次的隔天回想'));
+    if(now){
+      const go=button('',()=>present(id,log,'now',update),'om-open');
+      function update(){
+        go.textContent=attempt(log,'now').shown?'回看这次思路 ↗':'独立试一题 →';
+      }
+      update();bar.append(go);
     }
-    update();
-    bar.append(el('span','','换个场景 · 选做，口答就好'),go);
-    if(attempt(log,'later').shown)bar.append(button('回看隔天题',()=>present(id,log,'later',update),'om-plain'));
+    if(revisit)bar.append(button('回看隔天题',()=>present(id,log,'later',()=>{}),'om-plain'));
     if(container)container.append(bar);
-    else{
-      document.querySelector('.om-bar')?.remove();
-      document.querySelector('main')?.after(bar);
-    }
+    else document.querySelector('main')?.after(bar);
   }
 
   if(home){
@@ -185,11 +244,23 @@
     refresh();
     for(const event of ['pageshow','storage','focus'])root.addEventListener(event,refresh);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  }else if(document.querySelector('#lesson-frame')){
+    // The standalone circle lesson writes through its existing sandbox bridge.
+    // Only attach after its five questions, never create an empty competing attempt.
+    if(new URLSearchParams(location.search).get('topic')!=='math')return;
+    function circle(){
+      if(document.querySelector('.om-dialog'))return;
+      document.querySelector('.om-bar')?.remove();
+      const s=F.history().find(x=>x.courseId==='math');
+      if(s?.records.every(r=>r.done))mount(F.create(s.title,s.records),'math',document.body);
+    }
+    circle();
+    for(const event of ['storage','pageshow'])root.addEventListener(event,circle);
   }else{
     // The timed challenge mounts only in its final review, never during the clock.
     document.addEventListener('lesson-session',e=>{
       const {log,id}=e.detail;
-      if(id!=='yinghua')mount(log,id);
+      if(id!=='yinghua'&&cards[id])mount(log,id);
     });
     root.OlympiadReview=mount;
   }

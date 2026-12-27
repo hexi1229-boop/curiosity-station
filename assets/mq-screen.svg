@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 188" font-family="system-ui, PingFang SC, sans-serif" font-size="16" text-anchor="middle" fill="#193d35">
+  <title>把原宽画成四格，放大后五格，调回后四格</title>
+  <defs>
+    <g id="base">
+      <rect width="304" height="32" rx="4" fill="#216353"/>
+      <path d="M76 0v32M152 0v32M228 0v32" stroke="#eef5ef" stroke-width="3"/>
+    </g>
+  </defs>
+  <text x="57" y="30">原宽</text><text x="57" y="80">增加 25%</text><text x="57" y="130">减少 20%</text>
+  <use href="#base" x="118" y="8"/><use href="#base" x="118" y="58"/><use href="#base" x="118" y="108"/>
+  <rect x="424" y="58" width="74" height="32" rx="4" fill="#ffd790"/>
+  <text x="461" y="80" fill="#69370f">加 1 格</text>
+  <rect x="424" y="108" width="74" height="32" rx="4" fill="#fffefa" stroke="#ae7024" stroke-dasharray="5 3"/>
+  <text x="461" y="130" fill="#69370f">去 1 格</text>
+  <path d="M118 146v6h304v-6" fill="none" stroke="#487669" stroke-width="1.5"/>
+  <text x="270" y="176" font-weight="600">4 格 → 5 格 → 4 格</text>
+</svg>

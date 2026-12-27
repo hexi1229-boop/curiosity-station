@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" fill="#2c6657">
+  <title>旋转小正方形后，每个方格涂满一半</title>
+  <rect x="124" y="14" width="192" height="192" stroke="#285548" stroke-width="2.5" fill="#fbefd7"/>
+  <circle cx="220" cy="110" r="96" fill="#fffdf8" stroke="#b47123" stroke-width="2.3"/>
+  <polygon points="316,110 220,206 124,110 220,14" stroke="#285548" fill="#8ecbb1" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M124 110H316 M220 14V206" stroke="#35584d" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <circle cx="316" cy="110" r="3.6"/><circle cx="220" cy="206" r="3.6"/><circle cx="124" cy="110" r="3.6"/><circle cx="220" cy="14" r="3.6"/>
+</svg>

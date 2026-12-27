@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v224`;
+const CACHE = `${CACHE_PREFIX}v225`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -20,6 +20,10 @@ const CORE_FILES = [
   'learning-backup.js',
   'answer-units.js',
   'olympiad.css','olympiad.js','olympiad-counting.js','olympiad-motion.js','olympiad-numbers.js',
+  'math-records.js','math-geometry.js','math-quantities.js','math-reasoning.js',
+  'assets/mg-pipes.svg','assets/mg-bridge.svg','assets/mg-sign-whole.svg','assets/mg-sign.svg','assets/mg-glass.svg','assets/mg-stickers.svg','assets/mg-badge-grid.svg','assets/mg-badge.svg','assets/mg-cutouts.svg','assets/mg-bearings.svg',
+  'assets/mq-cut.svg','assets/mq-print.svg','assets/mq-lines.svg','assets/mq-lights.svg','assets/mq-offers.svg','assets/mq-screen.svg',
+  'assets/mr-traces.svg','assets/mr-sensors.svg',
   'assets/om-flag.svg','assets/om-field.svg','assets/om-ring.svg',
   'records.js',
   'app.webmanifest',

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" fill="#2c6657">
+  <title>徽章上两个正方形与一个圆</title>
+  <rect x="124" y="14" width="192" height="192" stroke="#285548" stroke-width="2.5" fill="#fbefd7"/>
+  <circle cx="220" cy="110" r="96" fill="#fffdf8" stroke="#b47123" stroke-width="2.3"/>
+  <polygon points="306.284,152.084 177.916,196.284 133.716,67.916 262.084,23.716" stroke="#285548" fill="#8ecbb1" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="306.284" cy="152.084" r="3.6"/><circle cx="177.916" cy="196.284" r="3.6"/><circle cx="133.716" cy="67.916" r="3.6"/><circle cx="262.084" cy="23.716" r="3.6"/>
+</svg>

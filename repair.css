@@ -20,3 +20,13 @@
 .warehouse-track::before{content:'';position:absolute;inset:-4px auto -4px 75%;border-left:2px solid var(--ink)}
 #warehouse-plan .work-buttons{margin:12px 0 16px}
 .work-transfer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.work-box .model-switch,.work-box .flow-label{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0}
+.work-box .flow-label{justify-content:space-between;font-size:15px;color:#415951}
+.work-box .model-switch button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #8fab9f;background:#fff;color:#1d483d;font:inherit;cursor:pointer}
+.work-box .model-switch button[aria-pressed=true]{background:#20574b;color:white;border-color:#20574b}
+.work-box .amount-meter,.work-box .fraction-ruler{display:flex;overflow:hidden;border-radius:7px;background:#dce0e0;height:26px}
+.work-box .amount-meter i{background:#35836f}
+.work-box .fraction-ruler{background:#d6ece3;height:34px;margin:8px 0;border:1px solid #b9cbc4}
+.work-box .fraction-ruler i{flex:1;font-style:normal;text-align:center;line-height:32px;color:#193f37;border-inline-end:2px solid white}
+.work-box .amount-meter i.portion,.work-box .fraction-ruler i.portion{background:#edbc61}
+.work-box summary{font-weight:650;line-height:1.6;cursor:pointer}

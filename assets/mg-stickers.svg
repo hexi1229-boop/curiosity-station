@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" font-family="system-ui,sans-serif" text-anchor="middle" font-size="16" fill="#214f45">
+  <title>两张面积和周长都相同、轮廓却不同的贴纸</title>
+  <g stroke="#306954" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M22 76h176v44H22Z" fill="#d4ece1"/>
+    <path d="M261 76h88V32h44v88H261Z" fill="#ffe7bf"/>
+  </g>
+  <g stroke="#537668" stroke-width="1.6" stroke-dasharray="5 4">
+    <path d="M66 76V120 M110 76V120 M154 76V120 M305 76V120 M349 76V120 M349 76H393"/>
+  </g>
+  <g stroke="#a05e16" stroke-width="1.8" fill="none"><path d="M22 131v6h176v-6 M261 131v6h132v-6"/></g>
+  <text x="110" y="162">4 厘米</text><text x="327" y="162">3 厘米</text>
+</svg>

@@ -19,6 +19,7 @@
  let log=F.create(round.title,round.questions),timer=null;
  let practiceIndex=round.questions.findIndex(q=>q.id===params.get('practice'));
  if(practiceIndex<0)practiceIndex=Number.isInteger(log.checkpoint.practiceIndex)&&log.checkpoint.practiceIndex>=0&&log.checkpoint.practiceIndex<round.questions.length?log.checkpoint.practiceIndex:null;
+ if(round.kind==='exam')practiceIndex=null;
  // A replaced question must not reinterpret a saved answer to the old question.
  const carried=L.carryRecords(log.records,round.questions);
  if(log.active&&carried.some(record=>record===null)){
@@ -153,15 +154,69 @@
     panel.querySelector('#exam-message').textContent='请'+format+'。'+(q.unit?'单位是“'+q.unit+'”，可以省略。':'这题不带单位。')+'这次输入未计入作答。';
     panel.querySelector('#exam-answer').focus();return;
    }
-   if(!unsure&&(value===null||value==='')){panel.querySelector('#exam-message').textContent='先选一个答案或留一句话；也可以用“暂时不会”保留这次尝试。';return;}if(!unsure&&q.reasonRequired&&!reason.value.trim()){panel.querySelector('#exam-message').textContent='再留一行关键算式或一句理由，才能判断这次是不是自己想通了。';reason.focus();return;}
+   if(!unsure&&(value===null||value==='')){panel.querySelector('#exam-message').textContent='先选一个答案或留一句话；也可以用“暂时不会”保留这次尝试。';return;}if(!unsure&&q.reasonRequired&&!reason.value.trim()){panel.querySelector('#exam-message').textContent='写一行算式或说一句理由就好。';reason.focus();return;}
    let answer=String(value);
    if(unsure)answer='暂时不会';
    else if(q.kind==='choice')answer=`${String.fromCharCode(65+value)}. ${q.options[value]}`;
    else if(q.kind==='pair')answer=q.labels.map((label,i)=>label+' '+L.numberValue(value[i],q.unit)+' '+q.unit).join('，');
    const result=unsure?(q.kind==='open'?null:false):L.grade(q,value);
-   log.submit(index,answer,result,reason.value);log.finish(index);log.point({mode:practiceIndex!==null||index===round.questions.length-1?'report':'exam'});if(practiceIndex!==null)renderReport(index);else renderQuestion();focusPanel(panel);
+   log.submit(index,answer,result,reason.value);log.finish(index);
+   const mode=practiceIndex!==null||index===round.questions.length-1?'report':'exam';
+   const singleMath=practiceIndex!==null&&(round.id==='repair-direction-01'||['restore','progress'].includes(q.id));
+   log.point(singleMath?{mode,mathVisit:{index,at:Date.now()}}:{mode});
+   if(practiceIndex!==null)renderReport(index);else renderQuestion();
+   focusPanel(panel);
   }
   panel.querySelector('#commit-answer').onclick=()=>commit(false);panel.querySelector('#unsure-answer').onclick=()=>commit(true);
+ }
+ function reviewModel(id){
+  if(id==='warehouses')return '<section id="warehouse-plan" class="work-box"></section>';
+  if(id==='water-tanks')return '<section id="tank-plan" class="work-box"></section>';
+  if(id==='transfer01-changing-whole')return '<details class="work-box" id="battery-plan"><summary>如果第二阶段也按 40 算，会差多少？</summary></details>';
+  return '';
+ }
+ function renderTankPlan(){
+  const box=panel.querySelector('#tank-plan');if(!box)return;
+  box.innerHTML=`<h3>开管和移管，哪一步改变了总流量？</h3>
+   <p>回放正确的注水方案。蓝绿色来自固定管，金色来自软管。两条满格的长度按水箱容量绘制。</p>
+   <label for="tank-minute">从开固定管起，经过 <output id="tank-elapsed"></output> 分钟</label>
+   <input id="tank-minute" type="range" min="0" max="8" step="1" value="3">
+   <div class="model-switch">${[[0,'开始'],[3,'开软管'],[6,'移软管'],[8,'注满']].map(([minute,label])=>`<button type="button" data-minute="${minute}">${minute} · ${label}</button>`).join('')}</div>
+   <div class="tank-preview" aria-live="polite"></div>`;
+  const slider=box.querySelector('input'),events=box.querySelectorAll('[data-minute]');
+  function update(){
+   const t=slider.valueAsNumber,m=L.tankSnapshot(t);
+   box.querySelector('output').value=t;
+   for(const event of events)event.setAttribute('aria-pressed',String(Number(event.dataset.minute)===t));
+   const stage=t<3?'两根固定管在工作':t<6?'软管正在注入甲箱':t<8?'软管已移到乙箱':'两箱同时注满，关闭水管';
+   const rate=(t===8?'':t<3?'3 ＋ 5 ＝ ':'3 ＋ 5 ＋ 4 ＝ ')+m.flow;
+   const tank=(name,level,hose,cap)=>`<div class="flow-label"><b>${name}箱　${level} / ${cap} 升</b><span>固定管 ${level-hose} ＋ 软管 ${hose} 升</span></div>
+     <div class="amount-meter" style="width:${100*cap/48}%" aria-hidden="true"><i style="width:${100*(level-hose)/cap}%"></i><i class="portion" style="width:${100*hose/cap}%"></i></div>`;
+   box.querySelector('.tank-preview').innerHTML=`<p>${stage}。此刻总流量 <b>${rate} 升/分</b>。</p>
+    ${tank('甲',m.a,m.hoseA,36)}${tank('乙',m.b,m.hoseB,48)}
+    <p class="takeaway">已经注入 ${m.a+m.b} 升，还差 ${84-m.a-m.b} 升。${t<3?'软管还没打开，不能把它算进来。':t<6?'软管打开后，每分钟比刚开始多注 4 升。':t<8?'移管改变了水的去向，总流量仍然是每分钟 12 升。':'甲箱从软管得到 12 升，乙箱得到 8 升。软管一共工作了 5 分钟。'}</p>`;
+  }
+  slider.oninput=update;
+  for(const event of events)event.onclick=()=>{slider.value=event.dataset.minute;update();};
+  update();
+ }
+ function renderBattery(){
+  const box=panel.querySelector('#battery-plan');if(!box)return;
+  box.insertAdjacentHTML('beforeend',`<p>出发时有 40 千瓦时，第一段用掉 10。现在把两种说法各算一次，看看图上哪段发生了变化。</p>
+    <div class="model-switch"><button type="button" data-base="30">剩余电量的 2/5</button><button type="button" data-base="40">出发电量的 2/5</button></div>
+    <div class="battery-preview" aria-live="polite"></div>`);
+  const switches=box.querySelectorAll('[data-base]');
+  function update(base){
+   const m=L.batterySnapshot(base);
+   for(const b of switches)b.setAttribute('aria-pressed',String(base===Number(b.dataset.base)));
+   box.querySelector('.battery-preview').innerHTML=`<p><b>${base===30?'题目中的记录':'改动条件后的假设'}</b>　把 ${base} 平均分成 5 份，每份 ${base/5} 千瓦时。</p>
+    <div class="fraction-ruler" style="width:${base/40*100}%" aria-hidden="true">${Array.from({length:5},(_,i)=>`<i class="${i<2?'portion':''}">${base/5}</i>`).join('')}</div>
+    <div class="amount-meter" aria-hidden="true"><i class="portion" style="width:${m.used/40*100}%"></i><i style="width:${m.left/40*100}%"></i></div>
+    <div class="flow-label"><span>金色 · 第二段用掉 ${m.used}</span><span>蓝绿 · 剩余 ${m.left}</span><span>灰色 · 第一段用掉 10</span></div>
+    <p class="takeaway">第二段用掉 ${base} × 2/5 ＝ ${m.used} 千瓦时。最后还剩 ${m.left} 千瓦时，占出发电量的 ${m.left}/40 ＝ <b>${m.ratio}</b>。${base===30?'第二段按剩余的 30 算，最后比较时又回到出发的 40。':'这样会多扣 4 千瓦时。原记录里写的是“剩余电能的 2/5”。'}</p>`;
+  }
+  for(const b of switches)b.onclick=()=>update(Number(b.dataset.base));
+  update(30);
  }
  function renderWarehousePlan(){
   const box=panel.querySelector('#warehouse-plan');
@@ -198,8 +253,8 @@
   const selected=round.questions.map((q,i)=>({q,i})).filter(x=>log.records[x.i].done&&(only===null||x.i===only)),records=selected.map(x=>log.records[x.i]);
   const objective=records.filter(r=>r.first&&r.first.correct!==null),right=objective.filter(r=>r.first?.correct).length,open=records.filter(r=>r.first?.correct===null).length;
   selected.forEach(({i})=>log.help(i,'提交后查看本题参考'));
-  panel.innerHTML=`<section class="round-report"><p class="eyebrow">${only===null?esc(label(round))+' · 作答回看':'这道题先收好'}</p><h2>先看哪里卡住，再看怎么修。</h2><div class="round-summary">${objective.length?`<span>客观题首答 ${right} / ${objective.length}</span>`:''}${open?`<span>${open}题开放表达，待对照</span>`:''}<span>${records.length}份首答已保留</span></div><p class="small-note">这是本次作答的表现，不等于长期掌握。客观题只核对结果；理由是否成立，还要结合原话。以下“订正”不会覆盖首答。</p>${selected.map(({q,i})=>{const r=log.records[i],last=r.attempts[r.attempts.length-1];return `<section class="answer-review"><h3>${only===null?(i+1)+'. ':''}${esc(q.title)}</h3><span class="review-label ${r.first.correct===false?'needs':''}">${r.first.correct===null?'开放表达 · 不自动判分':r.first.correct?'首答结果正确 · 理由待核对':'首答结果需再核对'}</span><p><b>首次答案：</b>${esc(r.first.answer)}</p>${r.first.explanation?`<p><b>首次理由：</b>${esc(r.first.explanation)}</p>`:''}<p class="small-note">答前回看：${r.first.helped?'有，请在过程记录里查看':'未打开本题帮助；前置讲解另有记录'}</p><div class="reference"><p><b>对照方法：</b>${esc(q.reference)}</p><ul>${q.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>${q.id==='warehouses'?'<section id="warehouse-plan" class="work-box"></section>':''}${r.attempts.length>1?`<p><b>最近订正：</b>${esc(last.answer)}</p>${last.explanation?`<p><b>订正理由：</b>${esc(last.explanation)}</p>`:''}`:''}<details class="correction" data-correction="${i}"><summary>我想订正，留住新答案和理由</summary><label class="reason-label" for="correction-answer-${i}">订正后的答案</label><textarea id="correction-answer-${i}" maxlength="1000" rows="2">${esc(r.draft.correctionAnswer||'')}</textarea><label class="reason-label" for="correction-reason-${i}">哪里改变了？一句话即可。</label><textarea id="correction-reason-${i}" maxlength="500" rows="2">${esc(r.draft.correctionReason||'')}</textarea><button class="secondary" data-save-correction="${i}">留住这次订正</button><p class="small-note" role="status"></p></details>${nextPractice(q)}</section>`;}).join('')}<div class="exam-actions"><a class="secondary" href="repair.html">这次先到这里，回到修复站 →</a><a class="secondary" href="records.html">查看学习记录与导出 →</a></div><details class="report-evidence"><summary>完整过程记录（方便截图）</summary><div id="round-evidence">${log.html()}</div></details></section>`;
-  renderWarehousePlan();
+  panel.innerHTML=`<section class="round-report"><p class="eyebrow">${only===null?esc(label(round))+' · 作答回看':'这道题先收好'}</p><h2>先看哪里卡住，再看怎么修。</h2><div class="round-summary">${objective.length?`<span>客观题首答 ${right} / ${objective.length}</span>`:''}${open?`<span>${open}题开放表达，待对照</span>`:''}<span>${records.length}份首答已保留</span></div><p class="small-note">这是本次作答的表现，不等于长期掌握。客观题只核对结果；理由是否成立，还要结合原话。以下“订正”不会覆盖首答。</p>${selected.map(({q,i})=>{const r=log.records[i],last=r.attempts[r.attempts.length-1];return `<section class="answer-review"><h3>${only===null?(i+1)+'. ':''}${esc(q.title)}</h3><span class="review-label ${r.first.correct===false?'needs':''}">${r.first.correct===null?'开放表达 · 不自动判分':r.first.correct?'首答结果正确 · 理由待核对':'首答结果需再核对'}</span><p><b>首次答案：</b>${esc(r.first.answer)}</p>${r.first.explanation?`<p><b>首次理由：</b>${esc(r.first.explanation)}</p>`:''}<p class="small-note">答前回看：${r.first.helped?'有，请在过程记录里查看':'未打开本题帮助；前置讲解另有记录'}</p><div class="reference"><p><b>对照方法：</b>${esc(q.reference)}</p><ul>${q.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>${reviewModel(q.id)}${r.attempts.length>1?`<p><b>最近订正：</b>${esc(last.answer)}</p>${last.explanation?`<p><b>订正理由：</b>${esc(last.explanation)}</p>`:''}`:''}<details class="correction" data-correction="${i}"><summary>我想订正，留住新答案和理由</summary><label class="reason-label" for="correction-answer-${i}">订正后的答案</label><textarea id="correction-answer-${i}" maxlength="1000" rows="2">${esc(r.draft.correctionAnswer||'')}</textarea><label class="reason-label" for="correction-reason-${i}">哪里改变了？一句话即可。</label><textarea id="correction-reason-${i}" maxlength="500" rows="2">${esc(r.draft.correctionReason||'')}</textarea><button class="secondary" data-save-correction="${i}">留住这次订正</button><p class="small-note" role="status"></p></details>${nextPractice(q)}</section>`;}).join('')}<div class="exam-actions"><a class="secondary" href="repair.html">这次先到这里，回到修复站 →</a><a class="secondary" href="records.html">查看学习记录与导出 →</a></div><details class="report-evidence"><summary>完整过程记录（方便截图）</summary><div id="round-evidence">${log.html()}</div></details></section>`;
+  renderWarehousePlan();renderTankPlan();renderBattery();
   panel.querySelectorAll('[data-correction]').forEach(details=>{const i=Number(details.dataset.correction),a=details.querySelector('textarea'),b=details.querySelectorAll('textarea')[1];for(const el of [a,b])el.oninput=()=>log.draft(i,{correctionAnswer:a.value,correctionReason:b.value});details.querySelector('button').onclick=()=>{if(!a.value.trim()){details.querySelector('[role=status]').textContent='先留一个新答案，原来的首答会保留。';return;}log.reopen(i);log.help(i,'订正前已看参考');log.submit(i,a.value,null,b.value);log.finish(i,'对照参考后订正，未再作独立验证');renderReport(only);};});
  }
  function showExam(focus=false){setMode('exam');if(practiceIndex!==null)renderQuestion();else if(log.records.every(r=>r.done))renderReport();else if(log.checkpoint.examStarted)renderQuestion();else renderWelcome();if(focus)focusPanel(panel);}

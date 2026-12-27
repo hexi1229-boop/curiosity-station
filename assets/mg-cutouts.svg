@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 216" font-family="system-ui,sans-serif" text-anchor="middle" font-size="16" fill="#214f45">
+  <title>一张正方形纸内画一个大圆，另一张的四格内各画一个小圆</title>
+  <path d="M26 12H202V188H26Z M238 12H414V188H238Z" fill="#fff6e3" stroke="#846641" stroke-width="2"/>
+  <path d="M238 100H414 M326 12V188" stroke="#846641" stroke-dasharray="5 4" stroke-width="1.5"/>
+  <g fill="#d4eee0" stroke-width="2" stroke="#2a6759">
+    <circle cx="114" cy="100" r="88"/>
+    <circle cx="282" cy="56" r="44"/><circle cx="370" cy="56" r="44"/>
+    <circle cx="282" cy="144" r="44"/><circle cx="370" cy="144" r="44"/>
+  </g>
+  <path d="M114 100H202 M282 56H326" stroke="#ae601c" stroke-width="2.5"/>
+  <circle cx="114" cy="100" r="3.5"/><circle cx="282" cy="56" r="3.5"/>
+  <text x="114" y="210">甲</text><text x="326" y="210">乙</text>
+</svg>
