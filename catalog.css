@@ -6,6 +6,7 @@
 @media(max-width:620px){.hub-welcome{display:block}.hub-welcome h1{font-size:28px}.hub-welcome>.text-button{margin-top:8px;min-height:44px}}
 
 .game-entry{display:flex;align-items:center;gap:24px;border:1px solid var(--line);border-radius:19px;background:var(--white);padding:18px 24px 18px 18px}
+#games:target .game-entry{outline:2px solid var(--green);outline-offset:3px}
 .game-entry img{width:28%;height:auto;border-radius:10px}
 .game-entry h3{font-size:21px;margin:0;font-weight:650}
 .game-entry p{font-size:14px;line-height:1.7;margin:10px 0}

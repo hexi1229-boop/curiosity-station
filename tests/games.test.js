@@ -9,6 +9,7 @@ test('the games section is reachable outside the curriculum from all three hub p
     assert.match(read(file),/<a href="(?:\.\/)?#games">小站游戏<\/a>/);
   }
   const area = read('index.html').match(/<section id="games"[^]*?<\/section>/)?.[0];
+  assert.match(area,/单人可用触屏/);
   assert.match(area,/class="game-entry" href="blaze-soccer\.html"/);
   assert.match(area,/href="blaze-soccer\.html" download="烈焰足球\.html"/);
   assert.doesNotMatch(read('catalog.js')+read('learning-feedback.js'),/blaze-soccer/);

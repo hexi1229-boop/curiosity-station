@@ -6,6 +6,24 @@ if (installDialog) {
   for (const id of ['close-install', 'install-done']) document.getElementById(id).onclick = () => installDialog.close();
 }
 
+// The standalone game is several MB. Keep the native link usable while Safari waits for it.
+const gameStart = document.querySelector('#games .game-entry .start-link');
+if (gameStart) {
+  const initial = gameStart.textContent;
+  let restoreTimer;
+  function restoreStart() {
+    clearTimeout(restoreTimer);
+    gameStart.textContent = initial;
+  }
+  gameStart.closest('a').addEventListener('click', event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    clearTimeout(restoreTimer);
+    gameStart.textContent = '正在打开…';
+    restoreTimer = setTimeout(restoreStart, 15000);
+  });
+  window.addEventListener('pageshow', restoreStart);
+}
+
 const offlineStatus = document.querySelector('#offline-status');
 const updateSessionKey = 'curiosity-station-sw-update-v1';
 const updateIntervalMs = 30 * 60 * 1000;

@@ -197,6 +197,31 @@ test('a stale cached content module cannot wrongly score or discard a draft',asy
   assert.equal(await p.evaluate(()=>LearningFeedback.history().flatMap(s=>s.records).find(r=>r.first).first.correct),true);
 });
 
+test('games: a tablet tap reaches the start link and shows feedback until the game opens',async t=>{
+  const p=await open(t,'',true);
+  const start=p.locator('.game-entry .start-link');
+  const label=await start.textContent();
+  await p.locator('.hub-nav a[href="#games"]').tap();
+  const box=await start.boundingBox();
+  assert.ok(box.y>=0 && box.y+box.height<=p.viewportSize().height);
+  let pending;
+  await p.exposeFunction('recordGameStatus',status=>{pending=status;});
+  await start.evaluate(el=>document.addEventListener('click',()=>window.recordGameStatus(el.textContent),{once:true}));
+  await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+  await p.waitForURL('**/blaze-soccer.html');
+  assert.match(pending,/正在打开/);
+  await p.locator('#titleScreen [data-action="solo"]').tap();
+  await p.locator('#pitch').waitFor({state:'visible'});
+  await p.locator('#touchPad').waitFor({state:'visible'});
+  await p.waitForFunction(()=>document.querySelector('#signal').hidden);
+  await p.tap('#pass');
+  await p.tap('#shoot');
+  await p.locator('#signal.curve').waitFor({state:'visible'});
+  assert.match(await p.innerText('#signal'),/凌空接力/);
+  await p.goBack();
+  assert.equal(await start.textContent(),label);
+});
+
 test('PWA update: previous runtime entry and draft survive, fresh units and backup work offline',async t=>{
   const ctx=await browser.newContext({viewport:{width:1024,height:768},hasTouch:true,serviceWorkers:'allow'});
   t.after(()=>ctx.close());

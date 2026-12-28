@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'curiosity-station-';
-const CACHE = `${CACHE_PREFIX}v226`;
+const CACHE = `${CACHE_PREFIX}v227`;
 const INSTALL_CACHE = `${CACHE}-installing`;
 const CORE_FILES = [
   './',
@@ -244,12 +244,25 @@ self.addEventListener('install', event => {
   })());
 });
 
+// Before v220 the home page had no games link. A controller change alone leaves
+// those already open pages displaying the old navigation. Do not interrupt lessons.
+const legacyHomeIds = new Set();
+async function findLegacyHomes(previous) {
+  if (!previous.length || !previous.every(name => Number(name.slice(CACHE_PREFIX.length + 1)) < 220)) return;
+  const home = self.registration.scope;
+  for (const client of await self.clients.matchAll({type:'window',includeUncontrolled:true})) {
+    const key = cacheKey(client.url);
+    if (key === home || key === home + 'index.html') legacyHomeIds.add(client.id);
+  }
+}
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     await promoteCore();
     const oldCaches = (await caches.keys()).filter(name => /^curiosity-station-v\d+$/.test(name) && name !== CACHE);
     await migrateRuntimeEntries(oldCaches);
     await Promise.all(oldCaches.map(name => caches.delete(name)));
+    await findLegacyHomes(oldCaches);
     await self.clients.claim();
   })());
 });
@@ -280,6 +293,9 @@ self.addEventListener('message', event => {
       const page = await cacheUrls(Array.isArray(data.urls) ? data.urls : [], fetchMissing);
       if (core.coreCached < core.coreTotal) core = await cacheStatus();
       reply({...core, ...page});
+      // The old app asks for its resources after controllerchange. Navigation can now use the active worker.
+      const client = event.source;
+      if (client && legacyHomeIds.delete(client.id)) await client.navigate(client.url).catch(() => {});
     })());
   }
 });
