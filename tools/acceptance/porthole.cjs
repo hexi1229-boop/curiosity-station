@@ -12,6 +12,9 @@ test('catalog entry, snapshots, unit guard, first unaided answer, retry and rest
   await visit(p,'courses.html?group=school&subject=数学&q=奥数专项');
   await p.click('a[href="porthole.html"]');
   assert.equal(await p.innerText('h1'),'舷窗边的蓝光');
+  // The title is static. Wait for deferred lesson scripts to render the first frame.
+  await p.waitForSelector('#stamp:not(:empty)');
+  assert.equal(await p.innerText('#stamp'),'t = 1 秒');
   assert.equal(await first(p),undefined);
   await fits(p);
   await p.fill('#guess','可能是四秒');
