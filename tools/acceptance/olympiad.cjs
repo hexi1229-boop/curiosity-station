@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {at,open,visit,first,close,unseen}=require('./review-helpers');
 const cards=Object.assign({},...['counting','numbers','motion'].map(g=>require('../../olympiad-'+g)));
-test('all 28 ordinary lessons allow an unaided start and a paper check without completing any required work',async t=>{
+test('all ordinary lessons allow an unaided start and a paper check without completing any required work',async t=>{
   const p=await open(t);
   let date=25;
   for(const [id,[q,later]]of Object.entries(cards)){
@@ -39,7 +39,7 @@ test('all 28 ordinary lessons allow an unaided start and a paper check without c
     date+=2;
   }
   await visit(p,'records.html');
-  assert.equal(await p.evaluate(()=>LearningBackup.exportText().count),28);
+  assert.equal(await p.evaluate(()=>LearningBackup.exportText().count),Object.keys(cards).filter(id=>id!=='yinghua').length);
 });
 test('an unfinished legacy bridge keeps its original eight layouts even without an answer yet',async t=>{
   const p=await open(t);

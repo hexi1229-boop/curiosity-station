@@ -4,8 +4,8 @@ const cards=require('../olympiad-motion.js');
 const range=n=>Array.from({length:n},(_,i)=>i);
 const area=([ax,ay],[bx,by],[cx,cy])=>Math.abs((bx-ax)*(cy-ay)-(cx-ax)*(by-ay))/2;
 
-test('nine courses each have a distinct first attempt and next-day situation',()=>{
-  assert.deepEqual(Object.keys(cards).sort(),['arearatio','catchup','clockhands','courtyard','downlink','meetagain','shore','tunnel','yinghua']);
+test('ten courses each have a distinct first attempt and next-day situation',()=>{
+  assert.deepEqual(Object.keys(cards).sort(),['arearatio','catchup','clockhands','courtyard','downlink','meetagain','porthole','shore','tunnel','yinghua']);
   for(const pair of Object.values(cards)){
     assert.equal(pair.length,2);
     assert.notEqual(pair[0].scene,pair[1].scene);
@@ -92,6 +92,26 @@ test('count intervals when the whole box fits or both detectors are covered',()=
   assert.equal(cards.tunnel[0].answer,`${inZone.length/10} 秒。`);
   const overlap=range(60).filter(i=>{const front=4*(i+0.5)/10;return front>=8&&front-12<=0;});
   assert.equal(cards.tunnel[1].answer,`会，同时亮 ${overlap.length/10} 秒。`);
+});
+
+test('porthole: scan the sensor in both orientations and track both trains independently',()=>{
+  const [swipe,photo]=cards.porthole;
+  // All edge crossings lie on integer steps. Between them the overlap changes linearly.
+  const peaks=[[6,4],[4,6]].map(([length,width])=>{
+    const across=Math.min(1.5,width/2)-Math.max(-1.5,-width/2);
+    const areas=range(8+length+1).map(front=>
+      across*(Math.min(8,front)-Math.max(0,front-length)));
+    return Math.max(...areas);
+  });
+  assert.deepEqual(peaks,[18,12]);
+  const eligible=[6,4].filter((_,i)=>peaks[i]>=15);
+  assert.deepEqual(eligible,[6]);
+  assert.equal(swipe.answer,`让 ${eligible[0]} 厘米的边平行于移动方向。`);
+  // Train noses meet at x=0. Between consecutive endpoint crossings the overlap is linear.
+  const overlap=t=>Math.min(2*t,20-3*t)-Math.max(2*t-30,-3*t);
+  const shots=range(11).filter(t=>overlap(t)===10);
+  assert.deepEqual(shots,[2,8]);
+  assert.equal(photo.answer,`相隔 ${shots[1]-shots[0]} 秒。`);
 });
 
 test('exhaust schedules including interleaved pours and removals or either mixing order',()=>{

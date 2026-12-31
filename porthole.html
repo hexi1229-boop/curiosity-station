@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112944">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="好奇心小站">
+<title>舷窗边的蓝光 · TY敏捷课堂</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learning-feedback.css">
+<link rel="stylesheet" href="porthole.css">
+<script defer src="learning-feedback.js"></script><link rel="stylesheet" href="olympiad.css"><script src="olympiad-motion.js" defer></script><script src="olympiad.js" defer></script>
+<script defer src="answer-units.js"></script>
+<script defer src="porthole-content.js"></script>
+<script defer src="porthole.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="ph">
+<header class="site-header"><a href="courses.html?group=school&amp;subject=数学">← 数学课程</a><a href="records.html">学习记录 ↗</a></header>
+<main>
+  <div class="sky">
+    <svg viewBox="0 0 480 160" aria-hidden="true">
+      <defs>
+        <radialGradient id="sea" cx=".29" cy=".07" r=".92"><stop stop-color="#e4fff8"/><stop offset=".15" stop-color="#69dce6"/><stop offset=".52" stop-color="#247dc0"/><stop offset="1" stop-color="#102244"/></radialGradient>
+        <pattern id="dust" width="117" height="93" patternUnits="userSpaceOnUse"><path d="M5 15h1m30 11h2m27 55h1m32-46h2M22 68h1" stroke="#b7eafd" stroke-width="1.6"/></pattern>
+      </defs>
+      <path fill="url(#dust)" d="M0 0h480v160H0z"/>
+      <g transform="translate(312 102) rotate(-19)">
+        <ellipse rx="173" ry="30" fill="none" stroke="#a5e8ef" stroke-width="2"/>
+        <circle r="83" fill="url(#sea)"/><path fill="none" stroke="#b8fcff" stroke-width="3" d="M-173 0a173 30 0 0 0 346 0"/>
+        <circle cx="-147" cy="16" r="5" fill="#ffcd78"/>
+      </g>
+      <g transform="translate(139 59) rotate(17)" stroke="#96d6fa" stroke-width="2">
+        <path d="M-52 -10h32v20h-32zM20 -10h32v20h-32z" fill="#2466a2"/>
+        <path d="M-42 -10v20m12 -20v20M30 -10v20m12 -20v20M-52 0h104M0 -21v9"/>
+        <path d="M-11 -14h22v28h-22z" fill="#fff3cb"/><path d="M-10 -22q10 13 20 0z" fill="#ffb86c"/>
+      </g>
+    </svg>
+    <div class="eyebrow">奥数专项　 /　轨道观测站</div>
+    <h1>舷窗边的蓝光</h1>
+    <div>约 10 分钟　·　随时可以停下来</div>
+  </div>
+  <nav class="steps" aria-label="课程环节">
+    <button data-step="0">01　读装置</button><button data-step="1">02　观测台</button><button data-step="2">03　独立任务</button>
+  </nav>
+  <div id="instrument">
+    <section id="intro">
+      <h2>检修日志上漏记了一项</h2>
+      <p>一块宽 <b>4 厘米</b>的蓝色长方形滤片从舷窗前滑过。窗宽 <b>8 厘米</b>，两者都高 <b>4 厘米</b>，上下边始终对齐。滤片每秒向右匀速移动 <b>2 厘米</b>。</p>
+      <p>只要窗内蓝色面积达到或超过 <b>12 平方厘米</b>，指示灯就亮。整个过程中，<strong>灯一共亮了多久？</strong></p>
+    </section>
+    <section id="controls" hidden>
+      <div class="line"><h2>滤片在动，灯呢？</h2><div id="widths" class="line" role="group" aria-label="滤片宽度"><b>换滤片</b>
+        <button data-width="4">4 cm</button><button data-width="8">8 cm</button><button data-width="12">12 cm</button></div>
+      </div>
+      <p>窗宽 8 cm，高 4 cm。滤片每秒向右走 2 cm。左右拖动滤片，横轴读时间，纵轴读面积。圆点在虚线上或上方时，灯就亮。</p>
+    </section>
+    <div class="bench">
+      <figure class="scope">
+        <div class="line"><span id="stamp"></span><b id="lamp"></b></div>
+        <svg viewBox="0 0 520 232" role="img" aria-label="蓝色滤片与金色窗框的重叠示意" id="track">
+          <defs>
+            <pattern id="glass" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(30)">
+              <rect width="9" height="9" fill="#205481"/><path stroke="#4380a7" d="M1 0v9"/>
+            </pattern>
+          </defs>
+          <g id="trackBase"></g>
+          <rect id="filterBox" fill="url(#glass)" stroke="#91d5ff" stroke-width="2"/>
+          <rect id="light" fill="#5ee7fa"/>
+          <rect id="windowBox" fill="none" stroke="#ffd687" stroke-width="3"/>
+          <rect id="grip" fill="transparent" aria-hidden="true"/>
+          <g id="motionLabel" fill="#caebff" text-anchor="middle"><path d="M-26 0h52l-8 -5m8 5-8 5" fill="none" stroke="currentColor" stroke-width="2"/><text id="glassLabel" y="23"></text></g>
+        </svg>
+        <figcaption><span>斜纹在窗外</span><span>亮蓝在窗内</span><span>金色是窗框</span></figcaption>
+      </figure>
+      <div id="reading">
+        <h3>停在第 1 秒末</h3>
+        <p>滤片右边是<b>前沿</b>，左边是<b>后沿</b>。前沿刚碰到左窗框，记作 <b class="unit">t = 0 秒</b>。</p>
+        <p>图上 <b class="unit">t = 1 秒</b>。前沿已经走进 2 厘米，后沿还在窗外。只量窗内的蓝色长方形。</p>
+        <strong>面积 S = 2 × 4 = 8 平方厘米</strong>
+        <p>8 小于 12，灯还没亮。<b>时刻</b>指哪一瞬间，<b>时长</b>指两个时刻之间隔了多久。</p>
+      </div>
+      <figure id="chart" hidden>
+        <div class="line"><b>窗内蓝色面积</b><span id="phase"></span></div>
+        <svg viewBox="0 0 470 238" id="plot" role="img" aria-label="蓝色面积随时间的变化，虚线为亮灯界限">
+          <g id="axes"></g>
+          <path id="wash" fill="#ddf2f0"/><path id="curve" fill="none" stroke="#126970" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M53 129H443" stroke="#a75025" stroke-dasharray="6 4" stroke-width="2"/>
+          <text fill="#9e4b20" x="43" y="134" text-anchor="end">12</text>
+          <path id="cursor" stroke="#102b42" stroke-dasharray="3 3" stroke-width="1.8"/>
+          <circle id="dot" r="6.5" fill="#142d4b" stroke="white" stroke-width="2"/>
+        </svg>
+        <figcaption id="readingNow"></figcaption>
+      </figure>
+    </div>
+    <div id="guessPanel">
+      <label for="guess">你估计会亮多久？<small>　可以口答，也可以记个猜想。</small></label>
+      <input id="guess" maxlength="140" placeholder="我猜……" autocomplete="off">
+      <button class="primary" id="experiment">去观测台验证 →</button>
+    </div>
+    <div id="lab" hidden>
+      <div class="player">
+        <button id="play" class="primary">播放</button><button id="rewind">归零</button>
+        <input id="time" type="range" min="0" max="6" step="0.05" value="0" aria-label="时间，单位秒">
+        <output id="timer" for="time"></output>
+      </div>
+      <div class="stops line" id="stops" aria-label="跳到关键时刻"></div>
+      <p class="observe" id="observe"></p>
+      <details id="proof"><summary>对照两个瞬间，推一遍亮灯时间</summary><div id="reason"></div></details>
+      <button class="primary" id="independent">换个场景，自己试试 →</button>
+    </div>
+  </div>
+  <section id="mission" hidden>
+    <h2>巡游现场</h2>
+    <p>一支从队首到队尾长 <b>18 米</b>的巡游队伍沿直路匀速前进，队形不变。路旁有一段长 <b>12 米</b> 的固定拍摄区。</p>
+    <p>从队首刚到拍摄区近端，到队尾刚离开远端，共用 <b>15 秒</b>。拍摄区全长都在队首和队尾之间的时间，一共有几秒？</p>
+    <form id="trial" autocomplete="off">
+      <label for="answer">我的答案（秒）</label>
+      <input id="answer" type="text" inputmode="decimal" maxlength="24" placeholder="填秒数">
+      <label for="idea">怎么想到的？<small>　可以口述，或留下一行算式。</small></label>
+      <input id="idea" maxlength="220" placeholder="我的思路……">
+      <div class="line" id="trialButtons"><button class="primary" id="check">核对答案</button><button type="button" id="hint">给一点提示</button><button type="button" id="show">口答或没想好，直接看图解</button></div>
+    </form>
+    <p role="status" id="feedback"></p>
+    <div id="solution" hidden>
+      <h3>盯住队首，看两张照片</h3>
+      <p>全程中，队首先走完拍摄区，接着再走相当于队伍全长的 18 米，队尾才离开。速度是 <b>（12＋18）÷ 15 = 2 米/秒</b>。</p>
+      <svg viewBox="0 0 540 180" role="img" aria-label="两张照片里拍摄区固定，队首由第12米移到第18米，队尾由负6米移到第0米">
+        <rect x="133" y="24" width="144" height="135" fill="#ffebc9"/>
+        <path d="M133 25V157 M277 25V157" stroke="#b77632" stroke-dasharray="4 4"/>
+        <g font-size="15" fill="#253c42" text-anchor="middle">
+          <text x="205" y="17">拍摄区 12 米</text>
+          <g fill="#166969"><rect x="61" y="42" width="216" height="28" rx="4"/><rect x="133" y="109" width="216" height="28" rx="4"/></g>
+          <g fill="#fff"><text x="169" y="62">队尾　　18 米　　队首</text><text x="241" y="129">队尾　　18 米　　队首</text></g>
+          <path d="M277 71v22h72v14m-7-21 7 7-7 7" fill="none" stroke="#bb562d" stroke-width="2"/>
+          <text x="313" y="86">6 米</text><text x="438" y="61">6 秒时 · 队首到远端</text><text x="438" y="128">9 秒时 · 队尾到近端</text>
+          <text x="133" y="174">近端</text><text x="277" y="174">远端</text>
+        </g>
+      </svg>
+      <p>第 6 秒末，队首刚到远端，整段拍摄区第一次被队伍覆盖。第 9 秒末，队尾恰到近端，再往前就会露出一小段。</p>
+      <p>两张照片间，队首只向前走了 <b>18 − 12 = 6 米</b>，所以共持续 <strong>6 ÷ 2 = 3 秒</strong>。用两张照片的拍摄时刻相减，也得到 9 − 6 = 3 秒。</p>
+      <p class="observe">换一道题，先用自己的话说清什么叫“符合要求”。画出刚符合、最后还符合的两幅图，盯住同一个点，看它走了多远。速度不变，就能用这段路程除以速度。</p>
+      <details id="bonus"><summary>还有兴趣？试着补一份残缺的观测记录</summary>
+        <p>另一扇长方形窗和另一块长方形滤片都高 3 厘米，宽度记录都丢了。上下边始终对齐，滤片匀速向右移动，每秒走 2 厘米。从刚碰到窗到完全离开共 10 秒，窗内蓝色面积最大为 18 平方厘米。</p>
+        <p><b>只凭这些数据，“窗宽”这一栏该怎么填？</b> 先说说依据。</p>
+        <details><summary>展开核对</summary>
+          <p>前沿走过窗宽和片宽之和，共 2 × 10 = 20 厘米。当较窄的完全落在较宽的范围内时，重叠最宽为 18 ÷ 3 = 6 厘米。另一个宽度是 20 − 6 = 14 厘米。</p>
+          <div class="swap"><div><b>窗宽 6，片宽 14</b><span class="wide"><i></i></span></div><div><b>窗宽 14，片宽 6</b><span class="narrow"><i></i></span></div></div>
+          <p>金框是窗，斜纹是滤片，两种摆法都符合记录。<strong>窗宽可能为 6 厘米或 14 厘米，不能唯一确定。</strong> 还得知道窗和滤片哪个更宽。</p>
+        </details>
+      </details>
+      <a class="back" href="records.html">查看学习记录 ↗</a>
+    </div>
+  </section>
+  <div id="warning" role="status"></div>
+  <footer><span id="offline-status" role="status">正在准备离线内容…</span><span>Truth · Beauty · Curiosity</span></footer>
+</main>
+</body></html>
