@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073c46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="好奇心小站">
+<title>深海站的 17 块地板 · TY敏捷课堂</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="learning-feedback.css">
+<link rel="stylesheet" href="reefloor.css">
+<script defer src="learning-feedback.js"></script><link rel="stylesheet" href="olympiad.css"><script src="olympiad-counting.js" defer></script><script src="olympiad.js" defer></script>
+<script defer src="answer-units.js"></script>
+<script defer src="reefloor-content.js"></script>
+<script defer src="reefloor.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="reef">
+<header class="site-header"><a href="courses.html?group=school&amp;subject=数学">← 数学课程</a><a href="records.html">学习记录 ↗</a></header>
+<main>
+  <div class="rf-hero">
+    <svg viewBox="0 0 580 180" aria-hidden="true">
+      <defs>
+        <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe196"/><stop offset=".62" stop-color="#ffac42"/><stop offset="1" stop-color="#dc643c"/></linearGradient>
+        <linearGradient id="beam" x1="1" x2="0"><stop stop-color="#c6fbe8" stop-opacity=".53"/><stop offset="1" stop-color="#c6fbe8" stop-opacity="0"/></linearGradient>
+        <g id="fish"><path d="M0 0q12-11 24 0Q12 11 0 0M23 0l8-6v12z"/><circle cx="6" cy="-1" r="1" fill="#102f42"/></g>
+        <g id="port"><circle r="15" fill="#fdf1c5"/><circle r="11.5" fill="#124765"/><path d="M-7 -1q1-6 7-6" fill="none" stroke="#9beae7" stroke-width="3" stroke-linecap="round"/></g>
+      </defs>
+      <path d="M54 0h54L1 152zm114 0h22L50 180zm152 0h104L190 180z" fill="#acfff9" opacity=".06"/>
+      <path fill="#0b4b57" d="M0 169Q144 132 201 145T414 135T580 95V180H0z"/>
+      <g fill="#6ecac4"><use href="#fish" x="152" y="40"/><use href="#fish" x="104" y="60"/><use href="#fish" x="167" y="70"/></g>
+      <g fill="none" stroke="#a6e6de" stroke-width="1.6" opacity=".8"><circle cx="447" cy="68" r="4"/><circle cx="466" cy="50" r="7"/><circle cx="482" cy="27" r="3"/><circle cx="199" cy="108" r="5"/><circle cx="234" cy="63" r="3"/></g>
+      <g transform="translate(327 85) rotate(-7)">
+        <path d="M-71 8L-288 -10V90L-71 19Z" fill="url(#beam)"/>
+        <path d="M-7 -37v-20h-12" stroke="#abdcd4" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M-34 -22q-5-37 49-19l16 23" fill="#ff814b"/>
+        <path d="M55 -9h41V9H55" fill="#42898a"/><path d="M94 -18q16 1 5 18 11 16-5 19z" fill="#c0ffff"/>
+        <path d="M33 -16l43 -21-4 29v17l4 28-43-20" fill="#f37d47"/>
+        <rect x="-76" y="-29" width="144" height="62" rx="31" fill="url(#hull)"/>
+        <path d="M-60 23h112M-25 42h57M-16 31v11M20 31v11" stroke="#a5dace" stroke-width="5" stroke-linecap="round"/>
+        <use href="#port" x="-40"/><use href="#port" x="0"/><use href="#port" x="40"/>
+        <circle cx="-74" cy="13" r="7" fill="#fffadb"/>
+      </g>
+      <path d="M0 180q150-39 274-16t306-34v50z" fill="#072e3f"/>
+      <g fill="none" stroke="#44b4a5" stroke-width="8" stroke-linecap="round"><path d="M527 170q-22-54 5-100m-9 58-28-32m24 53 35-45M167 180q14-32-4-53m8 35 16-23"/></g>
+      <g fill="#ec9771"><circle cx="504" cy="162" r="6"/><circle cx="492" cy="171" r="9"/><circle cx="518" cy="172" r="11"/></g>
+    </svg>
+    <div class="rf-tag">奥数专项　 /　深海工程队</div>
+    <h1>深海站的 17 块地板</h1>
+    <div>约 12–15 分钟　·　可分次完成</div>
+  </div>
+  <nav class="rf-steps" aria-label="课程环节">
+    <button data-step="0">01　检修舱</button><button data-step="1">02　验证方案</button><button data-step="2">03　独立巡检</button>
+  </nav>
+  <div id="desk">
+    <div class="rf-instrument">
+      <div class="rf-line"><b id="boardTitle"></b><span id="boardStatus"></span></div>
+      <div class="rf-grid" id="board" role="group" aria-label="舱室平面图"></div>
+      <div id="legend"></div>
+      <div id="tileTools" class="rf-line">
+        <button id="move">换通风口</button><button id="auto">试铺一遍</button><button id="undo">退一块</button><button id="resetFloor">清空</button>
+      </div>
+      <div id="proofTools" hidden>
+        <div id="modes" class="rf-line"><button id="stripes">只按列标记</button><button id="alternate">每行错开</button></div>
+        <button id="compare" hidden>看另一种试铺</button>
+        <button id="example">试试（4，5）</button>
+      </div>
+      <div id="routeTools" class="rf-line" hidden>
+        <button id="back">退一步</button><button id="clear">从起点重走</button>
+        <button id="toggle" hidden>看示范路线</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </div>
+    <section id="workshop">
+      <h2>给通风口选位置</h2>
+      <p>检修舱有 <b>6 行 6 列</b>。左上角是固定舱口，另选一格做通风口。两处都要留空。</p>
+      <p>一块 <b>1 × 2</b> 的地板正好盖住共用一条边的两格。可以横铺、竖铺，不能斜放、重叠、切开或伸出舱外。</p>
+      <div class="rf-call">在另外 35 格里，<strong>有多少个位置</strong>能让 17 块地板恰好铺满剩下的地方？每个位置只算一次。</div>
+      <p class="rf-small">从左上角起，先数行，再数列。例如（2，3）是第 2 行第 3 列。图上的“风”可以移位。工程队试放了一块地板，也可以取走。</p>
+      <label for="guess">先猜一猜，哪些位置有希望？</label>
+      <input id="guess" type="text" maxlength="180" placeholder="口答也行，试铺两次就可以往下看">
+      <button class="rf-go" id="investigate">去核对猜想 →</button>
+    </section>
+    <section id="proof" hidden>
+      <nav id="phases" aria-label="推导步骤">
+        <button data-phase="0">找条件</button><button data-phase="1">画一圈</button><button data-phase="2">断开</button><button data-phase="3">铺出来</button>
+      </nav>
+      <div id="argument" aria-live="polite"></div>
+      <details id="limits" hidden>
+        <summary>如果多挖两个孔，数量相等还够吗？</summary>
+        <div class="rf-counter">
+          <svg viewBox="0 0 120 120" role="img" aria-label="四行四列，挖掉第一行第二格、第二行第一格、第三行第三格和第四行第四格，左上角没有共边邻居">
+            <defs>
+              <pattern id="checkers" width="60" height="60" patternUnits="userSpaceOnUse">
+                <path fill="#ebf5ee" stroke="#b4cbc6" d="M0 0h60v60H0zM30 0v60M0 30h60"/>
+                <circle cx="15" cy="15" r="6" fill="#13615f"/><circle cx="45" cy="45" r="6" fill="#13615f"/>
+                <path fill="#9a541b" d="M45 8l7 7-7 7-7-7zM15 38l7 7-7 7-7-7z"/>
+              </pattern>
+            </defs>
+            <rect width="120" height="120" fill="url(#checkers)"/>
+            <path fill="#354952" d="M30 0h30v30H30zM0 30h30v30H0zM60 60h30v30H60zM90 90h30v30H90z"/>
+            <rect x="2" y="2" width="26" height="26" fill="none" stroke="#cc4e2a" stroke-width="3"/>
+          </svg>
+          <p>换成 4 × 4 的地面，挖去图中四个深色格。剩下 6 个 ●、6 个 ◆。可左上角的右边和下边都是孔，它已经找不到搭档了。</p>
+        </div>
+      </details>
+      <button class="rf-go" id="advance"></button>
+    </section>
+    <section id="patrol" hidden>
+      <h2>夜班巡检车</h2>
+      <p>另一座基地有 <b>5 行 5 列</b>房间。巡检车从 <b>（1，2）</b> 出发，最后停在 <b>（5，5）</b>。</p>
+      <p>每次只能进入共用一条边的相邻房间。每间最多进一次，起点和终点也计入巡查间数。</p>
+      <div class="rf-call"><strong>最多能巡查多少间？</strong> 请说明你的理由。</div>
+      <form id="attempt" autocomplete="off">
+        <label for="answer">我的答案（间）</label>
+        <input id="answer" type="text" inputmode="numeric" maxlength="20" placeholder="填间数">
+        <label for="idea">理由 <small>可口述，或写下自己的发现</small></label>
+        <textarea rows="2" maxlength="300" id="idea" placeholder="我是这样想的……"></textarea>
+        <div id="responses"><button class="rf-go" type="submit">核对间数</button><button type="button" id="hint">一点提示</button><button type="button" id="show">口答后看推导</button></div>
+      </form>
+      <p role="status" id="feedback"></p>
+      <div id="solution" hidden>
+        <h3>为什么不能再多一间？</h3>
+        <p>从左上角开始，圆点和菱形交错标记。起点是菱形，终点是圆点。每走一步都换一次标记，从菱形到圆点得走奇数步。</p>
+        <p>若要巡完 25 间，起点已经算一间，只走 <b>25 − 1 = 24 步</b>。偶数步会回到同一种标记，到不了规定的终点。所以<strong>最多只能到 24 间</strong>。</p>
+        <h3>24 间真的走得到吗？</h3>
+        <p>第一行从第 2 列向右，走到边就下移一格，再反向走完下一行。这样只漏了左上角，恰好停在（5，5）。共巡查 <b>4 ＋ 4 × 5 = 24 间</b>，走了 23 步。</p>
+        <button id="trace">在图上重放路线</button>
+        <p class="rf-call">问“最多”时，找到一条路线，能说明这个数做得到。再证明更大的数做不到，答案才确定。</p>
+        <a class="rf-link" href="records.html">查看学习记录 ↗</a>
+      </div>
+    </section>
+  </div>
+  <div id="warning" role="status"></div>
+  <footer><span id="offline-status" role="status">正在准备离线内容…</span><span>Truth · Beauty · Curiosity</span></footer>
+</main>
+<noscript>这节课需要浏览器启用 JavaScript 才能操作地板和巡检车。</noscript>
+</body>
+</html>

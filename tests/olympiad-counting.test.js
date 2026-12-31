@@ -103,6 +103,29 @@ test('fieldwork: verify the photo construction and optimize over legal car paths
   count('fieldwork',1,visit(1));
 });
 
+test('reefloor: enumerate admissible pairings and verify the displayed wiring',()=>{
+  const connects=(a,b)=>[3,9].includes(Math.abs(a-b));
+  const pairable=([a,...rest])=>a===undefined||
+    rest.some(b=>connects(a,b)&&pairable(rest.filter(n=>n!==b)));
+  const active=off=>range(12).filter(n=>n!==1&&n!==off);
+  const valid=[6,7,10].filter(n=>pairable(active(n)));
+  assert.deepEqual(valid,[10]);
+  const card=cards.reefloor[0];
+  assert.equal(card.answer,'再停用 '+valid[0]+' 号。');
+  const pairs=Array.from(card.why.matchAll(/(\d+)－(\d+)/g),m=>[+m[1],+m[2]]);
+  assert.ok(pairs.every(([a,b])=>connects(a,b)));
+  assert.deepEqual(pairs.flat().sort((a,b)=>a-b),active(valid[0]));
+});
+
+test('reefloor: search every reachable sign pattern including overlapping flips',()=>{
+  const states=new Set([0]);
+  for(const state of states)
+    for(let left=0;left<=6;left++)states.add(state^(0b1111<<left));
+  assert.ok(states.has((1<<1)|(1<<5))); // 2 and 6 are attainable.
+  assert.ok(!states.has((1<<1)|(1<<6)));
+  assert.equal(cards.reefloor[1].answer,'不能。');
+});
+
 test('routecount: close each road independently, then count traversals of a directed edge',()=>{
   const paths=['东','西'].flatMap((t,i)=>range([3,2][i]).flatMap(a=>range([2,4][i]).map(b=>[t+'下'+a,t+'上'+b])));
   const closed=[...new Set(paths.flat())].filter(r=>paths.filter(p=>!p.includes(r)).length===11);

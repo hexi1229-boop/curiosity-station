@@ -1,0 +1,104 @@
+.reef{--sea:#13615f;--edge:#d5dfd9;--sub:#52696a;background:#f5f5ee;font-size:17px;line-height:1.72;color:#19363c}
+.reef .site-header,.reef main{width:min(1090px,94%);margin:auto;padding:0}
+.reef .site-header,.reef footer,.rf-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px}
+.reef .site-header{min-height:55px;color:var(--sea);font-weight:650;font-size:15px}
+.reef main [hidden]{display:none!important}
+.rf-hero{isolation:isolate;position:relative;overflow:hidden;padding:22px 32px;border-radius:22px;background:radial-gradient(ellipse at 75% -40%,#27878b,transparent 66%),linear-gradient(108deg,#072c3c,#064857);color:#edf9f7;font-size:14px}
+.rf-hero svg{position:absolute;right:0;top:0;height:100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 20%)}
+.rf-tag{color:#a1e8dd;font-weight:650;letter-spacing:.14em}
+.reef h1{font-size:clamp(30px,3.6vw,39px);margin:5px 0;font-weight:750;line-height:1.35}
+.reef h2{font-size:24px;margin:0;line-height:1.5}
+.reef h3{margin:16px 0 5px;font-size:19px}
+.reef p{margin:10px 0 14px}
+.reef strong,.rf-link{color:var(--sea);font-weight:700}
+.reef main button{min-height:44px;border:1px solid #abc6c1;background:#fffefa;color:#1d5452;padding:9px 14px;font-size:16px;line-height:1.38;border-radius:11px;font-weight:620}
+.reef main button:not(:disabled):hover{box-shadow:0 0 0 2px #68ad9d80}
+.reef main button.rf-go,.reef main [aria-current],.reef main [aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+.reef nav{display:flex;gap:7px}
+.rf-steps{margin:14px 0}
+.reef nav button{flex:1}
+.rf-steps .done:after{content:" ✓"}
+.reef #desk{display:grid;grid-template-columns:minmax(375px,46fr) minmax(0,54fr);gap:clamp(20px,2.4vw,34px);align-items:start;padding:22px;background:#fffefa;border:1px solid var(--edge);border-radius:23px}
+.rf-instrument{position:sticky;top:8px;min-width:0;padding:18px;background:linear-gradient(145deg,#114552,#082f3d);color:#efffff;border-radius:17px}
+#boardStatus{color:#a6ecdf;font-size:15px;font-variant-numeric:tabular-nums}
+.reef #legend{font-size:14px;text-align:center;margin:9px -8px 13px;color:#d1e7e7}
+.reef #notice{color:#e0f2ef;font-size:15px;margin:11px 0 0}
+.reef .rf-instrument button:not([data-cell]){background:#155065;color:white;border-color:#528188;padding:8px 10px;flex:1;font-size:15px}
+.reef .rf-instrument button[aria-pressed=true]{background:#fdd294;color:#0c3b42;border-color:#fdd294}
+.reef #example,.reef #compare{width:100%;margin-top:9px}
+.rf-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);position:relative;aspect-ratio:1;max-width:396px;width:100%;margin:12px auto 5px;user-select:none;-webkit-user-select:none}
+.reef .rf-grid button{position:relative;padding:0;line-height:1;min-height:0;min-width:0;margin:1.5px;border:1px solid #91babe;background:#ebf1e8;color:#123f50;border-radius:9px;font-size:21px;overflow:hidden;touch-action:manipulation;font-weight:650}
+.reef .rf-grid button:focus-visible{outline:3px solid #fdb642;outline-offset:-4px}
+.reef .rf-grid button:hover{box-shadow:inset 0 0 0 3px #df9f53}
+.reef .rf-grid .circle{background:#c9e8e5;color:#106264}
+.reef .rf-grid .diamond{background:#fff0d0;color:#9a541b}
+.reef .rf-grid .covered{background:transparent;border-color:transparent}
+.reef .rf-grid span{position:relative;z-index:1;pointer-events:none}
+.reef .rf-grid button small{color:inherit;pointer-events:none}
+.reef .rf-grid .covered:hover{background:#fff6b8}
+.reef .rf-grid .covered:focus-visible{outline-offset:0}
+.reef .rf-grid .covered.circle span{color:#0b6263}
+.reef .rf-grid .covered.diamond span{color:#97511d}
+.reef .rf-grid .picked{background:#f9e082;box-shadow:inset 0 0 0 3px #e9a142}
+.reef .rf-grid .vent,.reef .rf-grid .goal{background:#ffbb68;color:#532a19;border:2px solid #ffe2bd}
+.reef .rf-grid .hatch,.reef .rf-grid .launch{background:#19334a;color:#f7ffff;border:2px solid #6ba5ad}
+.reef .rf-grid small{position:absolute;right:5%;top:4%;font-size:13px}
+.reef .rf-grid .visited:not(.launch,.goal){background:#b2ebe1}
+.reef .rf-grid .here{box-shadow:inset 0 0 0 3px #ed7d40}
+.rf-grid svg{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rf-grid .slab{fill:#bef0df;stroke:#85cfc3;stroke-width:4}
+.rf-grid polyline{stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.rf-grid .arm-a,.rf-grid .arm-b,.rf-grid .tour{transform:translate(-28px,28px)}
+.rf-grid .tour{stroke:#0f8498;stroke-width:6}
+.rf-grid .arm-a{stroke:#087783}
+.rf-grid .arm-b{stroke:#d86d16}
+.reef .rf-grid .first{border-bottom:4px solid #188584}
+.reef .rf-grid .second{border-bottom:4px solid #ee9134}
+.rf-grid .route{stroke:#095a66;stroke-width:5;transform:translate(-29px,27px)}
+@media(prefers-reduced-motion:no-preference){
+  .rf-grid .show-motion polyline{stroke-dasharray:1;animation:rfDraw 1.5s ease-in-out both}
+  .rf-grid .show-motion .slab{animation:rfPlace .28s ease-out both;animation-delay:calc(var(--order)*.085s)}
+  @keyframes rfDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes rfPlace{from{opacity:.25}to{opacity:1}}
+}
+.reef #desk section{padding:6px 4px 4px}
+.rf-call{padding:13px 16px;background:#e7f2eb;border-radius:12px;margin:13px 0}
+.reef .rf-small,.reef small{color:var(--sub);font-size:15px}
+.reef label{font-size:16px;font-weight:650;display:block;margin:13px 0 5px}
+.reef label small{font-weight:400}
+.reef input,.reef textarea{background:white;padding:10px 13px;font:inherit;font-size:16px;display:block;margin-bottom:13px;border-radius:10px;border:1px solid #b1c8c5;color:inherit;width:100%}
+.reef #answer{max-width:180px}
+.reef #responses{display:flex;flex-wrap:wrap;gap:8px}
+.reef #feedback,.reef #warning{color:#90481e;font-weight:600}
+.reef #phases{margin-bottom:18px}
+.reef #phases button{font-size:15px;padding:8px 3px}
+.reef footer{padding:18px 0 28px;color:#586d69;font-size:13px}
+@media(max-height:740px){.rf-instrument{position:static}}
+@media(max-width:970px){
+ .reef{font-size:16px}
+ .rf-hero svg{right:-62px}
+ .reef #desk{grid-template-columns:46fr 54fr;gap:15px;padding:15px}
+ .rf-instrument{padding:13px}
+ .reef #legend{font-size:13px}
+ .reef #desk section{padding:2px}
+ .reef #phases button{font-size:14px}
+ .reef .rf-instrument button:not([data-cell]){padding:8px 3px;font-size:14px}
+ .reef #tileTools{gap:5px}
+ .reef #tileTools button{flex:auto}
+ .reef .rf-grid button{font-size:18px}
+ .reef .rf-grid small{font-size:11px}
+ .reef h2{font-size:21px}
+ .reef #boardStatus{font-size:14px}
+}
+@media(max-width:744px){
+ .reef #desk{grid-template-columns:minmax(0,1fr)}
+ .rf-instrument{position:static}
+ .rf-hero{padding:19px}
+ .rf-hero svg{right:-155px;opacity:.35}
+ .reef nav button{padding:8px 3px;font-size:14px}
+ .reef .rf-grid small{font-size:10px}
+}
+.reef #limits{margin:10px 0 12px}
+.reef #limits summary{padding:9px 0;cursor:pointer;font-weight:650;font-size:16px;color:var(--sea)}
+.rf-counter{display:grid;grid-template-columns:110px 1fr;gap:15px;align-items:center;font-size:15px}
+.reef .rf-counter p{margin:0}

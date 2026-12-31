@@ -8,6 +8,7 @@
   courses.unshift(['pulley','吊箱工地的两份方案','pulley.html']);
   courses.unshift(['seasonverse','四季入画','seasonverse.html']);
   courses.unshift(['rainverse','窗外的雨','rainverse.html']);
+  courses.unshift(['reefloor','深海站的 17 块地板','reefloor.html']);
   courses.unshift(['porthole','舷窗边的蓝光','porthole.html']);
   courses.unshift(['downlink','深空影像，赶得上首映吗？','downlink.html']);
   courses.unshift(['yinghua','英华大屏限时数学挑战','yinghua.html']);
